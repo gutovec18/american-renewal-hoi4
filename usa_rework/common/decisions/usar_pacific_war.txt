@@ -1,0 +1,233 @@
+###########################################################
+# The Pacific War
+#
+# Two drives, as historically:
+#   South Pacific / MacArthur: Watchtower (Guadalcanal) -> Cartwheel (Rabaul)
+#                              -> King II (Leyte, "I shall return")
+#   Central Pacific / Nimitz:  Galvanic (Tarawa) -> Flintlock (Marshalls)
+#                              -> Forager (Marianas) -> Detachment (Iwo Jima)
+#                              -> Iceberg (Okinawa)
+# Each operation needs the previous objective in Allied hands and grants
+# an amphibious "island hopping" bonus for its own landing.
+###########################################################
+
+USAR_pacific_war_category = {
+
+	USAR_pac_doolittle_raid = {
+		icon = generic_air
+		available = { country_exists = JAP }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.05
+			JAP = { add_war_support = -0.02 }
+			country_event = { id = usar.160 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_midway = {
+		icon = generic_naval
+		available = { country_exists = JAP }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_midway_done
+			navy_experience = 15
+			if = {
+				limit = { has_country_flag = USAR_hypo }
+				add_timed_idea = { idea = USAR_midway_ambush days = 60 }
+			}
+			else = {
+				add_timed_idea = { idea = USAR_midway_planning days = 60 }
+			}
+			country_event = { id = usar.161 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_submarine_war = {
+		icon = generic_naval
+		visible = { has_completed_focus = USAR_gato_class }
+		available = { country_exists = JAP }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			JAP = { add_timed_idea = { idea = USAR_merchant_marine_sunk days = 365 } }
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	### South Pacific ##########################################
+
+	USAR_pac_watchtower = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_midway_done }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_watchtower
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_guadalcanal_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_cartwheel = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_watchtower }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_634_allied_tt 634 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_cartwheel
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_rabaul_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_king_two = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_cartwheel }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_forager_tt has_country_flag = USAR_pac_forager }
+			custom_trigger_tooltip = { tooltip = USAR_req_state_737_allied_tt 737 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = usar.604 days = 7 }
+			set_country_flag = USAR_pac_king_two
+			USAR_island_hopping_bonus = yes
+			add_war_support = 0.03
+			custom_effect_tooltip = USAR_pac_objective_leyte_tt
+			country_event = { id = usar.162 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	### Central Pacific ########################################
+
+	USAR_pac_galvanic = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_watchtower }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_634_allied_tt 634 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_galvanic
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_gilberts_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_flintlock = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_galvanic }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_639_allied_tt 639 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_flintlock
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_marshalls_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_forager = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_flintlock }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_633_allied_tt 633 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_forager
+			USAR_island_hopping_bonus = yes
+			add_timed_idea = { idea = USAR_philippine_sea days = 60 }
+			custom_effect_tooltip = USAR_pac_objective_marianas_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_detachment = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_forager }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_646_allied_tt 646 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_detachment
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_iwo_jima_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_iceberg = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_detachment }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_645_allied_tt 645 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pac_iceberg
+			USAR_island_hopping_bonus = yes
+			custom_effect_tooltip = USAR_pac_objective_okinawa_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	### Endgame ################################################
+
+	USAR_pac_downfall = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_pac_iceberg }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_526_allied_tt 526 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = USAR_downfall days = 180 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_pac_potsdam_declaration = {
+		icon = generic_political_discourse
+		available = {
+			OR = {
+				custom_trigger_tooltip = { tooltip = USAR_req_pac_iceberg_tt has_country_flag = USAR_pac_iceberg }
+				JAP = { surrender_progress > 0.5 }
+			}
+			OR = {
+				NOT = { country_exists = GER }
+				GER = { has_capitulated = yes }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_potsdam
+			JAP = { add_war_support = -0.10 }
+			country_event = { id = usar.165 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

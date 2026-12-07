@@ -1,0 +1,16 @@
+# American Renewal - game rules
+
+USAR_war_entry = {
+	name = "USAR_WAR_ENTRY"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = HISTORICAL
+		text = "USAR_WAR_ENTRY_HISTORICAL"
+		desc = "USAR_WAR_ENTRY_HISTORICAL_DESC"
+	}
+	option = {
+		name = FREE
+		text = "USAR_WAR_ENTRY_FREE"
+		desc = "USAR_WAR_ENTRY_FREE_DESC"
+	}
+}

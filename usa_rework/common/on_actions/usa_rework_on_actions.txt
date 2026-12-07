@@ -1,0 +1,22 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			USA = {
+				# Our depression is a dynamic modifier driven by USAR_depression.
+				# Remove vanilla's fixed spirits (1936 start uses great_depression,
+				# 1939 start uses great_depression_3).
+				if = { limit = { has_idea = great_depression } remove_ideas = great_depression }
+				if = { limit = { has_idea = great_depression_2 } remove_ideas = great_depression_2 }
+				if = { limit = { has_idea = great_depression_3 } remove_ideas = great_depression_3 }
+				USAR_init_meters = yes
+				USAR_init_bombing = yes
+				# Grand Coulee Dam is complete in the 1939 start; its aluminium cannot be added from history
+				if = {
+					limit = { has_country_flag = USAR_1939_start has_completed_focus = USAR_grand_coulee_dam 386 = { is_owned_and_controlled_by = ROOT } }
+					386 = { add_resource = { type = aluminium amount = 12 } }
+				}
+				country_event = { id = usar.299 days = 30 }
+			}
+		}
+	}
+}

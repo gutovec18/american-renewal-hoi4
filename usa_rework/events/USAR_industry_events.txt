@@ -1,0 +1,191 @@
+﻿###########################################################
+# American Renewal - industry events
+#   usar.500-503  bottlenecks: rubber, Drumbeat, steel, coal
+#   usar.504-507  production milestones
+###########################################################
+
+add_namespace = usar
+
+### The rubber crisis (Malaya and the Indies fall) ##########
+# Japan took ~90% of the world's natural rubber in early 1942.
+country_event = {
+	id = usar.500
+	title = usar.500.t
+	desc = usar.500.d
+	picture = GFX_report_event_usar_500
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = JAP
+		date > 1942.2.15
+		NOT = { has_completed_focus = USAR_rubber_survey_committee }
+	}
+	mean_time_to_happen = { days = 5 }
+
+	option = {
+		name = usar.500.a # tire rationing and the Victory Speed
+		add_ideas = USAR_rubber_shortage
+		add_war_support = 0.02
+		custom_effect_tooltip = USAR_removed_by_rubber_survey_tt
+	}
+	option = {
+		name = usar.500.b # buy every pound in Latin America
+		add_political_power = -75
+		add_timed_idea = { idea = USAR_rubber_shortage days = 365 }
+	}
+}
+
+### Operation Drumbeat ######################################
+# U-boats sank tankers within sight of East Coast beaches
+# while the coast stayed lit and convoys were not yet used.
+country_event = {
+	id = usar.501
+	title = usar.501.t
+	desc = usar.501.d
+	picture = GFX_report_event_usar_501
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = GER
+		date > 1942.1.13
+		NOT = { has_country_flag = USAR_big_inch }
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.501.a # black out the coast, convoy now
+		ai_chance = { factor = 30 }
+		add_political_power = -50
+		add_timed_idea = { idea = USAR_tanker_crisis days = 270 }
+	}
+	option = {
+		name = usar.501.b # King keeps the escorts with the fleet
+		ai_chance = { factor = 70 }
+		add_timed_idea = { idea = USAR_tanker_crisis days = 540 }
+		navy_experience = 10
+	}
+}
+
+### The steel shortage of 1942 ##############################
+country_event = {
+	id = usar.502
+	title = usar.502.t
+	desc = usar.502.d
+	picture = GFX_report_event_usar_502
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_completed_focus = USAR_war_production_board
+		date > 1942.6.1
+		NOT = { has_completed_focus = USAR_controlled_materials_plan }
+	}
+	mean_time_to_happen = { days = 20 }
+
+	option = {
+		name = usar.502.a
+		add_ideas = USAR_steel_shortage
+		custom_effect_tooltip = USAR_removed_by_cmp_tt
+	}
+	option = {
+		name = usar.502.b # national scrap drive now
+		add_ideas = USAR_steel_shortage
+		add_timed_idea = { idea = USAR_scrap_drive days = 120 }
+		add_war_support = -0.01
+	}
+}
+
+### The 1943 coal strike ####################################
+# John L. Lewis took 500,000 miners out despite the
+# no-strike pledge; Roosevelt seized the mines and Congress
+# passed the Smith-Connally Act over his veto.
+country_event = {
+	id = usar.503
+	title = usar.503.t
+	desc = usar.503.d
+	picture = GFX_report_event_usar_503
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war = yes
+		date > 1943.4.30
+		has_completed_focus = USAR_war_labor_board
+	}
+	mean_time_to_happen = { days = 15 }
+
+	option = {
+		name = usar.503.a # seize the mines
+		ai_chance = { factor = 70 }
+		add_stability = -0.02
+		USAR_congress_down_5 = yes
+		USAR_mobilization_up_5 = yes
+	}
+	option = {
+		name = usar.503.b # meet Lewis's wage demands
+		ai_chance = { factor = 30 }
+		add_political_power = -50
+		add_stability = 0.02
+		USAR_mobilization_down_5 = yes
+	}
+}
+
+### A Liberty ship in four days #############################
+# SS Robert E. Peary, Richmond Yard No. 2, November 1942.
+country_event = {
+	id = usar.504
+	title = usar.504.t
+	desc = usar.504.d
+	picture = GFX_report_event_usar_504
+	is_triggered_only = yes
+
+	option = {
+		name = usar.504.a
+		add_war_support = 0.02
+		USAR_build_dockyard_random = yes
+	}
+}
+
+### A bomber an hour ########################################
+# Willow Run: mocked as "Willit Run?" in 1943, it was turning
+# out a B-24 every hour by 1944.
+country_event = {
+	id = usar.505
+	title = usar.505.t
+	desc = usar.505.d
+	picture = GFX_report_event_usar_505
+	is_triggered_only = yes
+
+	option = {
+		name = usar.505.a
+		air_experience = 25
+		USAR_mobilization_up_3 = yes
+	}
+}
+
+### The miracle of production ###############################
+country_event = {
+	id = usar.506
+	title = usar.506.t
+	desc = usar.506.d
+	picture = GFX_report_event_usar_506
+	is_triggered_only = yes
+
+	option = {
+		name = usar.506.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+### The last civilian car ###################################
+country_event = {
+	id = usar.507
+	title = usar.507.t
+	desc = usar.507.d
+	picture = GFX_report_event_usar_507
+	is_triggered_only = yes
+
+	option = {
+		name = usar.507.a
+		add_stability = -0.01
+	}
+}

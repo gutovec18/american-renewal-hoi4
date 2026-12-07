@@ -1,0 +1,172 @@
+###########################################################
+# American Renewal - additional U.S. advisors.
+# Recruited at game start or by the focus that brought them
+# into government (see on_actions and the focus tree).
+###########################################################
+characters = {
+	USAR_harry_hopkins = {
+		name = USAR_harry_hopkins
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_harry_hopkins_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_harry_hopkins
+			allowed = { original_tag = USA }
+			traits = { USAR_lend_lease_administrator }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_william_knudsen = {
+		name = USAR_william_knudsen
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_william_knudsen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_william_knudsen
+			visible = { has_country_flag = USAR_william_knudsen_unlocked }
+			allowed = { original_tag = USA }
+			traits = { USAR_production_czar }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_henry_kaiser = {
+		name = USAR_henry_kaiser
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_henry_kaiser_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_henry_kaiser
+			visible = { has_country_flag = USAR_henry_kaiser_unlocked }
+			allowed = { original_tag = USA }
+			traits = { USAR_instant_shipbuilder }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_frances_perkins = {
+		name = USAR_frances_perkins
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_frances_perkins_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_frances_perkins
+			allowed = { original_tag = USA }
+			traits = { USAR_labor_secretary }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_bernard_baruch = {
+		name = USAR_bernard_baruch
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_bernard_baruch_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_bernard_baruch
+			allowed = { original_tag = USA }
+			traits = { USAR_elder_statesman_of_industry }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_james_byrnes = {
+		name = USAR_james_byrnes
+		portraits = {
+			civilian = {
+				large = GFX_portrait_USAR_USAR_james_byrnes
+			}
+			army = {
+				small = GFX_portrait_USAR_USAR_james_byrnes_small
+			}
+		}
+		# Gets a country leader role only if chosen as running mate in 1944 (usar.900) and Roosevelt dies (usar.902)
+		advisor = {
+			slot = political_advisor
+			idea_token = USAR_james_byrnes
+			visible = { has_country_flag = USAR_james_byrnes_unlocked }
+			allowed = { original_tag = USA }
+			traits = { USAR_assistant_president }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_william_leahy = {
+		name = USAR_william_leahy
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_william_leahy_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = USAR_william_leahy
+			visible = { has_country_flag = USAR_william_leahy_unlocked }
+			allowed = { original_tag = USA }
+			traits = { USAR_chief_of_staff_to_cinc }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	USAR_leslie_groves = {
+		name = USAR_leslie_groves
+		portraits = {
+			army = {
+				small = GFX_portrait_USAR_USAR_leslie_groves_small
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = USAR_leslie_groves
+			visible = { has_country_flag = USAR_leslie_groves_unlocked }
+			allowed = { original_tag = USA }
+			traits = { USAR_manhattan_district }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# Roosevelt's possible successors (events/USAR_presidents_events.txt). No role here:
+	# usar.902 recruits the running mate and gives him the country leader role.
+	USAR_harry_truman = {
+		name = USAR_harry_truman
+		portraits = {
+			civilian = {
+				large = GFX_portrait_USAR_USAR_harry_truman
+			}
+		}
+	}
+
+	USAR_henry_wallace = {
+		name = USAR_henry_wallace
+		portraits = {
+			civilian = {
+				large = GFX_portrait_USAR_USAR_henry_wallace
+			}
+		}
+	}
+
+}

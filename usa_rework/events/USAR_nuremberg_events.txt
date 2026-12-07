@@ -1,0 +1,287 @@
+﻿###########################################################
+# American Renewal - Nuremberg (usar.400 - usar.410)
+###########################################################
+add_namespace = usar
+
+### What Shall Be Done With Them? (Sept 1944) ###############
+country_event = {
+	id = usar.400
+	title = usar.400.t
+	desc = usar.400.d
+	picture = GFX_report_event_usar_400
+	fire_only_once = yes
+	trigger = {
+		original_tag = USA
+		has_country_flag = USAR_fought_germany
+		NOT = { has_country_flag = USAR_nuremberg_planning }
+		NOT = { has_country_flag = USAR_summary_justice }
+		OR = {
+			date > 1944.9.1
+			USAR_germany_defeated = yes
+		}
+	}
+	mean_time_to_happen = { days = 7 }
+
+	option = {	# historical: Stimson wins Roosevelt over
+		name = usar.400.a
+		ai_chance = { factor = 90 }
+		set_country_flag = USAR_nuremberg_planning
+		set_variable = { USAR_tribunal_legitimacy = 20 }
+		set_variable = { USAR_evidence = 0 }
+		custom_effect_tooltip = USAR_nuremberg_unlock_tt
+	}
+	option = {
+		name = usar.400.b
+		ai_chance = { factor = 10 }
+		set_country_flag = USAR_summary_justice
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = GER has_war_with = GER }
+			GER = { add_timed_idea = { idea = USAR_morgenthau_propaganda days = 180 } }
+		}
+	}
+}
+
+### The Opening Statement (Nov 21, 1945) ####################
+country_event = {
+	id = usar.401
+	title = usar.401.t
+	desc = usar.401.d
+	picture = GFX_report_event_usar_401
+	is_triggered_only = yes
+
+	option = {
+		name = usar.401.a
+		add_to_variable = { USAR_tribunal_legitimacy = 5 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+		add_political_power = 25
+	}
+}
+
+### The Verdicts (Oct 1, 1946) ##############################
+country_event = {
+	id = usar.402
+	title = usar.402.t
+	desc = {
+		text = usar.402.d_strong
+		trigger = {
+			check_variable = { USAR_evidence > 59 }
+			check_variable = { USAR_tribunal_legitimacy > 49 }
+		}
+	}
+	desc = {
+		text = usar.402.d_mixed
+		trigger = {
+			NOT = {
+				AND = {
+					check_variable = { USAR_evidence > 59 }
+					check_variable = { USAR_tribunal_legitimacy > 49 }
+				}
+			}
+			check_variable = { USAR_evidence > 29 }
+		}
+	}
+	desc = {
+		text = usar.402.d_weak
+		trigger = { check_variable = { USAR_evidence < 30 } }
+	}
+	picture = GFX_report_event_usar_402
+	is_triggered_only = yes
+
+	option = {
+		name = usar.402.a
+		set_country_flag = USAR_imt_done
+		if = {
+			limit = {
+				check_variable = { USAR_evidence > 59 }
+				check_variable = { USAR_tribunal_legitimacy > 49 }
+			}
+			add_ideas = USAR_nuremberg_principles
+			add_political_power = 100
+			country_event = { id = usar.403 days = 14 }
+		}
+		else_if = {
+			limit = { check_variable = { USAR_evidence > 29 } }
+			add_stability = 0.03
+			add_political_power = 50
+			country_event = { id = usar.403 days = 14 }
+		}
+		else = {
+			add_timed_idea = { idea = USAR_victors_justice days = 730 }
+			add_stability = -0.03
+		}
+		custom_effect_tooltip = USAR_subsequent_trials_tt
+	}
+}
+
+### Goring Cheats the Hangman (Oct 15, 1946) ################
+country_event = {
+	id = usar.403
+	title = usar.403.t
+	desc = usar.403.d
+	picture = GFX_report_event_usar_403
+	is_triggered_only = yes
+
+	option = {
+		name = usar.403.a
+		add_war_support = -0.02
+	}
+}
+
+### The Doctors' Trial and the Nuremberg Code (Aug 1947) ####
+country_event = {
+	id = usar.405
+	title = usar.405.t
+	desc = usar.405.d
+	picture = GFX_report_event_usar_405
+	is_triggered_only = yes
+
+	option = {
+		name = usar.405.a
+		add_ideas = USAR_nuremberg_code
+		add_to_variable = { USAR_tribunal_legitimacy = 5 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+	}
+}
+
+### The Industrialists: Krupp, Flick, IG Farben (1947-48) ###
+country_event = {
+	id = usar.406
+	title = usar.406.t
+	desc = usar.406.d
+	picture = GFX_report_event_usar_406
+	is_triggered_only = yes
+
+	option = {
+		name = usar.406.a
+		ai_chance = { factor = 40 }
+		add_to_variable = { USAR_tribunal_legitimacy = 10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+		add_political_power = -25
+	}
+	option = {	# historical: light sentences, early releases by McCloy in 1951
+		name = usar.406.b
+		ai_chance = { factor = 60 }
+		set_country_flag = USAR_lenient_industrialists
+		add_to_variable = { USAR_tribunal_legitimacy = -10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+		add_political_power = 50
+	}
+}
+
+### The High Command Trial (1947-48) ########################
+country_event = {
+	id = usar.407
+	title = usar.407.t
+	desc = usar.407.d
+	picture = GFX_report_event_german_inspect_troops
+	is_triggered_only = yes
+
+	option = {
+		name = usar.407.a
+		ai_chance = { factor = 50 }
+		add_to_variable = { USAR_tribunal_legitimacy = 10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+	}
+	option = {	# historical: Halder writes history for the U.S. Army Historical Division
+		name = usar.407.b
+		ai_chance = { factor = 50 }
+		army_experience = 25
+		add_to_variable = { USAR_tribunal_legitimacy = -10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+	}
+}
+
+### The Rocket Men's Past ###################################
+country_event = {
+	id = usar.408
+	title = usar.408.t
+	desc = usar.408.d
+	picture = GFX_report_event_usar_408
+	fire_only_once = yes
+	trigger = {
+		original_tag = USA
+		has_country_flag = USAR_paperclip_done
+		has_country_flag = USAR_imt_done
+		check_variable = { USAR_evidence > 49 }
+	}
+	mean_time_to_happen = { days = 60 }
+
+	option = {	# historical: the JIOA rewrote the dossiers
+		name = usar.408.a
+		ai_chance = { factor = 70 }
+		add_to_variable = { USAR_tribunal_legitimacy = -15 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+		add_tech_bonus = { name = usar.408.a bonus = 0.5 uses = 1 category = rocketry }
+	}
+	option = {
+		name = usar.408.b
+		ai_chance = { factor = 30 }
+		add_to_variable = { USAR_tribunal_legitimacy = 10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+		add_political_power = -50
+	}
+}
+
+### Summary Justice (the Morgenthau path) ###################
+country_event = {
+	id = usar.409
+	title = usar.409.t
+	desc = usar.409.d
+	picture = GFX_report_event_generic_ruins
+	fire_only_once = yes
+	trigger = {
+		original_tag = USA
+		has_country_flag = USAR_summary_justice
+		USAR_germany_defeated = yes
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.409.a
+		ai_chance = { factor = 30 }
+		add_stability = -0.05
+		add_timed_idea = { idea = USAR_victors_justice days = 1095 }
+		every_country = {
+			limit = {
+				exists = yes
+				has_government = democratic
+				NOT = { tag = ROOT }
+			}
+			add_opinion_modifier = { target = ROOT modifier = USAR_victors_justice_opinion }
+		}
+	}
+	option = {	# Churchill and Stimson talk Truman round after all
+		name = usar.409.b
+		ai_chance = { factor = 70 }
+		clr_country_flag = USAR_summary_justice
+		set_country_flag = USAR_nuremberg_planning
+		set_variable = { USAR_tribunal_legitimacy = 5 }
+		set_variable = { USAR_evidence = 0 }
+		custom_effect_tooltip = USAR_nuremberg_unlock_tt
+	}
+}
+
+### Denazification ##########################################
+country_event = {
+	id = usar.410
+	title = usar.410.t
+	desc = usar.410.d
+	picture = GFX_report_event_usar_410
+	is_triggered_only = yes
+
+	option = {
+		name = usar.410.a
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = USAR_fragebogen days = 730 }
+		add_to_variable = { USAR_tribunal_legitimacy = 10 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+	}
+	option = {	# historical: amnesties from 1948 on; the Cold War came first
+		name = usar.410.b
+		ai_chance = { factor = 60 }
+		add_political_power = 75
+		add_to_variable = { USAR_tribunal_legitimacy = -5 }
+		clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+	}
+}

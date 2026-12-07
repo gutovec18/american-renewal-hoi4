@@ -1,0 +1,21 @@
+###########################################################
+# American Renewal - wartime conferences
+# (events/USAR_presidents_events.txt)
+###########################################################
+opinion_modifiers = {
+	USAR_second_front_promised = {	# Tehran: Overlord in May 1944
+		value = 20
+	}
+	USAR_second_front_delayed = {	# Tehran: the Mediterranean first
+		value = -20
+	}
+	USAR_mediterranean_backed = {
+		value = 15
+	}
+	USAR_yalta_partner = {	# Yalta: the Far Eastern agreement
+		value = 15
+	}
+	USAR_yalta_rebuffed = {
+		value = -15
+	}
+}

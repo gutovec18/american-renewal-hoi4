@@ -1,0 +1,137 @@
+###########################################################
+# American Renewal - U.S.-only subdoctrines.
+###########################################################
+
+USAR_sub_daylight_precision = {
+	track = heavy_aircraft
+	name = USAR_SUB_DAYLIGHT_PRECISION
+	description = USAR_SUB_DAYLIGHT_PRECISION_DESC
+	icon = GFX_doctrine_keypoint_bombing_medium
+
+	xp_cost = 100
+	xp_type = air
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	air_bombing_targetting = 0.1
+
+	rewards = {
+		norden_sights = {
+			air_strategic_bomber_bombing_factor = 0.1
+		}
+		combat_box_formation = {
+			category_strat_bomber = {
+				air_defence = 0.1
+			}
+		}
+		h2x_pathfinders = {
+			air_weather_penalty = -0.1
+		}
+		target_committee = {
+			strategic_bomb_visibility = -0.1
+		}
+		twenty_five_missions = {
+			air_training_xp_gain_factor = 0.1
+		}
+	}
+}
+
+USAR_sub_little_friends = {
+	track = fighter_aircraft
+	name = USAR_SUB_LITTLE_FRIENDS
+	description = USAR_SUB_LITTLE_FRIENDS_DESC
+	icon = GFX_doctrine_escort_relay_system_medium
+
+	xp_cost = 100
+	xp_type = air
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	air_escort_efficiency = 0.1
+
+	rewards = {
+		drop_tanks = {
+			air_range_factor = 0.1
+		}
+		release_the_fighters = {
+			category_fighter = {
+				air_attack = 0.1
+			}
+		}
+		relay_escort = {
+			air_escort_efficiency = 0.1
+		}
+		fighter_sweeps = {
+			air_superiority_efficiency = 0.05
+		}
+		ace_programs = {
+			air_ace_generation_chance_factor = 0.1
+		}
+	}
+}
+
+USAR_sub_cab_rank = {
+	track = strike_aircraft
+	name = USAR_SUB_CAB_RANK
+	description = USAR_SUB_CAB_RANK_DESC
+	icon = GFX_doctrine_ground_support_integration_medium
+
+	xp_cost = 100
+	xp_type = air
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	air_cas_efficiency = 0.05
+
+	rewards = {
+		vhf_radios_in_tanks = {
+			air_cas_efficiency = 0.1
+		}
+		rocket_rails = {
+			category_cas = {
+				air_ground_attack = 0.1
+			}
+		}
+		armed_reconnaissance = {
+			air_mission_efficiency = 0.05
+		}
+		fighter_bombers = {
+			category_fighter = {
+				air_ground_attack = 0.1
+			}
+		}
+		forward_airstrips = {
+			air_accidents_factor = -0.1
+		}
+	}
+}

@@ -1,0 +1,24 @@
+[h1]Version 0.1.0: First release[/h1]
+
+A historical rework of the United States from the Great Depression to the Korean War.
+
+[h2]Focus tree[/h2]
+[list]
+[*][b]Politics:[/b] Fireside Chats, Roosevelt's fight with the Supreme Court, executive reorganization, the 1938 purge, the third term, the Four Freedoms.
+[*][b]The New Deal:[/b] the WPA, the CCC, the TVA, Grand Coulee, rural electrification and labor laws, ending with a choice between priming the pump and balancing the budget.
+[*][b]Foreign policy:[/b] the neutrality debate, the Good Neighbor Policy, Cash and Carry, Destroyers for Bases, Lend-Lease, the Atlantic Charter, and the road to war with Japan: the embargoes and the Hull Note. Ends with a choice between Europe First and Pacific First.
+[*][b]Industry:[/b] strategic resources, the defense agencies, the War Production Board, the Detroit and West Coast arsenals, Liberty ships and the Miracle of Production.
+[*][b]Military:[/b] the army, armor, air force and navy branches, high command, the science branch leading to the Manhattan Project, and intelligence from the Coordinator of Information to the OSS.
+[*][b]After the war:[/b] the United Nations, Bretton Woods, the G.I. Bill, the Cold War, NATO and the Korean War.
+[/list]
+
+[h2]Systems[/h2]
+[list]
+[*][b]Three political meters:[/b] Great Depression, Interventionist sentiment and Congress. They shape the Great Depression and political climate spirits and gate the road to war.
+[*][b]Events and decisions[/b] for Lend-Lease, war production, the home front, strategic bombing, Normandy, the Pacific campaign, intelligence operations, the Nuremberg trials and the Korean War.
+[*][b]Historical generals and admirals[/b] with their own traits and decisions.
+[*][b]A U.S.-only technology tree[/b] with historical names. Every other country keeps vanilla research.
+[*][b]U.S. doctrines, spirits, laws, advisors and high command.[/b]
+[*][b]Public-domain photographs[/b] for focus icons and event pictures.
+[*][b]Optional DLC support:[/b] historical designs, military-industrial organizations, the intelligence agency and special projects.
+[/list]

@@ -1,0 +1,346 @@
+###########################################################
+# American Renewal - core scripted effects
+#
+# Three meters, all 0-100, stored as USA country variables:
+#   USAR_depression    how deep the Great Depression still is
+#   USAR_intervention  how ready the public is to get involved abroad
+#   USAR_congress      how much of Congress backs the administration
+#
+# Never change them directly: use the USAR_<meter>_<up|down>_<n>
+# effects in usar_meter_effects.txt, which call this one.
+###########################################################
+
+USAR_update_meters = {
+	clamp_variable = { var = USAR_depression min = 0 max = 100 }
+	clamp_variable = { var = USAR_intervention min = 0 max = 100 }
+	clamp_variable = { var = USAR_congress min = 0 max = 100 }
+	clamp_variable = { var = USAR_mobilization min = 0 max = 100 }
+
+	# --- Great Depression ---------------------------------------------
+	# At 100: -20% stability, -25% PP gain, +20% consumer goods,
+	#         -20% construction speed. Scales down linearly to 0.
+	set_variable = { USAR_dep_stability = USAR_depression }
+	multiply_variable = { USAR_dep_stability = -0.002 }
+	set_variable = { USAR_dep_pp = USAR_depression }
+	multiply_variable = { USAR_dep_pp = -0.0025 }
+	set_variable = { USAR_dep_cg = USAR_depression }
+	multiply_variable = { USAR_dep_cg = 0.002 }
+	set_variable = { USAR_dep_build = USAR_depression }
+	multiply_variable = { USAR_dep_build = -0.002 }
+
+	if = {
+		limit = {
+			check_variable = { USAR_depression < 1 }
+			has_dynamic_modifier = { modifier = USAR_great_depression_dm }
+		}
+		remove_dynamic_modifier = { modifier = USAR_great_depression_dm }
+		set_country_flag = USAR_depression_over
+		country_event = { id = usar.90 }
+	}
+
+	# --- Public opinion -----------------------------------------------
+	# 0 -> -15% war support, 50 -> 0, 100 -> +15%
+	set_variable = { USAR_opinion_ws = USAR_intervention }
+	subtract_from_variable = { USAR_opinion_ws = 50 }
+	multiply_variable = { USAR_opinion_ws = 0.003 }
+
+	# --- Congress -----------------------------------------------------
+	# 0 -> -20% PP gain, 50 -> 0, 100 -> +20%
+	set_variable = { USAR_congress_pp = USAR_congress }
+	subtract_from_variable = { USAR_congress_pp = 50 }
+	multiply_variable = { USAR_congress_pp = 0.004 }
+	USAR_congress_to_seats = yes	# the House and Senate panel follows the meter
+
+	# --- War mobilization ---------------------------------------------
+	# At 100: +15% factory output, +10% construction speed,
+	#         -12% consumer goods, -5% stability.
+	set_variable = { USAR_mob_ic = USAR_mobilization }
+	multiply_variable = { USAR_mob_ic = 0.0015 }
+	set_variable = { USAR_mob_build = USAR_mobilization }
+	multiply_variable = { USAR_mob_build = 0.001 }
+	set_variable = { USAR_mob_cg = USAR_mobilization }
+	multiply_variable = { USAR_mob_cg = -0.0012 }
+	set_variable = { USAR_mob_stab = USAR_mobilization }
+	multiply_variable = { USAR_mob_stab = -0.0005 }
+	if = {
+		limit = {
+			check_variable = { USAR_mobilization > 0 }
+			NOT = { has_dynamic_modifier = { modifier = USAR_war_mobilization_dm } }
+		}
+		add_dynamic_modifier = { modifier = USAR_war_mobilization_dm }
+	}
+}
+
+###########################################################
+# Congress: one value, two displays.
+# The Congress meter and vanilla's House/Senate seats (the Man the Guns
+# panel, its lobbying decisions and the vanilla elections) are kept equal:
+#  - a change to the meter moves both chambers by the same share of seats,
+#    keeping any difference between them;
+#  - a change to the seats (lobbying, elections, vanilla events) sets the
+#    meter to the average share of both chambers. Every vanilla seat change
+#    ends in USA_recalc_congress_icon_frames, which our copy of
+#    USA_scripted_effects.txt (tools/gen_congress.py) hooks.
+###########################################################
+
+USAR_congress_to_seats = {
+	if = {
+		limit = { has_variable = senators_total has_variable = USAR_congress_synced }
+		set_temp_variable = { usar_d = USAR_congress }
+		subtract_from_temp_variable = { usar_d = USAR_congress_synced }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { usar_d > 0.01 }
+					check_variable = { usar_d < -0.01 }
+				}
+			}
+			set_temp_variable = { usar_s = senators_total }
+			multiply_temp_variable = { usar_s = usar_d }
+			divide_temp_variable = { usar_s = 100 }
+			add_to_variable = { senators_support = usar_s }
+			round_variable = senators_support
+			clamp_variable = { var = senators_support min = 0 max = senators_total }
+			set_temp_variable = { usar_h = representatives_total }
+			multiply_temp_variable = { usar_h = usar_d }
+			divide_temp_variable = { usar_h = 100 }
+			add_to_variable = { representatives_support = usar_h }
+			round_variable = representatives_support
+			clamp_variable = { var = representatives_support min = 0 max = representatives_total }
+			set_country_flag = USAR_congress_syncing
+			USA_recalc_congress_icon_frames = yes
+			clr_country_flag = USAR_congress_syncing
+		}
+	}
+	set_variable = { USAR_congress_synced = USAR_congress }
+}
+
+USAR_congress_from_seats = {
+	set_temp_variable = { usar_s = senators_support }
+	divide_temp_variable = { usar_s = senators_total }
+	set_temp_variable = { usar_h = representatives_support }
+	divide_temp_variable = { usar_h = representatives_total }
+	add_to_temp_variable = { usar_s = usar_h }
+	multiply_temp_variable = { usar_s = 50 }
+	# One seat change (an election, a vanilla event) moves the meter by at most 10:
+	# vanilla's elections re-roll the chambers, which could swing Congress by 30 at once.
+	# When the change is capped, the seats are set back from the capped meter.
+	set_temp_variable = { usar_d = usar_s }
+	subtract_from_temp_variable = { usar_d = USAR_congress }
+	if = {
+		limit = { check_variable = { usar_d > 10 } }
+		set_temp_variable = { usar_s = USAR_congress }
+		add_to_temp_variable = { usar_s = 10 }
+		set_variable = { USAR_congress = usar_s }
+		clamp_variable = { var = USAR_congress min = 0 max = 100 }
+		USAR_congress_seats_from_meter = yes
+	}
+	else_if = {
+		limit = { check_variable = { usar_d < -10 } }
+		set_temp_variable = { usar_s = USAR_congress }
+		subtract_from_temp_variable = { usar_s = 10 }
+		set_variable = { USAR_congress = usar_s }
+		clamp_variable = { var = USAR_congress min = 0 max = 100 }
+		USAR_congress_seats_from_meter = yes
+	}
+	else = {
+		set_variable = { USAR_congress = usar_s }
+		set_variable = { USAR_congress_synced = usar_s }
+	}
+	USAR_update_meters = yes
+}
+
+# game start: seats from the starting meter (the history file's seats are vanilla's)
+USAR_congress_seats_from_meter = {
+	if = {
+		limit = { has_variable = senators_total }
+		set_variable = { senators_support = senators_total }
+		multiply_variable = { senators_support = USAR_congress }
+		divide_variable = { senators_support = 100 }
+		round_variable = senators_support
+		set_variable = { representatives_support = representatives_total }
+		multiply_variable = { representatives_support = USAR_congress }
+		divide_variable = { representatives_support = 100 }
+		round_variable = representatives_support
+		USA_congress_get_quorum = yes
+		set_country_flag = USAR_congress_syncing
+		USA_recalc_congress_icon_frames = yes
+		clr_country_flag = USAR_congress_syncing
+	}
+	set_variable = { USAR_congress_synced = USAR_congress }
+}
+
+USAR_init_meters = {
+	if = {
+		limit = { has_country_flag = USAR_1939_start }
+		# late 1938: the 1937 recession undid part of the recovery, Munich shook the
+		# isolationists, and the court fight and the 1938 midterms cost Roosevelt Congress
+		set_variable = { USAR_depression = 40 }
+		set_variable = { USAR_intervention = 25 }
+		set_variable = { USAR_congress = 45 }
+	}
+	else = {
+		set_variable = { USAR_depression = 60 }
+		set_variable = { USAR_intervention = 10 }
+		set_variable = { USAR_congress = 60 }
+	}
+	set_variable = { USAR_mobilization = 0 }
+	add_dynamic_modifier = { modifier = USAR_great_depression_dm }
+	add_dynamic_modifier = { modifier = USAR_political_climate_dm }
+	USAR_congress_seats_from_meter = yes
+	USAR_update_meters = yes
+}
+
+###########################################################
+# Building helpers for "anywhere suitable" construction.
+# State-specific construction is written inline in the focuses.
+###########################################################
+
+USAR_build_civ_factory_random = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+USAR_build_mil_factory_random = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+
+USAR_build_dockyard_random = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			is_coastal = yes
+			free_building_slots = { building = dockyard size > 0 include_locked = yes }
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+
+USAR_build_infrastructure_random = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			free_building_slots = { building = infrastructure size > 0 }
+		}
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+
+###########################################################
+# Lend-Lease bookkeeping. Scope: USA, FROM = recipient.
+###########################################################
+
+USAR_record_lend_lease_shipment = {
+	add_to_variable = { USAR_ll_shipments = 1 }
+	FROM = {
+		add_to_variable = { USAR_ll_received = 1 }
+		add_opinion_modifier = { target = ROOT modifier = USAR_lend_lease }
+	}
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { USAR_ll_shipments > 9 } NOT = { has_country_flag = USAR_ll_milestone_10 } }
+			set_country_flag = USAR_ll_milestone_10
+			country_event = { id = usar.201 days = 1 }
+		}
+		if = {
+			limit = { check_variable = { USAR_ll_shipments > 29 } NOT = { has_country_flag = USAR_ll_milestone_30 } }
+			set_country_flag = USAR_ll_milestone_30
+			country_event = { id = usar.202 days = 1 }
+		}
+	}
+}
+
+###########################################################
+# Timed ideas that may already be active: refresh instead of stacking.
+###########################################################
+
+USAR_island_hopping_bonus = {
+	if = {
+		limit = { has_idea = USAR_island_hopping }
+		remove_ideas = USAR_island_hopping
+	}
+	add_timed_idea = { idea = USAR_island_hopping days = 120 }
+}
+
+###########################################################
+# Strategic bombing: chance of heavy bomber losses on a raid.
+# Long-range escorts cut the odds sharply.
+###########################################################
+
+USAR_bomber_losses_roll = {
+	random_list = {
+		40 = {
+			modifier = { factor = 0.25 has_country_flag = USAR_long_range_escorts }
+			country_event = { id = usar.250 }
+		}
+		60 = { }
+	}
+}
+
+###########################################################
+# D-Day. Called from the weather event usar.150.
+# Every preparation that was finished pays off here.
+###########################################################
+
+USAR_launch_overlord = {
+	set_country_flag = USAR_overlord_launched
+	add_timed_idea = { idea = USAR_overlord days = 180 }
+	if = {
+		limit = { has_country_flag = USAR_mulberry }
+		add_timed_idea = { idea = USAR_mulberry_harbours days = 180 }
+	}
+	if = {
+		limit = { has_country_flag = USAR_neptune }
+		add_timed_idea = { idea = USAR_neptune_fire_support days = 90 }
+	}
+	if = {
+		limit = { has_country_flag = USAR_fortitude }
+		GER = { add_timed_idea = { idea = USAR_fortitude_deceived days = 90 } }
+	}
+	if = {
+		limit = { has_country_flag = USAR_resistance_ready }
+		GER = { add_timed_idea = { idea = USAR_maquis_uprising days = 90 } }
+	}
+	if = {
+		limit = { check_variable = { USAR_ger_transport > 39 } }
+		GER = { add_timed_idea = { idea = USAR_rail_paralysis days = 90 } }
+	}
+	if = {
+		limit = { check_variable = { USAR_lw_defense < 30 } }
+		add_timed_idea = { idea = USAR_air_supremacy days = 120 }
+	}
+	if = {
+		limit = { has_country_flag = USAR_fusag }
+		GER = { add_timed_idea = { idea = USAR_waiting_for_patton days = 60 } }
+	}
+	if = {
+		limit = { has_country_flag = USAR_marshall_overlord }
+		add_timed_idea = { idea = USAR_marshall_leads_overlord days = 120 }
+	}
+	add_war_support = 0.05
+	country_event = { id = usar.151 days = 1 }
+	country_event = { id = usar.153 days = 190 }
+}
+
+###########################################################
+# Vanilla's Neutrality Act spirit (the 1939 start has it) is removed only by
+# vanilla focuses that this tree replaces. Cash and Carry ends it, as the
+# Neutrality Act of November 1939 did; going to war ends it in any case.
+USAR_end_neutrality_act = {
+	if = { limit = { has_idea = USA_neutrality_act_aat } remove_ideas = USA_neutrality_act_aat }
+	if = { limit = { has_idea = USA_neutrality_act } remove_ideas = USA_neutrality_act }
+}

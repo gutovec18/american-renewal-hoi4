@@ -1,0 +1,9 @@
+﻿l_braz_por:
+ USAR_preview_great_depression:0 "The Great Depression"
+ USAR_preview_great_depression_desc:0 "A quarter of the workforce was out of work in 1933, and recovery is still fragile. In game this spirit changes with the §YDepression§! meter in the American Politics decisions: the New Deal, rearmament and war production bring it down."
+ USAR_preview_political_climate:0 "The Political Climate"
+ USAR_preview_great_depression_1939:0 "$USAR_preview_great_depression$"
+ USAR_preview_great_depression_1939_desc:0 "$USAR_preview_great_depression_desc$"
+ USAR_preview_political_climate_1939:0 "$USAR_preview_political_climate$"
+ USAR_preview_political_climate_1939_desc:0 "$USAR_preview_political_climate_desc$"
+ USAR_preview_political_climate_desc:0 "Public opinion on intervention and the mood of Congress. In game this spirit changes with the §YIntervention§! and §YCongress§! meters."

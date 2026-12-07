@@ -1,0 +1,47 @@
+[h1]Version 0.2.1: Focus tree balance and readability[/h1]
+
+This update is about playing the focus tree: what each focus does, what it needs and when it should open.
+
+[h2]Balance[/h2]
+[list]
+[*][b]Research slots come at their historical time.[/b] Before this, a research slot could be had within 35 days of the 1936 start.
+[list]
+[*][b]Organize Defense Research[/b] (the NDRC) opens in June 1940, or earlier if you are at war or Interventionist sentiment reaches 35.
+[*][b]Mobilize American Science[/b] (the OSRD) opens in June 1941, or earlier at war.
+[*]Each now takes 70 days.
+[/list]
+[*][b]Rearmament follows public opinion.[/b] The focuses that hand out free factories and shipyards before the war now need Interventionist sentiment (or a war):
+[list]
+[*]Mobilize Industry for Defense and West Coast Shipyards: 25
+[*]Very Heavy Bomber Program and the Two-Ocean Navy Act: 30
+[*]Government-Built Defense Plants: 35
+[*]Mass-Produced Cargo Ships (Liberty ships): 40
+[*]A Bomber Assembly Line (Willow Run): 45
+[/list]
+[*][b]Weak focuses buffed:[/b]
+[list]
+[*]FBI Counter-Espionage: -50% enemy subversion, +20% detection of enemy operatives, +2% stability.
+[*]Honor the Infantry (the Combat Infantryman Badge): +10% morale, +3% organization.
+[*]Airborne Divisions: +10% special forces cap, +5% special forces attack and defense.
+[/list]
+[/list]
+
+[h2]Clearer focuses[/h2]
+[list]
+[*][b]97 minor focuses have names that say what they do[/b], such as "West Coast Shipyards", "Convert the Car Plants" or "Stockpile Strategic Metals". Each description still opens with the historical name (the Kaiser Shipyards, Retool Detroit, the Metals Reserve Company), and the historical text follows as before. Major focuses and named equipment keep their names: Lend-Lease, the Manhattan Project, the Marshall Plan, the M4 Sherman, the Essex class.
+[*][b]Every requirement now reads as a plain sentence with the current value.[/b] Locked focuses and decisions used to show raw script, for example on the Intelligence branch. Now they say "Interventionist sentiment is at least 30 (now 10)", "Saipan (the Marianas) is held by us or an ally" or "Operation Overlord has been launched". 61 requirements across the focus tree and decisions were rewritten.
+[/list]
+
+[h2]Fixes[/h2]
+[list]
+[*][b]Lend-Lease can no longer be locked out.[/b] Destroyers for Bases needed Britain to be at war with Germany in particular. Without that war, Lend-Lease and everything after it stayed closed for the whole game. It now needs Britain at war with anyone, and it is skipped if Britain no longer exists or has capitulated.
+[*][b]Fixed the "?" icon[/b] on every focus that could be started. The animated highlight for the mod's own focus icons was missing.
+[/list]
+
+[h2]How to play the tree[/h2]
+[list]
+[*][b]1936-38:[/b] Fight the Depression with the Second New Deal. Settle the Court fight. Keep Congress on your side with the Congress decisions, especially the 1938 midterms. Start the army, navy and air roots in parallel.
+[*][b]1937-40:[/b] Raise Interventionist sentiment, which starts at 10. Use the Neutrality Question, Quarantine the Aggressors, the fireside chats and the embargoes on Japan. Each step opens more of the tree: Cash and Carry at 25, the intelligence service at 30, Destroyers for Bases at 35, the Arsenal of Democracy at 40, Lend-Lease at 50 (with Congress at 50).
+[*][b]1940-41:[/b] Rearm, open defense research, and start the Uranium Committee after Einstein's letter.
+[*][b]At war:[/b] Europe First or Pacific First, the War Production Board, high command, and the operations decisions. Start Oak Ridge and Hanford early: the bombs need 540 and 365 days of production.
+[/list]

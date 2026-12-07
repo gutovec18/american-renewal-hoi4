@@ -1,0 +1,36 @@
+[h1]Version 0.3.0: The Presidents[/h1]
+
+[h2]Roosevelt's successor[/h2]
+[list]
+[*][b]The 1944 Democratic Convention.[/b] In July 1944 a Roosevelt serving a third term chooses his running mate in Chicago: [b]Harry S. Truman[/b] (the historical choice, which pleases Congress), [b]Henry A. Wallace[/b] (the sitting vice president, which angers the party's conservatives) or [b]James F. Byrnes[/b] (the "assistant president", which alienates labor and Black voters).
+[*][b]Warm Springs, 12 April 1945.[/b] Roosevelt dies and his running mate takes the oath. The new president gets his own portrait and leader trait: Truman "The Buck Stops Here", Wallace "Century of the Common Man" or Byrnes "Southern Power Broker". The nation mourns for 30 days, and the whole world gets the news.
+[*][b]"The Most Terrible Weapon."[/b] If the Manhattan Project is under way, Secretary Stimson briefs the new president on the bomb 13 days later.
+[/list]
+
+[h2]The wartime conferences[/h2]
+[list]
+[*][b]Tehran (November 1943).[/b] Promise Stalin a cross-Channel invasion in May 1944 (Overlord), or back Churchill's Mediterranean strategy. Each choice changes how the Soviet Union and Britain see you.
+[*][b]Yalta (February 1945).[/b] Agree to Stalin's Far East terms or refuse them. If you agree, the Soviet Union declares war on Japan three months after Germany falls (from 8 August 1945), as it did historically, and sweeps into Manchuria. All countries see this as a news event.
+[/list]
+
+[h2]The postwar presidency[/h2]
+[list]
+[*][b]Executive Order 9981 (July 1948).[/b] Desegregate the armed forces (a manpower and morale bonus at a cost in Congress), or leave segregation in place.
+[*][b]The 1948 election.[/b] Will the Chicago Tribune's "Dewey Defeats Truman" headline come true? The incumbent can win, or Thomas E. Dewey can take the White House for the Republicans.
+[/list]
+
+[h2]The Korean War, as it was fought[/h2]
+[list]
+[*][b]The two Koreas have their proper names.[/b] The South is now the [b]Republic of Korea[/b] (before, just "Korea"); the North is the Democratic People's Republic of Korea. Both use their historical flags.
+[*][b]Moscow arms the North, but never goes to war.[/b] Once the North invades, the Soviet Union ships rifles, trucks, artillery and T-34s to the North every month for as long as the war lasts.
+[*][b]MiG Alley.[/b] From 1 November 1950 the Soviet 64th Fighter Aviation Corps flies MiG-15s in North Korean markings. The North gets the planes, an airfield near Pyongyang and a strong air spirit. A new event asks whether to keep the secret, as Washington did, or to expose it.
+[*][b]The Chinese People's Volunteers.[/b] China no longer declares war. If you cross the 38th parallel, nine Chinese armies (the 13th and 9th Army Groups) and 300,000 men join the Korean People's Army as "volunteers". China stays at peace with everyone and cannot appear at the peace conference: the North is the only enemy you fight.
+[*][b]Fixed: the United States now actually enters the Korean War.[/b] Choosing to fight under the UN flag could leave America out of the war. If joining South Korea's war fails, the U.S. now declares war on the North directly.
+[*][b]Fixed: the North's Soviet T-34s.[/b] They could arrive as zero tanks if the Soviet Union had not researched them yet.
+[/list]
+
+[h2]Notes[/h2]
+[list]
+[*]These events need a democratic United States whose Roosevelt took a third term in 1940. The 1944 election itself is still vanilla's event.
+[*]Portraits: the Truman and Wallace portraits are public-domain photographs (National Archives / Truman Library, and Harris & Ewing, 1937). See CREDITS_PORTRAITS.md.
+[/list]

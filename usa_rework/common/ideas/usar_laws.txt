@@ -1,0 +1,109 @@
+###########################################################
+# American Renewal - U.S.-only laws.
+# They sit in the vanilla law groups next to the normal laws
+# (only the USA ever sees them) and are unlocked by focuses.
+###########################################################
+ideas = {
+
+	mobilization_laws = {
+
+		# The Selective Training and Service Act (Sept 1940).
+		USAR_selective_service_law = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = USA }
+			available = { has_completed_focus = USAR_selective_service_act }
+			cost = 150
+			removal_cost = -1
+			level = 5
+			modifier = {
+				conscription = 0.035
+				training_time_factor = -0.05
+			}
+			ai_will_do = { factor = 5 }
+		}
+
+		# Draft extension and the 18-year-old draft (Nov 1942).
+		USAR_total_selective_service = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = USA }
+			available = {
+				has_war = yes
+				has_completed_focus = USAR_war_manpower_commission
+			}
+			cost = 150
+			removal_cost = -1
+			level = 4
+			modifier = {
+				conscription = 0.06
+				training_time_factor = 0.05
+			}
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	economy = {
+
+		# Arming the Allies before arming ourselves: partial
+		# mobilization tuned for Lend-Lease production.
+		USAR_arsenal_economy = {
+			picture = generic_production_bonus
+			allowed = { original_tag = USA }
+			available = { has_completed_focus = USAR_arsenal_of_democracy }
+			cost = 150
+			removal_cost = -1
+			modifier = {
+				consumer_goods_expected_value = 0.25
+				conversion_cost_civ_to_mil_factor = -0.15
+				production_factory_efficiency_gain_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+			ai_will_do = { factor = 10 }
+		}
+
+		# The War Production Board's economy: deeper than a war
+		# economy, but still with meat on Sundays.
+		USAR_american_war_economy = {
+			picture = war_economy
+			allowed = { original_tag = USA }
+			available = {
+				has_war = yes
+				has_completed_focus = USAR_war_production_board
+			}
+			cost = 150
+			removal_cost = -1
+			modifier = {
+				consumer_goods_expected_value = 0.17
+				conversion_cost_civ_to_mil_factor = -0.25
+				conversion_cost_mil_to_civ_factor = -0.25
+				production_factory_max_efficiency_factor = 0.05
+				factory_energy_consumption = 0.25
+			}
+			ai_will_do = { factor = 20 }
+		}
+	}
+
+	trade_laws = {
+
+		# Cash and Carry (Nov 1939): belligerents may buy arms if
+		# they pay cash and carry them in their own ships.
+		USAR_cash_and_carry_trade = {
+			picture = free_trade
+			allowed = { original_tag = USA }
+			available = {
+				has_completed_focus = USAR_cash_and_carry
+				has_war = no
+			}
+			cost = 150
+			removal_cost = -1
+			modifier = {
+				min_export = 0.4
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_speed_buildings_factor = 0.10
+				research_speed_factor = 0.05
+				trade_opinion_factor = 0.20
+			}
+			ai_will_do = { factor = 5 }
+		}
+	}
+}

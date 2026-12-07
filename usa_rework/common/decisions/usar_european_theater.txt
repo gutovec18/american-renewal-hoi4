@@ -1,0 +1,162 @@
+###########################################################
+# The European Theater: Bolero -> Torch -> Husky -> Overlord
+#
+# Overlord is a set of preparations, each adding to the landing:
+#   Bolero (required)      - the build-up in Britain
+#   Neptune                - naval fire support
+#   Mulberry Harbours      - supply over the beaches
+#   Fortitude              - deception: German reserves held at Calais
+#   Jedburghs (Intel)      - the Resistance rises on D-Day
+#   Transportation Plan    - (Air) rail network wrecked
+#   Air supremacy          - (Air) Luftwaffe defense below 30
+# Then the weather event decides when (and how well) it goes in.
+###########################################################
+
+USAR_european_theater_category = {
+
+	USAR_eto_bolero = {
+		icon = generic_operation
+		available = {
+			country_exists = ENG
+			ENG = { has_war_with = GER has_capitulated = no }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = {
+			custom_effect_tooltip = USAR_eto_bolero_tt
+		}
+		remove_effect = {
+			set_country_flag = USAR_bolero
+			army_experience = 15
+			ENG = { add_opinion_modifier = { target = ROOT modifier = USAR_atlantic_charter } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_torch = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_bolero }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = usar.601 days = 90 }
+			set_country_flag = USAR_torch
+			add_timed_idea = { idea = USAR_torch_landings days = 120 }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_husky = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_torch }
+		available = {
+			has_war_with = ITA
+			ITA = { has_capitulated = no }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = usar.602 days = 25 }
+			set_country_flag = USAR_husky
+			add_timed_idea = { idea = USAR_husky_landings days = 120 }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	### Overlord preparations #################################
+
+	USAR_eto_neptune = {
+		icon = generic_naval
+		visible = { has_country_flag = USAR_bolero }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { custom_effect_tooltip = USAR_overlord_prep_tt }
+		remove_effect = {
+			set_country_flag = USAR_neptune
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_mulberry = {
+		icon = generic_construction
+		visible = { has_country_flag = USAR_bolero }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = { custom_effect_tooltip = USAR_overlord_prep_tt }
+		remove_effect = { set_country_flag = USAR_mulberry }
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_fortitude = {
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_bolero }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = { custom_effect_tooltip = USAR_overlord_prep_tt }
+		remove_effect = { set_country_flag = USAR_fortitude }
+		ai_will_do = { factor = 5 }
+	}
+
+	### D-Day ##################################################
+
+	USAR_eto_overlord = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_bolero }
+		available = {
+			date > 1943.6.1
+			ENG = { has_war_with = GER has_capitulated = no }
+			custom_trigger_tooltip = { tooltip = USAR_req_not_overlord_launched_tt NOT = { has_country_flag = USAR_overlord_launched } }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_eto_overlord_tt
+			country_event = { id = usar.150 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	USAR_eto_cobra = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_overlord_launched }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_15_allied_tt 15 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = usar.603 days = 30 }
+			add_timed_idea = { idea = USAR_cobra_breakout days = 90 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_dragoon = {
+		icon = generic_operation
+		visible = { has_country_flag = USAR_overlord_launched }
+		available = { custom_trigger_tooltip = { tooltip = USAR_req_husky_tt has_country_flag = USAR_husky } }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = USAR_dragoon_landings days = 90 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_eto_market_garden = {
+		ai_will_do = { factor = 2 }  # gen_ai_weights
+		icon = generic_operation
+		visible = { has_completed_focus = USAR_airborne_test_platoon }
+		available = { custom_trigger_tooltip = { tooltip = USAR_req_overlord_launched_tt has_country_flag = USAR_overlord_launched } }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = { country_event = { id = usar.152 } }
+	}
+}

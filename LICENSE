@@ -1,0 +1,28 @@
+American Renewal: USA Rework
+Copyright (c) 2026 the American Renewal author (GitHub: @gutovec18)
+All rights reserved, except as granted below.
+
+You MAY, without asking:
+  - download, read and study the files, and play the mod;
+  - learn from the code and use the techniques in your own work;
+  - make and publish your own compatibility patches, submods or translations
+    that require American Renewal as a dependency, as long as they do not
+    include copies of its files beyond what the patch needs to work;
+  - fork this repository to send fixes back as pull requests.
+
+You may NOT, without written permission from the author:
+  - reupload the mod, or a modified version of it, to the Steam Workshop,
+    Paradox Mods or any other site;
+  - copy substantial parts of it (focus trees, events, decisions, scripts,
+    localisation, generator tools) into another published mod;
+  - sell it or any part of it.
+
+The photographs used for portraits, focus icons and event pictures are in
+the public domain; see usa_rework/CREDITS.md and usa_rework/CREDITS_PORTRAITS.md.
+This license covers only the author's own work, not those images, nor
+Hearts of Iron IV itself, which belongs to Paradox Interactive.
+
+THE MOD IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+To ask for permission, open an issue on this repository or contact the author
+on the American Renewal Discord.

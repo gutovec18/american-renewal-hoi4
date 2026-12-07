@@ -1,0 +1,613 @@
+﻿###########################################################
+# American Renewal - domestic & road-to-war events
+#   usar.1-34   politics, economy, the road to war
+#   usar.71     the Hull Note
+#   usar.90     the Depression ends
+# Theater, air, intelligence and home-front events live in
+# USAR_war_events.txt
+###########################################################
+
+add_namespace = usar
+
+### 1936 Presidential Election ###########################
+country_event = {
+	id = usar.1
+	title = usar.1.t
+	desc = usar.1.d
+	picture = GFX_report_event_usar_1
+	fire_only_once = yes
+	trigger = { tag = USA date > 1936.11.3 }
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.1.a
+		USAR_congress_up_10 = yes
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+}
+
+### Flint Sit-Down Strike #################################
+country_event = {
+	id = usar.2
+	title = usar.2.t
+	desc = usar.2.d
+	picture = GFX_report_event_usar_2
+	fire_only_once = yes
+	trigger = { tag = USA date > 1937.1.5 }
+	mean_time_to_happen = { days = 5 }
+
+	option = {
+		name = usar.2.a # historical: refuse to send troops, push for talks
+		ai_chance = { factor = 80 }
+		add_stability = 0.02
+		USAR_congress_down_5 = yes
+	}
+	option = {
+		name = usar.2.b
+		ai_chance = { factor = 20 }
+		add_stability = -0.03
+		USAR_congress_up_5 = yes
+		USAR_depression_up_5 = yes
+	}
+}
+
+### Ohio River Flood of 1937 ##############################
+country_event = {
+	id = usar.3
+	title = usar.3.t
+	desc = usar.3.d
+	picture = GFX_report_event_usar_3
+	fire_only_once = yes
+	trigger = { tag = USA date > 1937.1.24 }
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.3.a
+		ai_chance = { factor = 80 }
+		add_political_power = -35
+		add_stability = 0.02
+	}
+	option = {
+		name = usar.3.b
+		ai_chance = { factor = 20 }
+		add_stability = -0.03
+		USAR_depression_up_5 = yes
+	}
+}
+
+### The Court Bill ########################################
+country_event = {
+	id = usar.10
+	title = usar.10.t
+	desc = usar.10.d
+	picture = GFX_report_event_usar_10
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = USAR_1939_start } }	# 1939 start: the bill was already lost in 1937
+
+	option = {
+		name = usar.10.a
+		ai_chance = { factor = 30 }
+		add_political_power = -50
+		custom_effect_tooltip = USAR_court_vote_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { USAR_congress > 69 } }
+				country_event = { id = usar.11 days = 30 }
+			}
+			else = {
+				country_event = { id = usar.13 days = 30 }
+			}
+		}
+	}
+	option = {
+		name = usar.10.b
+		ai_chance = { factor = 70 }
+		USAR_congress_down_5 = yes
+	}
+}
+
+country_event = {
+	id = usar.11
+	title = usar.11.t
+	desc = usar.11.d
+	picture = GFX_report_event_usar_11
+	is_triggered_only = yes
+
+	option = {
+		name = usar.11.a
+		add_ideas = USAR_court_packed
+		USAR_congress_down_10 = yes
+	}
+}
+
+country_event = {
+	id = usar.12
+	title = usar.12.t
+	desc = usar.12.d
+	picture = GFX_report_event_usar_12
+	is_triggered_only = yes
+
+	option = {
+		name = usar.12.a
+		add_political_power = 75
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = usar.13
+	title = usar.13.t
+	desc = usar.13.d
+	picture = GFX_report_event_usar_13
+	is_triggered_only = yes
+
+	option = {
+		name = usar.13.a
+		USAR_congress_down_15 = yes
+		add_stability = -0.05
+	}
+}
+
+### A Switch in Time #######################################
+country_event = {
+	id = usar.14
+	title = usar.14.t
+	desc = usar.14.d
+	picture = GFX_report_event_usar_14
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1937.3.29
+		NOT = { has_idea = USAR_court_packed }
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.14.a
+		add_stability = 0.02
+		USAR_depression_down_3 = yes
+	}
+}
+
+### The 1938 Purge ##########################################
+country_event = {
+	id = usar.15
+	title = usar.15.t
+	desc = usar.15.d
+	picture = GFX_report_event_usar_15
+	is_triggered_only = yes
+
+	option = {
+		name = usar.15.a
+		random_list = {
+			30 = {
+				custom_effect_tooltip = USAR_purge_success_tt
+				USAR_congress_up_20 = yes
+			}
+			70 = {
+				custom_effect_tooltip = USAR_purge_failure_tt
+				USAR_congress_down_10 = yes
+				add_stability = -0.03
+			}
+		}
+	}
+}
+
+### The Roosevelt Recession #################################
+country_event = {
+	id = usar.20
+	title = usar.20.t
+	desc = usar.20.d
+	picture = GFX_report_event_usar_20
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1937.9.1
+		NOT = { has_country_flag = USAR_pump_primed }
+	}
+	mean_time_to_happen = { days = 10 }
+
+	option = {
+		name = usar.20.a # historical: return to spending in spring 1938
+		ai_chance = { factor = 70 }
+		add_political_power = -50
+		USAR_depression_up_10 = yes
+	}
+	option = {
+		name = usar.20.b
+		ai_chance = { factor = 30 }
+		USAR_depression_up_20 = yes
+		USAR_congress_up_5 = yes
+	}
+}
+
+### USS Panay Incident ######################################
+country_event = {
+	id = usar.21
+	title = usar.21.t
+	desc = usar.21.d
+	picture = GFX_report_event_usar_21
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1937.12.12
+		country_exists = JAP
+		JAP = { has_war = yes }
+		NOT = { has_war_with = JAP }
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.21.a # historical: accept apology and indemnity
+		ai_chance = { factor = 80 }
+		USAR_intervention_up_5 = yes
+	}
+	option = {
+		name = usar.21.b
+		ai_chance = { factor = 20 }
+		USAR_intervention_up_10 = yes
+		JAP = { add_opinion_modifier = { target = ROOT modifier = USAR_embargo } }
+	}
+}
+
+### The Ludlow Amendment ####################################
+country_event = {
+	id = usar.22
+	title = usar.22.t
+	desc = usar.22.d
+	picture = GFX_report_event_usar_22
+	fire_only_once = yes
+	trigger = { tag = USA date > 1938.1.10 }
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.22.a # historical: the administration lobbies it down, 209-188
+		ai_chance = { factor = 80 }
+		add_political_power = -25
+		USAR_congress_down_5 = yes
+	}
+	option = {
+		name = usar.22.b
+		ai_chance = { factor = 20 }
+		random_list = {
+			60 = { USAR_intervention_down_5 = yes }
+			40 = { USAR_intervention_down_10 = yes add_war_support = -0.05 }
+		}
+	}
+}
+
+### 1938 Midterms ###########################################
+country_event = {
+	id = usar.23
+	title = usar.23.t
+	desc = usar.23.d
+	picture = GFX_report_event_usar_23
+	fire_only_once = yes
+	trigger = { tag = USA date > 1938.11.8 }
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.23.a
+		if = {
+			limit = { check_variable = { USAR_depression > 39 } }
+			USAR_congress_down_20 = yes
+		}
+		else_if = {
+			limit = { check_variable = { USAR_depression > 19 } }
+			USAR_congress_down_15 = yes
+		}
+		else = {
+			USAR_congress_down_5 = yes
+		}
+	}
+}
+
+### The War of the Worlds ###################################
+country_event = {
+	id = usar.24
+	title = usar.24.t
+	desc = usar.24.d
+	picture = GFX_report_event_usar_24
+	fire_only_once = yes
+	trigger = { tag = USA date > 1938.10.30 }
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.24.a
+		add_war_support = 0.01
+	}
+	option = {
+		name = usar.24.b
+		add_stability = 0.01
+	}
+}
+
+### The Einstein-Szilard Letter #############################
+country_event = {
+	id = usar.25
+	title = usar.25.t
+	desc = usar.25.d
+	picture = GFX_report_event_usar_25
+	fire_only_once = yes
+	trigger = { tag = USA date > 1939.10.11 }
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.25.a # historical: the Advisory Committee on Uranium
+		set_country_flag = USAR_einstein_letter
+		custom_effect_tooltip = USAR_einstein_letter_tt
+	}
+	option = {
+		name = usar.25.b
+		set_country_flag = USAR_einstein_letter
+		custom_effect_tooltip = USAR_einstein_letter_tt
+		add_political_power = -75
+		add_tech_bonus = {
+			name = usar.25.b
+			bonus = 0.5
+			uses = 1
+			category = nuclear
+		}
+	}
+}
+
+### War in Europe ###########################################
+country_event = {
+	id = usar.26
+	title = usar.26.t
+	desc = usar.26.d
+	picture = GFX_report_event_usar_26
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		country_exists = GER
+		GER = { OR = { has_war_with = ENG has_war_with = FRA has_war_with = POL } }
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {
+		name = usar.26.a
+		USAR_intervention_up_10 = yes
+	}
+}
+
+### The Fall of France ######################################
+country_event = {
+	id = usar.27
+	title = usar.27.t
+	desc = usar.27.d
+	picture = GFX_report_event_usar_27
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		country_exists = FRA
+		FRA = { has_capitulated = yes }
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {
+		name = usar.27.a
+		USAR_intervention_up_20 = yes
+		add_war_support = 0.03
+	}
+}
+
+### This is London ##########################################
+country_event = {
+	id = usar.28
+	title = usar.28.t
+	desc = usar.28.d
+	picture = GFX_report_event_usar_28
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1940.9.7
+		has_war = no
+		country_exists = ENG
+		ENG = { has_war_with = GER has_capitulated = no }
+	}
+	mean_time_to_happen = { days = 5 }
+
+	option = {
+		name = usar.28.a
+		USAR_intervention_up_5 = yes
+	}
+}
+
+### The 1940 Election #######################################
+country_event = {
+	id = usar.29
+	title = usar.29.t
+	desc = {
+		text = usar.29.d_third_term
+		trigger = { has_country_flag = USAR_third_term }
+	}
+	desc = {
+		text = usar.29.d_tradition
+		trigger = { NOT = { has_country_flag = USAR_third_term } }
+	}
+	picture = GFX_report_event_usar_29
+	fire_only_once = yes
+	trigger = { tag = USA date > 1940.11.5 }
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.29.a
+		trigger = { has_country_flag = USAR_third_term }
+		add_political_power = 100
+		USAR_congress_up_5 = yes
+		add_stability = 0.03
+	}
+	option = {
+		name = usar.29.b
+		trigger = { NOT = { has_country_flag = USAR_third_term } }
+		USAR_congress_down_10 = yes
+		add_stability = -0.02
+	}
+}
+
+### Executive Order 8802 / March on Washington ##############
+country_event = {
+	id = usar.30
+	title = usar.30.t
+	desc = usar.30.d
+	picture = GFX_report_event_usar_30
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1941.6.1
+		NOT = { has_country_flag = USAR_eo_8802_signed }
+	}
+	mean_time_to_happen = { days = 10 }
+
+	option = {
+		name = usar.30.a # historical: signed June 25, 1941; the march is called off
+		ai_chance = { factor = 90 }
+		complete_national_focus = USAR_executive_order_8802
+	}
+	option = {
+		name = usar.30.b
+		ai_chance = { factor = 10 }
+		add_stability = -0.05
+		add_war_support = -0.02
+		USAR_congress_up_5 = yes
+	}
+}
+
+### Des Moines ##############################################
+country_event = {
+	id = usar.31
+	title = usar.31.t
+	desc = usar.31.d
+	picture = GFX_report_event_usar_31
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1941.9.11
+		has_war = no
+		country_exists = GER
+		GER = { has_war = yes }
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.31.a
+		USAR_intervention_up_10 = yes
+	}
+}
+
+### USS Reuben James ########################################
+country_event = {
+	id = usar.32
+	title = usar.32.t
+	desc = usar.32.d
+	picture = GFX_report_event_usar_32
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1941.10.31
+		has_completed_focus = USAR_neutrality_patrol
+		NOT = { has_war_with = GER }
+		ENG = { has_war_with = GER }
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.32.a
+		USAR_intervention_up_10 = yes
+		USAR_congress_up_5 = yes
+	}
+}
+
+### A Date Which Will Live in Infamy ########################
+country_event = {
+	id = usar.33
+	title = usar.33.t
+	desc = usar.33.d
+	picture = GFX_report_event_usar_33
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = JAP
+	}
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.33.a
+		set_country_flag = USAR_fought_japan
+		USAR_end_neutrality_act = yes
+		if = {
+			limit = { NOT = { has_completed_focus = USAR_mark_14_torpedo } }
+			add_ideas = USAR_faulty_torpedoes
+		}
+		custom_effect_tooltip = USAR_intervention_max_tt
+		hidden_effect = {
+			set_variable = { USAR_intervention = 100 }
+			USAR_update_meters = yes
+			country_event = { id = usar.300 days = 74 }
+		}
+		USAR_congress_up_20 = yes
+		add_war_support = 0.15
+	}
+}
+
+### Germany Declares War ####################################
+country_event = {
+	id = usar.34
+	title = usar.34.t
+	desc = usar.34.d
+	picture = GFX_report_event_usar_34
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = GER
+	}
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.34.a
+		set_country_flag = USAR_fought_germany
+		USAR_end_neutrality_act = yes
+		USAR_intervention_up_20 = yes
+		add_war_support = 0.05
+	}
+}
+
+### The Hull Note ###########################################
+country_event = {
+	id = usar.71
+	title = usar.71.t
+	desc = usar.71.d
+	picture = GFX_report_event_usar_71
+	is_triggered_only = yes
+
+	option = {
+		name = usar.71.a # historical: the ten-point note of Nov 26, 1941
+		ai_chance = { factor = 80 }
+		add_named_threat = { threat = 2 name = USAR_hull_note_threat }
+		USAR_intervention_up_5 = yes
+	}
+	option = {
+		name = usar.71.b
+		ai_chance = { factor = 20 }
+		if = {
+			limit = { JAP = { has_idea = USAR_oil_embargo_spirit } }
+			JAP = { remove_ideas = USAR_oil_embargo_spirit }
+		}
+		USAR_intervention_down_5 = yes
+	}
+}
+
+### The Depression Ends #####################################
+country_event = {
+	id = usar.90
+	title = usar.90.t
+	desc = usar.90.d
+	picture = GFX_report_event_usar_90
+	is_triggered_only = yes
+
+	option = {
+		name = usar.90.a
+		add_stability = 0.03
+	}
+}

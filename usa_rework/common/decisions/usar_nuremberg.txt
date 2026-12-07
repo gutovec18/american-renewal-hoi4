@@ -1,0 +1,201 @@
+###########################################################
+# Nuremberg: bringing the leaders of the Reich to trial.
+#
+# Two variables, both 0-100, decide how the verdicts land:
+#   USAR_evidence            - documents, film, interrogations
+#   USAR_tribunal_legitimacy - a real court, with allies,
+#                              judges and a defense
+# Opened by event usar.400 (Sept 1944, Stimson against
+# Morgenthau).
+###########################################################
+
+USAR_nuremberg_category = {
+
+	# Robert H. Jackson leaves the Supreme Court to prosecute (May 1945).
+	USAR_nur_appoint_jackson = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_jackson_prosecutor
+			add_to_variable = { USAR_tribunal_legitimacy = 15 }
+			clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_legitimacy_15_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# The London Charter of the International Military Tribunal (Aug 8, 1945).
+	USAR_nur_london_charter = {
+		icon = generic_break_treaty
+		cost = 50
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_jackson_prosecutor_tt has_country_flag = USAR_jackson_prosecutor }
+			OR = {
+				custom_trigger_tooltip = { tooltip = USAR_req_germany_defeated_tt USAR_germany_defeated = yes }
+				date > 1945.6.1
+			}
+		}
+		complete_effect = {
+			set_country_flag = USAR_london_charter
+			add_to_variable = { USAR_tribunal_legitimacy = 20 }
+			clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_legitimacy_20_tt
+			every_country = {
+				limit = {
+					OR = { tag = ENG tag = FRA tag = SOV }
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = USAR_shared_tribunal }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = USAR_shared_tribunal } }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# The Nazis documented everything. Seize the archives before they burn.
+	USAR_nur_captured_documents = {
+		icon = generic_intelligence_operation
+		cost = 25
+		fire_only_once = yes
+		available = {
+			any_controlled_state = { is_core_of = GER }
+		}
+		complete_effect = {
+			add_to_variable = { USAR_evidence = 25 }
+			clamp_variable = { var = USAR_evidence min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_evidence_25_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# Eisenhower at Ohrdruf (April 12, 1945): get it all on record.
+	USAR_nur_film_the_camps = {
+		icon = generic_speech
+		cost = 25
+		fire_only_once = yes
+		available = {
+			any_controlled_state = { is_core_of = GER }
+			date > 1945.1.1
+		}
+		complete_effect = {
+			add_to_variable = { USAR_evidence = 20 }
+			add_to_variable = { USAR_tribunal_legitimacy = 10 }
+			clamp_variable = { var = USAR_evidence min = 0 max = 100 }
+			clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_film_tt
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# Camp Ashcan, Mondorf-les-Bains: the surviving leaders interrogated.
+	USAR_nur_ashcan = {
+		icon = generic_arrest
+		cost = 25
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_germany_defeated_tt USAR_germany_defeated = yes }
+		}
+		complete_effect = {
+			add_to_variable = { USAR_evidence = 15 }
+			clamp_variable = { var = USAR_evidence min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_evidence_15_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# The Palace of Justice survived, with a prison attached, in the city of the rallies.
+	USAR_nur_choose_nuremberg = {
+		icon = generic_construction
+		cost = 25
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_london_charter_tt has_country_flag = USAR_london_charter }
+		}
+		complete_effect = {
+			set_country_flag = USAR_nuremberg_venue
+			add_to_variable = { USAR_tribunal_legitimacy = 10 }
+			clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+			custom_effect_tooltip = USAR_nur_legitimacy_10_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# Nov 20, 1945 - Oct 1, 1946.
+	USAR_nur_open_trial = {
+		icon = generic_police_action
+		cost = 50
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_london_charter_tt has_country_flag = USAR_london_charter }
+			custom_trigger_tooltip = { tooltip = USAR_req_nuremberg_venue_tt has_country_flag = USAR_nuremberg_venue }
+			custom_trigger_tooltip = { tooltip = USAR_req_germany_defeated_tt USAR_germany_defeated = yes }
+		}
+		complete_effect = {
+			country_event = { id = usar.401 }
+		}
+		days_remove = 315
+		remove_effect = {
+			country_event = { id = usar.402 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	### The subsequent Nuremberg trials (1946-49, Telford Taylor) ###
+
+	USAR_nur_doctors_trial = {
+		icon = generic_research
+		cost = 35
+		fire_only_once = yes
+		visible = { has_country_flag = USAR_imt_done }
+		days_remove = 240
+		remove_effect = { country_event = { id = usar.405 } }
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_nur_einsatzgruppen_trial = {
+		icon = generic_arrest
+		cost = 35
+		fire_only_once = yes
+		visible = { has_country_flag = USAR_imt_done }
+		days_remove = 150
+		remove_effect = {
+			add_to_variable = { USAR_tribunal_legitimacy = 10 }
+			clamp_variable = { var = USAR_tribunal_legitimacy min = 0 max = 100 }
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_nur_industrialists_trials = {
+		icon = generic_factory
+		cost = 35
+		fire_only_once = yes
+		visible = { has_country_flag = USAR_imt_done }
+		days_remove = 200
+		remove_effect = { country_event = { id = usar.406 } }
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_nur_high_command_trial = {
+		icon = generic_military
+		cost = 35
+		fire_only_once = yes
+		visible = { has_country_flag = USAR_imt_done }
+		days_remove = 200
+		remove_effect = { country_event = { id = usar.407 } }
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_nur_denazification = {
+		icon = generic_civil_support
+		cost = 50
+		fire_only_once = yes
+		visible = { has_country_flag = USAR_imt_done }
+		complete_effect = { country_event = { id = usar.410 } }
+		ai_will_do = { factor = 5 }
+	}
+}

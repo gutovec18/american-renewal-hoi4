@@ -1,0 +1,50 @@
+###########################################################
+# American Renewal - presidential succession (usar.902)
+# The running mate chosen at the 1944 convention (usar.900)
+# takes the oath; Truman if none was chosen.
+###########################################################
+USAR_roosevelt_successor = {
+	if = {
+		limit = { has_country_flag = USAR_vp_wallace }
+		USAR_henry_wallace = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = liberalism
+					expire = "1965.1.1.1"
+					traits = { USAR_century_of_the_common_man }
+				}
+			}
+		}
+		set_country_flag = USAR_president_wallace
+	}
+	else_if = {
+		limit = { has_country_flag = USAR_vp_byrnes }
+		USAR_james_byrnes = {
+			remove_advisor_role = { slot = political_advisor }
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = liberalism
+					expire = "1965.1.1.1"
+					traits = { USAR_southern_power_broker }
+				}
+			}
+		}
+		set_country_flag = USAR_president_byrnes
+	}
+	else = {
+		USAR_harry_truman = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = liberalism
+					expire = "1965.1.1.1"
+					traits = { USAR_the_buck_stops_here }
+				}
+			}
+		}
+		set_country_flag = USAR_president_truman
+	}
+	retire_character = USA_franklin_delano_roosevelt
+}

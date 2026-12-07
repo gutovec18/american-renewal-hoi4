@@ -1,0 +1,25 @@
+opinion_modifiers = {
+	USAR_good_neighbor = { value = 30 }
+	USAR_lend_lease = { value = 25 }
+	USAR_atlantic_charter = { value = 50 }
+	USAR_embargo = { value = -50 }
+	USAR_deportation_pressure = { value = -15 }
+
+	USAR_stilwell_recalled = {
+		value = 20
+	}
+	USAR_stilwell_imposed = {
+		value = -30
+	}
+	USAR_coalition_partner = {
+		value = 10
+		decay = 1
+	}
+	USAR_shared_tribunal = {
+		value = 15
+	}
+	USAR_victors_justice_opinion = {
+		value = -10
+		decay = 1
+	}
+}

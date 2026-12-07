@@ -1,0 +1,43 @@
+[h1]American Renewal: USA Rework[/h1]
+
+A deep historical rework of the United States from the Depression to the Korean War. You don't need any DLC; if you own them, it uses them.
+
+Discord: https://discord.gg/eNwaMgXyq7
+
+[i]If you enjoy the mod, a thumbs up and a favorite would be much appreciated. It helps other players find it![/i]
+
+[h2]Features[/h2]
+[list]
+[*][b]A new focus tree (229 focuses) in six framed sections[/b] (Industry and Economy, US Army, US Navy, USAF, Intelligence, War and Politics), with a shortcut button for each: Roosevelt's court fight and the New Deal, the neutrality debate, Cash and Carry, Lend-Lease, the Arsenal of Democracy, the Manhattan Project, the OSS, and separate army, armor, air and navy branches.
+[*][b]A tree you can read[/b]: minor focuses are named for what they do, with the historical name heading each description. Every locked focus or decision tells you, in a plain sentence, what it needs and where you stand (for example "Interventionist sentiment is at least 30 (now 10)").
+[*][b]Three political meters[/b]: Depression, Intervention and Congress. They drive the Great Depression and political climate spirits. Win over Congress and the public before you can rearm and take America to war: the factories, shipyards and Lend-Lease open as Interventionist sentiment grows. Congress is one system: the meter and the House and Senate seats are the same value, with new Congress decisions (patronage, pork-barrel projects, the Southern Democrats bargain, a bipartisan cabinet, defense appropriations, the Truman Committee, midterm campaigns).
+[*][b]America enters the war on time[/b]: Pearl Harbor comes without warning once the oil embargo bites, and Germany and Italy declare war four days later, as in December 1941. Human-played Axis countries are never forced, and a game rule turns it off.
+[*][b]The Presidents[/b]: choose FDR's running mate at the 1944 convention (Truman, Wallace or Byrnes). He becomes president when Roosevelt dies at Warm Springs, with his own portrait and trait. Then come the Tehran and Yalta conferences, the Soviet entry into the war against Japan, Executive Order 9981 and the 1948 election ("Dewey Defeats Truman").
+[*][b]The atomic bomb and the end of the Pacific war[/b]: Oak Ridge, Los Alamos, Hanford, Trinity and Tinian lead to the Hiroshima and Nagasaki decisions, followed in a Manhattan Project panel in the decisions tab. The bomb takes real enrichment time and can't be rushed. Japan surrenders, as it did historically, once it has lost the Marianas, Iwo Jima and Okinawa and both bombs have fallen.
+[*][b]117 events and 115 decisions[/b], including Lend-Lease, intelligence, Normandy, the Pacific war, Japanese American internment, strategic bombing and wartime production.
+[*][b]Historical generals with their own decisions[/b]: Marshall, Eisenhower, Patton, MacArthur, Nimitz, Halsey, Spruance and more.
+[*][b]A U.S.-only tech tree[/b]: industry, electronics, infantry, artillery, armor and air are reworked for the USA alone, with historical names (M1 Garand, M4 Sherman, P-51, B-29, ENIAC), and infantry and support companies run on to 1950 (recoilless rifles, the M20 Super Bazooka), with the tech screen labelled out to 1950. Every other country keeps vanilla research.
+[*][b]U.S. doctrines, spirits, laws, advisors and high command[/b].
+[*][b]After the war (always visible, unlocked by victory in WW2)[/b]: the Nuremberg trials, the United Nations, Bretton Woods, statehood for Alaska and Hawaii, NATO and the Korean War, fought as it was: the Republic of Korea against the DPRK, with Soviet lend-lease and secret MiG pilots, and Chinese "People's Volunteers" if you push to the Yalu. Neither the USSR nor China goes to war.
+[*][b]Real history on screen[/b]: focus icons, event pictures and portraits of 75 U.S. leaders and commanders made from public-domain photographs (Library of Congress, NARA, U.S. Army, Navy and Air Force), many of them in genuine 1940s color.
+[*][b]1936 and 1939 starts[/b]: both set up for this tree.
+[/list]
+
+[h2]DLC support (optional)[/h2]
+[list]
+[*][b]No Step Back, By Blood Alone, Man the Guns[/b]: 25 historical designs, from the M3 Stuart to the M26 Pershing, the B-17 to the P-80, and the Fletcher to the Iowa class. Each is unlocked by its focus.
+[*][b]Arms Against Tyranny[/b]: the U.S. military-industrial organizations work with the new tree.
+[*][b]La Résistance[/b]: the Coordinator of Information founds the agency, and the OSS, MAGIC, BRUSA and the Jedburghs upgrade it and bring in historical operatives.
+[*][b]Götterdämmerung[/b]: the Uranium Committee, the Manhattan Project, the Radiation Laboratory, the jet program and the proximity fuze advance special projects.
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Built for Hearts of Iron IV [b]1.20[/b].
+[*][b]Not compatible[/b] with mods that replace the USA, its focus tree, the technology files, the tech tree screen or the bookmarks (e.g. Millennium Dawn, Kaiserreich, total conversions).
+[*]The text is in English. It shows in every game language, so non-English players see English rather than raw text keys.
+[*]Achievements are disabled, as with any mod that changes the checksum.
+[/list]
+
+[h2]Credits[/h2]
+All photographs are public domain. Sources for each one are listed in CREDITS.md and CREDITS_PORTRAITS.md in the mod folder.

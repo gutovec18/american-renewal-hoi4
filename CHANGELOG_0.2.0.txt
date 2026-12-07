@@ -1,0 +1,42 @@
+[h1]Version 0.2.0: The atomic bomb, Congress and a framed focus tree[/h1]
+
+[h2]Focus tree[/h2]
+[list]
+[*][b]Six framed sections[/b]: Industry and Economy, US Army, US Navy, USAF, Intelligence, and War and Politics. Each has a title banner and a shortcut button.
+[*][b]New atomic bomb branch[/b]: Oak Ridge, Los Alamos, Hanford, Little Boy, Fat Man, Trinity, Silverplate, Project Alberta, the Interim Committee and The Decision.
+[*][b]Statehood for Alaska and Hawaii[/b] is now one postwar focus instead of three decisions.
+[*]New icons for the military and postwar focuses.
+[/list]
+
+[h2]The end of the Pacific war[/h2]
+[list]
+[*][b]New Hiroshima and Nagasaki decisions[/b], with world news events.
+[*][b]Japan surrenders as it did historically.[/b] Once the Marianas, Iwo Jima and Okinawa are in Allied hands and both bombs have fallen, Japan accepts the Potsdam terms. The AI always accepts; a human player as Japan can fight on. V-J Day and the surrender ceremony in Tokyo Bay follow.
+[*][b]Real production time:[/b] Little Boy needs 540 days of enrichment at Oak Ridge and Fat Man 365 days of production at Hanford, so the bomb can't be rushed in the 1930s.
+[*][b]New Manhattan Project panel[/b] in the decisions tab, in the game's own style with period photographs. It shows the three sites with progress bars and days left, Little Boy and Fat Man, the current phase, and 14 milestones.
+[/list]
+
+[h2]Congress[/h2]
+[list]
+[*][b]Congress is one system.[/b] The game's House and Senate seats and the mod's Congress meter are now one value, shown in the Congress decision category.
+[*][b]New Congress decisions[/b] replace the game's lobbying and budget decisions: Whip the Votes, Federal Patronage, Pork-Barrel Projects, the Southern Democrats bargain, a bipartisan cabinet, Defense Appropriations, the Truman Committee and midterm campaigns.
+[/list]
+
+[h2]Technology and graphics[/h2]
+[list]
+[*][b]U.S. infantry and support technology to 1950[/b]:
+[list]
+[*]Recoilless rifles and the M20 Super Bazooka (two new infantry equipment levels).
+[*]Heavy recoilless rifles.
+[*]1947-1950 engineers, military police, maintenance, recon, signal, field hospital and logistics companies.
+[/list]
+[*]The new 1947-1950 tech icons show their own level numeral (V, III) instead of repeating the previous level's.
+[*]Production icons for every U.S. equipment type.
+[*][b]Real photographs as portraits[/b] for 75 U.S. leaders, generals, admirals and advisors (public domain; sources in CREDITS_PORTRAITS.md).
+[/list]
+
+[h2]Other[/h2]
+[list]
+[*]The 1939 start is set up for the new tree.
+[*]The new-game screen shows the mod's focuses, spirits and description for the USA.
+[/list]

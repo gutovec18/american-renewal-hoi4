@@ -1,0 +1,31 @@
+###########################################################
+# American Renewal - spirits for the North Korean side in
+# the Korean War (common/scripted_effects/usar_korea_support_effects.txt)
+###########################################################
+ideas = {
+	country = {
+
+		USAR_soviet_64th_iak = {	# Soviet pilots in North Korean MiGs, from Nov 1950
+			picture = generic_air_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.15
+				air_intercept_efficiency = 0.15
+				air_agility_factor = 0.10
+				air_training_xp_gain_factor = 0.25
+			}
+		}
+
+		USAR_cpv_idea = {	# the Chinese People's Volunteers fight beside the KPA
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.15
+				army_org_factor = 0.05
+				max_dig_in = 2
+			}
+		}
+	}
+}

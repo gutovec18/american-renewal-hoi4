@@ -1,0 +1,29 @@
+###########################################################
+# American Renewal - spirits from the presidency events
+# (events/USAR_presidents_events.txt)
+###########################################################
+ideas = {
+	country = {
+
+		USAR_nation_mourns = {	# usar.902, timed
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+
+		USAR_desegregated_armed_forces = {	# usar.912, Executive Order 9981
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				army_morale_factor = 0.03
+			}
+		}
+	}
+}

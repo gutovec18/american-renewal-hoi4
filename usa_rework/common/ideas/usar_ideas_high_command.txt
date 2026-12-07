@@ -1,0 +1,79 @@
+###########################################################
+# High Command spirits (from events and decisions).
+###########################################################
+ideas = {
+	country = {
+
+		USAR_young_generals = {
+			picture = professional_officer_corps_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_leader_start_level = 1
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		USAR_broad_front = {
+			picture = grand_battleplan_army_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_defence_factor = 0.05
+			}
+		}
+
+		USAR_narrow_thrust = {
+			picture = mobile_warfare_army_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				supply_consumption_factor = 0.15
+			}
+		}
+
+		USAR_patton_thrust = {
+			picture = mobile_warfare_army_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+				breakthrough_factor = 0.10
+				army_fuel_consumption_factor = 0.15
+			}
+		}
+
+		USAR_taffy_3 = {
+			picture = stay_at_your_posts_navy_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				naval_morale_factor = 0.10
+				navy_screen_attack_factor = 0.10
+			}
+		}
+
+		USAR_marshall_leads_overlord = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+
+		# On GERMANY while it waits for Patton's phantom army at Calais.
+		USAR_waiting_for_patton = {
+			picture = generic_naval_invasion
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = -0.05
+				army_org_factor = -0.05
+			}
+		}
+	}
+}

@@ -1,0 +1,255 @@
+###########################################################
+# Industry spirits.
+#
+# Production administration is ONE upgrading chain, each
+# replacing the one before (no stacking):
+#   OPM -> Supply Priorities -> Controlled Materials
+#       -> Office of War Mobilization -> Miracle of Production
+#
+# Bottlenecks (rubber, tankers, steel) are temporary maluses
+# that specific focuses remove.
+###########################################################
+ideas = {
+	country = {
+
+		### Production administration chain ###############
+
+		USAR_supply_priorities_spirit = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				conversion_cost_civ_to_mil_factor = -0.25
+			}
+		}
+
+		USAR_controlled_materials_spirit = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+				conversion_cost_civ_to_mil_factor = -0.25
+				production_lack_of_resource_penalty_factor = -0.15
+			}
+		}
+
+		USAR_office_of_war_mobilization_spirit = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				production_lack_of_resource_penalty_factor = -0.15
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		USAR_miracle_of_production_spirit = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.20
+				production_factory_max_efficiency_factor = 0.10
+				production_lack_of_resource_penalty_factor = -0.20
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		### Contracts and labor ###########################
+
+		USAR_cost_plus_contracts_spirit = {
+			picture = generic_license_production
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_start_efficiency_factor = 0.10
+				production_speed_buildings_factor = 0.05
+				political_power_gain = -0.05
+			}
+		}
+
+		USAR_no_strike_pledge = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		USAR_rationing_spirit = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = -0.03
+				war_support_factor = 0.03
+			}
+		}
+
+		USAR_women_in_industry_spirit = {
+			picture = ARG_women_in_industry
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				conscription_factor = 0.03
+			}
+		}
+
+		USAR_bracero_spirit = {
+			picture = generic_immigration
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				conscription_factor = 0.02
+			}
+		}
+
+		### Resources and power ###########################
+
+		USAR_petroleum_administration_spirit = {
+			picture = standard_oil_california
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor = 0.15
+				max_fuel_factor = 0.25
+			}
+		}
+
+		USAR_power_for_the_arsenal_spirit = {
+			picture = generic_energy_concern
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				energy_gain_factor = 0.15
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		USAR_resource_base_spirit = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.25
+				local_resources_factor = 0.10
+			}
+		}
+
+		### Bottlenecks (removed by focuses) ##############
+
+		USAR_rubber_shortage = {
+			picture = generic_supply_lines
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		USAR_tanker_crisis = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor = -0.25
+				industrial_capacity_factory = -0.03
+			}
+		}
+
+		USAR_steel_shortage = {
+			picture = generic_supply_lines
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = 0.15
+				production_speed_buildings_factor = -0.10
+			}
+		}
+
+		### Production lines ##############################
+
+		USAR_higgins_boats_spirit = {
+			picture = generic_naval_invasion
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				amphibious_invasion = 0.15
+				invasion_preparation = -0.25
+			}
+		}
+
+		USAR_victory_ships_spirit = {
+			picture = liberty_ships_focus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+			}
+		}
+
+		### Home-front drives (timed, from decisions) #####
+
+		USAR_scrap_drive = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.10
+			}
+		}
+
+		USAR_victory_gardens = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				stability_factor = 0.02
+			}
+		}
+
+		USAR_gas_rationing = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor = 0.10
+				stability_factor = -0.02
+			}
+		}
+
+		USAR_bond_drive = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.03
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		USAR_e_award = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+	}
+}

@@ -1,0 +1,70 @@
+###########################################################
+# American Renewal - advisor traits for historical U.S.
+# officials added in common/characters/usar_characters.txt
+###########################################################
+leader_traits = {
+
+	USAR_lend_lease_administrator = {	# Harry Hopkins
+		sprite = 10
+		random = no
+		opinion_gain_monthly_factor = 0.25
+		trade_opinion_factor = 0.15
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_production_czar = {	# William Knudsen
+		sprite = 10
+		random = no
+		production_factory_efficiency_gain_factor = 0.10
+		conversion_cost_civ_to_mil_factor = -0.15
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_instant_shipbuilder = {	# Henry Kaiser
+		sprite = 10
+		random = no
+		industrial_capacity_dockyard = 0.10
+		production_speed_buildings_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_labor_secretary = {	# Frances Perkins
+		sprite = 10
+		random = no
+		stability_factor = 0.05
+		production_factory_max_efficiency_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_elder_statesman_of_industry = {	# Bernard Baruch
+		sprite = 10
+		random = no
+		production_lack_of_resource_penalty_factor = -0.15
+		local_resources_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_assistant_president = {	# James Byrnes
+		sprite = 10
+		random = no
+		political_power_gain = 0.10
+		production_speed_buildings_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_chief_of_staff_to_cinc = {	# William Leahy
+		sprite = 7
+		random = no
+		command_power_gain_mult = 0.15
+		naval_coordination = 0.05
+		ai_will_do = { factor = 1 }
+	}
+
+	USAR_manhattan_district = {	# Leslie Groves
+		sprite = 14
+		random = no
+		research_speed_factor = 0.05
+		production_speed_buildings_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+}

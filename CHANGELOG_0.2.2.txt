@@ -1,0 +1,28 @@
+[h1]Version 0.2.2: Tech tree years, a smarter AI USA, other languages and a fairer budget choice[/h1]
+
+[h2]Tech tree[/h2]
+[list]
+[*][b]The Infantry and Support tabs now show the years 1947 to 1950.[/b] The U.S. techs after the war (the Infantry Conference, recoilless rifles, the Super Bazooka, the postwar support companies) sat in columns with no year above them, and the tabs could not be scrolled all the way to them. The tabs now scroll out to 1950, with a label over each year.
+[*][b]Heavy Recoilless Rifles and Mortars[/b] is now a 1948 tech, matching the column it sits in (it was 1947).
+[/list]
+
+[h2]Balance[/h2]
+[list]
+[*][b]Balance the Budget is no longer a trap.[/b] Before, it gave 100 political power and 10 Congress, while Prime the Pump cut the Depression by 10 and spared you the Roosevelt Recession. That left the Depression about 20 points deeper on the Balance the Budget path, which cost far more to win back than the focus gave. It now gives [b]150 political power and 15 Congress[/b], enough to pay for the Public Works and Fireside Chat decisions that close the gap. Both focuses now say plainly what the Roosevelt Recession costs (Depression +10 or +20).
+[/list]
+
+[h2]AI[/h2]
+[list]
+[*][b]The AI USA now follows a plan.[/b] The focus tree had no AI weights, so the AI picked open focuses at random. In a test game it spent 1936 to 1940 on the air, army and New Deal branches and never began industrial mobilization. It now takes the research slots first, then industry and mobilization (more urgently once rearmament opens or war comes), then the focuses that move public opinion, and the military branches after those. It prefers Prime the Pump over Balance the Budget.
+[/list]
+
+[h2]Languages[/h2]
+[list]
+[*][b]The mod now works in every game language.[/b] Players running the game in German, French, Spanish, Portuguese, Russian, Polish, Japanese, Korean or Chinese saw raw text keys instead of names and descriptions. They now see the English text until translations are made.
+[/list]
+
+[h2]Fixes[/h2]
+[list]
+[*][b]1939 start: the Neutrality Act no longer stays forever.[/b] The USA starts 1939 with the Neutrality Act spirit, and only focuses this tree replaces could remove it. [b]Cash and Carry[/b] now ends it, as the amended Neutrality Act of November 1939 did, and going to war with Germany or Japan ends it in any case.
+[*][b]1939 start: Grand Coulee Dam's aluminium is no longer lost.[/b] The 1939 start completes the focus before the game begins, where its resource could not be added. The aluminium is now added when the game starts.
+[/list]

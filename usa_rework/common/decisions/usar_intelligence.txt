@@ -1,0 +1,181 @@
+###########################################################
+# Intelligence: codebreaking (MAGIC, HYPO, ULTRA) and the OSS
+# Unlocked by the Intelligence focus branch.
+###########################################################
+
+USAR_intelligence_category = {
+
+	### Counter-intelligence ##################################
+
+	USAR_op_duquesne_ring = {
+		ai_will_do = { factor = 4 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = { has_idea = USAR_fbi_counterintelligence }
+		available = { date > 1941.6.1 }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.02
+			USAR_intervention_up_5 = yes
+			country_event = { id = usar.220 }
+		}
+	}
+
+	### Codebreaking ##########################################
+
+	USAR_op_magic_summaries = {
+		ai_will_do = { factor = 4 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_magic }
+		available = {
+			country_exists = JAP
+			NOT = { has_idea = USAR_magic_summaries }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = { idea = USAR_magic_summaries days = 120 }
+			if = {
+				limit = { has_war_with = JAP }
+				navy_experience = 5
+			}
+			else = {
+				USAR_intervention_up_3 = yes
+			}
+		}
+	}
+
+	USAR_op_exploit_ultra = {
+		ai_will_do = { factor = 5 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_ultra }
+		available = {
+			has_war_with = GER
+			NOT = { has_idea = USAR_ultra_intelligence }
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = { idea = USAR_ultra_intelligence days = 120 }
+		}
+	}
+
+	USAR_op_vengeance = {
+		ai_will_do = { factor = 5 }  # gen_ai_weights
+		icon = generic_air
+		visible = { has_country_flag = USAR_hypo has_war_with = JAP }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_midway_done_tt has_country_flag = USAR_pac_midway_done }
+			date > 1943.3.1
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			JAP = { add_timed_idea = { idea = USAR_yamamoto_lost days = 365 } }
+			navy_experience = 10
+			add_war_support = 0.02
+			country_event = { id = usar.221 }
+		}
+	}
+
+	### OSS operations ########################################
+
+	USAR_op_jedburghs = {
+		ai_will_do = { factor = 4 }  # gen_ai_weights
+		icon = generic_operation
+		visible = { has_country_flag = USAR_jedburghs }
+		available = {
+			has_war_with = GER
+			FRA = { has_capitulated = yes }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = {
+			custom_effect_tooltip = USAR_op_jedburghs_tt
+		}
+		remove_effect = {
+			set_country_flag = USAR_resistance_ready
+			GER = { add_timed_idea = { idea = USAR_maquis_sabotage days = 180 } }
+		}
+	}
+
+	USAR_op_halyard = {
+		ai_will_do = { factor = 3 }  # gen_ai_weights
+		icon = generic_air
+		visible = { has_country_flag = USAR_oss }
+		available = {
+			date > 1944.6.1
+			has_war_with = GER
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			if = { limit = { has_dlc = "La Resistance" } USA_create_george_musulin_operative = yes }	# DLC extra: USAR_op_halyard 0
+			air_experience = 10
+			add_war_support = 0.02
+		}
+	}
+
+	USAR_op_sunrise = {
+		ai_will_do = { factor = 3 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_oss }
+		available = {
+			has_war_with = GER
+			GER = { surrender_progress > 0.5 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			GER = { add_war_support = -0.10 }
+		}
+	}
+
+	USAR_op_alsos = {
+		ai_will_do = { factor = 5 }  # gen_ai_weights
+		icon = generic_research
+		visible = {
+			has_country_flag = USAR_oss
+			has_completed_focus = USAR_manhattan_project
+		}
+		available = {
+			has_war_with = GER
+			GER = { surrender_progress > 0.4 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_tech_bonus = {
+				name = USAR_op_alsos
+				bonus = 0.5
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+
+	USAR_op_paperclip = {
+		ai_will_do = { factor = 5 }  # gen_ai_weights
+		icon = generic_research
+		visible = { has_country_flag = USAR_oss }
+		available = {
+			OR = {
+				NOT = { country_exists = GER }
+				GER = { has_capitulated = yes }
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_paperclip_done
+			add_tech_bonus = {
+				name = USAR_op_paperclip
+				bonus = 1.0
+				uses = 2
+				category = rocketry
+			}
+			country_event = { id = usar.222 }
+		}
+	}
+}

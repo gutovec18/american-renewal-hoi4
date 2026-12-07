@@ -1,0 +1,9 @@
+﻿l_korean:
+ USAR_WAR_ENTRY:0 "American Entry into the War (American Renewal)"
+ USAR_WAR_ENTRY_HISTORICAL:0 "Historical"
+ USAR_WAR_ENTRY_HISTORICAL_DESC:0 "From 7 December 1941 an AI Japan that is at war attacks the United States once the U.S. oil embargo is in force (from 1942 even without it if the USA is AI). Four days later an AI Germany and Italy at war with the Allies declare war on the United States. Human players are never forced."
+ USAR_WAR_ENTRY_FREE:0 "Free"
+ USAR_WAR_ENTRY_FREE_DESC:0 "Japan, Germany and Italy decide for themselves whether to go to war with the United States, as in vanilla."
+ usar.37.t:0 "Air Raid Pearl Harbor. This Is No Drill"
+ usar.37.d:0 "At 7:55 on a quiet Sunday morning the first wave came in over Oahu: Japanese torpedo planes, dive bombers and fighters from six carriers that had crossed the North Pacific in radio silence. No declaration of war came before them. A radar operator at Opana had reported a large flight to the north, and was told not to worry about it.\n\nIn two waves the attackers struck the Pacific Fleet at anchor along Battleship Row and the airfields around it. The Arizona blew up with more than a thousand men aboard; the Oklahoma capsized; every battleship in the harbor was sunk or damaged, and most of the aircraft on Oahu were destroyed on the ground. More than 2,400 Americans were killed.\n\nThe carriers were at sea, and the fuel tanks, submarine base and repair yards were left untouched. The Pacific Fleet is crippled, but it is not finished."
+ usar.37.a:0 "Get every ship that can still float back to sea."

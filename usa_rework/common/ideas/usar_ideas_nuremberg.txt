@@ -1,0 +1,64 @@
+###########################################################
+# Nuremberg: spirits from the tribunal and its aftermath.
+###########################################################
+ideas = {
+	country = {
+
+		# Verdict with strong evidence and a fair process.
+		USAR_nuremberg_principles = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+				trade_opinion_factor = 0.10
+			}
+		}
+
+		# Verdict that the world sees as revenge.
+		USAR_victors_justice = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_factor = -0.10
+			}
+		}
+
+		# On GERMANY: Goebbels turns the Morgenthau Plan into a reason to fight to the end.
+		USAR_morgenthau_propaganda = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				war_support_factor = 0.10
+				surrender_limit = 0.10
+			}
+		}
+
+		# Thorough denazification: 13 million questionnaires.
+		USAR_fragebogen = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = 0.03
+			}
+		}
+
+		# The Doctors' Trial writes the rules for human experiments.
+		USAR_nuremberg_code = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+				stability_factor = 0.02
+			}
+		}
+	}
+}

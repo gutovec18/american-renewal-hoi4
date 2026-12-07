@@ -1,0 +1,24 @@
+spriteTypes = {
+	spriteType = { name = "GFX_portrait_USAR_USAR_bernard_baruch_small" texturefile = "gfx/interface/ideas/usar/USAR_bernard_baruch.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_frances_perkins_small" texturefile = "gfx/interface/ideas/usar/USAR_frances_perkins.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_harry_hopkins_small" texturefile = "gfx/interface/ideas/usar/USAR_harry_hopkins.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_harry_truman" texturefile = "gfx/leaders/USA/usar/USAR_harry_truman.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_henry_kaiser_small" texturefile = "gfx/interface/ideas/usar/USAR_henry_kaiser.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_henry_wallace" texturefile = "gfx/leaders/USA/usar/USAR_henry_wallace.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_james_byrnes" texturefile = "gfx/leaders/USA/usar/USAR_james_byrnes.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_james_byrnes_small" texturefile = "gfx/interface/ideas/usar/USAR_james_byrnes.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_leslie_groves_small" texturefile = "gfx/interface/ideas/usar/USAR_leslie_groves.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_william_knudsen_small" texturefile = "gfx/interface/ideas/usar/USAR_william_knudsen.png" }
+	spriteType = { name = "GFX_portrait_USAR_USAR_william_leahy_small" texturefile = "gfx/interface/ideas/usar/USAR_william_leahy.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_alexander_vandegrift" texturefile = "gfx/leaders/USA/usar/USA_alexander_vandegrift.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_alexander_vandegrift_small" texturefile = "gfx/interface/ideas/usar/USA_alexander_vandegrift.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_charles_lindbergh" texturefile = "gfx/leaders/USA/usar/USA_charles_lindbergh.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_cordell_hull_small" texturefile = "gfx/interface/ideas/usar/USA_cordell_hull.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_donald_nelson_small" texturefile = "gfx/interface/ideas/usar/USA_donald_nelson.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_henry_stimson_small" texturefile = "gfx/interface/ideas/usar/USA_henry_stimson.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_john_winant_small" texturefile = "gfx/interface/ideas/usar/USA_john_winant.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_jonathan_wainwright_small" texturefile = "gfx/interface/ideas/usar/USA_jonathan_wainwright.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_joseph_patterson_small" texturefile = "gfx/interface/ideas/usar/USA_joseph_patterson.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_robert_taft_small" texturefile = "gfx/interface/ideas/usar/USA_robert_taft.png" }
+	spriteType = { name = "GFX_portrait_USAR_USA_victor_perlo_small" texturefile = "gfx/interface/ideas/usar/USA_victor_perlo.png" }
+}

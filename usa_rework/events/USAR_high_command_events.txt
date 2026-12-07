@@ -1,0 +1,233 @@
+﻿###########################################################
+# American Renewal - High Command events (the generals)
+#   usar.600  the Louisiana Maneuvers verdict
+#   usar.601  Kasserine Pass           (90 days after Torch)
+#   usar.602  the slapping incident    (25 days after Husky)
+#   usar.603  broad front or narrow thrust (30 days after Cobra)
+#   usar.604  Leyte Gulf: where is Task Force 34? (after King II)
+#   usar.605  Halsey's typhoon
+#   usar.606  the Stilwell recall
+#   usar.607  Patton talks to the press (from "Unleash Patton")
+###########################################################
+
+add_namespace = usar
+
+### The maneuvers' verdict ##################################
+country_event = {
+	id = usar.600
+	title = usar.600.t
+	desc = usar.600.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = usar.600.a # promote the young
+		ai_chance = { factor = 80 }
+		add_timed_idea = { idea = USAR_young_generals days = 365 }
+		add_stability = -0.02
+		if = { limit = { has_character = USA_dwight_d_eisenhower } USA_dwight_d_eisenhower = { add_planning = 1 } }
+		if = { limit = { has_character = USA_george_s_patton } USA_george_s_patton = { add_attack = 1 } }
+		if = { limit = { has_character = USA_mark_clark } USA_mark_clark = { add_skill_level = 1 } }
+	}
+	option = {
+		name = usar.600.b # seniority stands
+		ai_chance = { factor = 20 }
+		add_political_power = 25
+	}
+}
+
+### Kasserine Pass ##########################################
+country_event = {
+	id = usar.601
+	title = usar.601.t
+	desc = usar.601.d
+	picture = GFX_report_event_DEN_german_tanks
+	is_triggered_only = yes
+	trigger = { has_war_with = GER }
+
+	option = {
+		name = usar.601.a # relieve Fredendall, send for Patton
+		ai_chance = { factor = 85 }
+		if = { limit = { has_character = USA_lloyd_fredendall } retire_character = USA_lloyd_fredendall }
+		if = { limit = { has_character = USA_george_s_patton } USA_george_s_patton = { add_attack = 1 } }
+		if = { limit = { has_character = USA_omar_bradley } USA_omar_bradley = { add_unit_leader_trait = USAR_kasserine_lessons } }
+		army_experience = 25
+	}
+	option = {
+		name = usar.601.b # stand by him
+		ai_chance = { factor = 15 }
+		if = { limit = { has_character = USA_lloyd_fredendall } USA_lloyd_fredendall = { add_timed_unit_leader_trait = { trait = USAR_in_the_doghouse days = 180 } } }
+		army_experience = 10
+		add_war_support = -0.02
+	}
+}
+
+### The slapping incident ###################################
+country_event = {
+	id = usar.602
+	title = usar.602.t
+	desc = usar.602.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	trigger = { has_character = USA_george_s_patton }
+
+	option = {
+		name = usar.602.a # reprimand him privately and bench him
+		ai_chance = { factor = 70 }
+		USA_george_s_patton = { add_timed_unit_leader_trait = { trait = USAR_in_the_doghouse days = 300 } }
+		set_country_flag = USAR_patton_benched
+		custom_effect_tooltip = USAR_ghost_army_unlock_tt
+	}
+	option = {
+		name = usar.602.b # relieve him
+		ai_chance = { factor = 10 }
+		retire_character = USA_george_s_patton
+		add_stability = 0.02
+	}
+	option = {
+		name = usar.602.c # the war needs him, ignore the press
+		ai_chance = { factor = 20 }
+		add_war_support = -0.03
+		USAR_congress_down_5 = yes
+	}
+}
+
+### Broad front or narrow thrust ############################
+country_event = {
+	id = usar.603
+	title = usar.603.t
+	desc = usar.603.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { has_war_with = GER }
+
+	option = {
+		name = usar.603.a # broad front
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = USAR_broad_front days = 240 }
+	}
+	option = {
+		name = usar.603.b # Montgomery's narrow thrust
+		ai_chance = { factor = 25 }
+		add_timed_idea = { idea = USAR_narrow_thrust days = 120 }
+		set_country_flag = USAR_narrow_thrust
+	}
+	option = {
+		name = usar.603.c # give Patton the gasoline
+		trigger = {
+			has_country_flag = USAR_third_army
+			has_character = USA_george_s_patton
+		}
+		ai_chance = { factor = 15 }
+		add_timed_idea = { idea = USAR_patton_thrust days = 120 }
+		USA_george_s_patton = { add_attack = 1 }
+	}
+}
+
+### Leyte Gulf: where is Task Force 34? #####################
+country_event = {
+	id = usar.604
+	title = usar.604.t
+	desc = usar.604.d
+	picture = GFX_report_event_USA_loss_at_midway
+	is_triggered_only = yes
+	trigger = { has_war_with = JAP }
+
+	option = {
+		name = usar.604.a # Halsey goes north after the carriers
+		ai_chance = { factor = 60 }
+		random_list = {
+			75 = {
+				add_timed_idea = { idea = USAR_taffy_3 days = 180 }
+				navy_experience = 25
+			}
+			25 = {
+				add_war_support = -0.03
+				navy_experience = 10
+			}
+		}
+		if = { limit = { has_character = USA_william_halsey_jr } USA_william_halsey_jr = { add_timed_unit_leader_trait = { trait = USAR_in_the_doghouse days = 120 } } }
+	}
+	option = {
+		name = usar.604.b # leave Task Force 34 to guard San Bernardino Strait
+		ai_chance = { factor = 40 }
+		navy_experience = 25
+		JAP = { add_war_support = -0.03 }
+	}
+}
+
+### Halsey's typhoon ########################################
+country_event = {
+	id = usar.605
+	title = usar.605.t
+	desc = usar.605.d
+	picture = GFX_report_event_merchant_ship_01
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = JAP
+		date > 1944.12.18
+		has_character = USA_william_halsey_jr
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = usar.605.a # court of inquiry, keep him in command
+		ai_chance = { factor = 80 }
+		USA_william_halsey_jr = { add_timed_unit_leader_trait = { trait = USAR_in_the_doghouse days = 180 } }
+		navy_experience = -10
+	}
+	option = {
+		name = usar.605.b # relieve Halsey, Spruance takes the fleet
+		ai_chance = { factor = 20 }
+		retire_character = USA_william_halsey_jr
+		if = { limit = { has_character = USA_raymond_a_spruance } USA_raymond_a_spruance = { add_skill_level = 1 } }
+		add_war_support = -0.01
+	}
+}
+
+### The Stilwell recall #####################################
+country_event = {
+	id = usar.606
+	title = usar.606.t
+	desc = usar.606.d
+	picture = GFX_report_event_chinese_soldiers_01
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_war_with = JAP
+		date > 1944.10.1
+		country_exists = CHI
+		CHI = { has_war_with = JAP }
+		has_character = USA_joseph_stilwell
+	}
+	mean_time_to_happen = { days = 7 }
+
+	option = {
+		name = usar.606.a # recall Stilwell
+		ai_chance = { factor = 80 }
+		retire_character = USA_joseph_stilwell
+		CHI = { add_opinion_modifier = { target = ROOT modifier = USAR_stilwell_recalled } }
+	}
+	option = {
+		name = usar.606.b # insist he commands the Chinese armies
+		ai_chance = { factor = 20 }
+		USA_joseph_stilwell = { add_unit_leader_trait = USAR_vinegar_joe }
+		CHI = { add_opinion_modifier = { target = ROOT modifier = USAR_stilwell_imposed } }
+	}
+}
+
+### Patton talks to the press ###############################
+country_event = {
+	id = usar.607
+	title = usar.607.t
+	desc = usar.607.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = usar.607.a
+		add_war_support = -0.01
+		USAR_congress_down_5 = yes
+	}
+}

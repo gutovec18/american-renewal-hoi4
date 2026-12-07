@@ -1,0 +1,17 @@
+###########################################################
+# American Renewal - who is in the White House
+# (events/USAR_presidents_events.txt)
+###########################################################
+USAR_roosevelt_in_office = {
+	has_country_leader = { character = USA_franklin_delano_roosevelt ruling_only = yes }
+}
+
+# Roosevelt's Democratic successor still leads the country (usar.909, usar.910)
+USAR_successor_in_office = {
+	has_country_flag = USAR_roosevelt_died
+	OR = {
+		has_country_leader = { character = USAR_harry_truman ruling_only = yes }
+		has_country_leader = { character = USAR_henry_wallace ruling_only = yes }
+		has_country_leader = { character = USAR_james_byrnes ruling_only = yes }
+	}
+}

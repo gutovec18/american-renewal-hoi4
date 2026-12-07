@@ -1,0 +1,19 @@
+[h1]Version 0.2.3: Pearl Harbor[/h1]
+
+[h2]America goes to war on time[/h2]
+[list]
+[*][b]Pearl Harbor.[/b] In test games the AI Japan often never attacked, and the USA sat out the war along with Normandy, the Pacific, the bomb and everything after. Now, from 7 December 1941, an AI Japan that is at war (normally with China) attacks the United States once the U.S. oil embargo is in force, with no warning, as in 1941. If an AI USA never imposed the embargo, the attack comes from January 1942 anyway.
+[*][b]A new event, "Air Raid Pearl Harbor. This Is No Drill".[/b] The surprise attack cripples the Pacific Fleet for six months (slower repairs, weaker naval anti-air, and Japanese fleets that are harder to spot), followed by Roosevelt's "Date Which Will Live in Infamy" speech.
+[*][b]Germany and Italy declare war four days later[/b], as they did on 11 December 1941, if they are already fighting the Allies.
+[*]Human players are never forced: a Japan, Germany or Italy played by a person decides for itself. The new game rule [b]American Entry into the War[/b] (Historical or Free) turns all of this off.
+[/list]
+
+[h2]Congress[/h2]
+[list]
+[*][b]Elections no longer swing Congress wildly.[/b] Vanilla's election event re-rolls the House and Senate, which in a test game dropped Congress from 71 to 42 in one go and locked Lend-Lease. One election or seat change now moves Congress by at most 10.
+[/list]
+
+[h2]AI[/h2]
+[list]
+[*][b]The AI USA uses its decisions sensibly.[/b] 30 decisions that the AI weighed at random now have priorities. It opens the Lend-Lease routes and ships equipment while neutral (less once it is fighting itself), runs the intelligence operations, mends Congress when it falls below 50, and fights the Depression while it is deep.
+[/list]

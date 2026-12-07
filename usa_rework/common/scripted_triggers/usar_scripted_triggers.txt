@@ -1,0 +1,88 @@
+USAR_is_latin_american = {
+	OR = {
+		tag = MEX tag = GUA tag = HON tag = ELS tag = NIC tag = COS tag = PAN
+		tag = CUB tag = HAI tag = DOM
+		tag = COL tag = VEN tag = ECU tag = PER tag = BOL tag = CHL
+		tag = ARG tag = URG tag = PAR tag = BRA
+	}
+}
+
+# Scope: the country receiving Lend-Lease. ROOT = USA.
+USAR_valid_lend_lease_target = {
+	exists = yes
+	NOT = { tag = ROOT }
+	has_capitulated = no
+	NOT = { has_war_with = ROOT }
+	OR = {
+		has_war_with = GER
+		has_war_with = ITA
+		has_war_with = JAP
+	}
+}
+
+# Scope: USA in a targeted decision, FROM = recipient.
+# The Soviets can only be supplied once a route is open.
+USAR_can_ship_to_target = {
+	custom_trigger_tooltip = {
+		tooltip = USAR_can_ship_to_target_tt
+		OR = {
+			FROM = { NOT = { tag = SOV } }
+			has_country_flag = USAR_route_arctic
+			has_country_flag = USAR_route_persian
+		}
+	}
+}
+
+# Scope: USA. True once P-51s with drop tanks are escorting the bombers.
+USAR_has_escorts = {
+	has_country_flag = USAR_long_range_escorts
+}
+
+# ---- Victory checks (used by Nuremberg and the postwar branch) ----
+# An enemy counts as beaten once it is gone, has capitulated, or has
+# made peace with us under a new, non-fascist government.
+USAR_germany_defeated = {
+	has_country_flag = USAR_fought_germany
+	OR = {
+		NOT = { country_exists = GER }
+		GER = { has_capitulated = yes }
+		AND = {
+			NOT = { has_war_with = GER }
+			GER = { NOT = { has_government = fascism } }
+		}
+	}
+}
+
+USAR_japan_defeated = {
+	has_country_flag = USAR_fought_japan
+	OR = {
+		has_country_flag = USAR_japan_surrendered	# the Sacred Decision (usar.804)
+		NOT = { country_exists = JAP }
+		JAP = { has_capitulated = yes }
+		AND = {
+			NOT = { has_war_with = JAP }
+			JAP = { NOT = { has_government = fascism } }
+		}
+	}
+}
+
+# True once the war has been won on every front we fought on.
+USAR_ww2_won = {
+	OR = {
+		has_country_flag = USAR_ww2_won
+		AND = {
+			OR = {
+				has_country_flag = USAR_fought_germany
+				has_country_flag = USAR_fought_japan
+			}
+			OR = {
+				NOT = { has_country_flag = USAR_fought_germany }
+				USAR_germany_defeated = yes
+			}
+			OR = {
+				NOT = { has_country_flag = USAR_fought_japan }
+				USAR_japan_defeated = yes
+			}
+		}
+	}
+}

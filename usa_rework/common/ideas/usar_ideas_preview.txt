@@ -1,0 +1,43 @@
+ideas = {
+	country = {
+		# Display-only: shown on the new-game screen. Nothing adds these; in game the
+		# same effects come from the USAR_great_depression_dm and USAR_political_climate_dm
+		# dynamic modifiers, which change with the meters.
+		USAR_preview_great_depression = {
+			picture = usa_great_depression_3
+			allowed = { always = no }
+			modifier = {
+				stability_factor = -0.12
+				political_power_gain = -0.15
+				consumer_goods_factor = 0.12
+				production_speed_buildings_factor = -0.12
+			}
+		}
+		USAR_preview_political_climate = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			modifier = {
+				war_support_factor = -0.12
+				political_power_gain = 0.04
+			}
+		}
+		USAR_preview_great_depression_1939 = {
+			picture = usa_great_depression_3
+			allowed = { always = no }
+			modifier = {
+				stability_factor = -0.08
+				political_power_gain = -0.1
+				consumer_goods_factor = 0.08
+				production_speed_buildings_factor = -0.08
+			}
+		}
+		USAR_preview_political_climate_1939 = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			modifier = {
+				war_support_factor = -0.075
+				political_power_gain = -0.02
+			}
+		}
+	}
+}

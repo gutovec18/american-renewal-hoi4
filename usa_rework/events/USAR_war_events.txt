@@ -1,0 +1,592 @@
+﻿###########################################################
+# American Renewal - war events
+#   usar.150-153  Europe: D-Day, Market Garden, the Bulge
+#   usar.160-165  Pacific
+#   usar.200-202  Lend-Lease
+#   usar.220-222  Intelligence
+#   usar.250-299  Strategic bombing (299 = hidden monthly tick)
+#   usar.300-320  Home front: internment, enemy aliens, POWs
+###########################################################
+
+add_namespace = usar
+
+#######################################################
+# EUROPE
+#######################################################
+
+### The Weather Window ######################################
+country_event = {
+	id = usar.150
+	title = usar.150.t
+	desc = usar.150.d
+	picture = GFX_report_event_usar_150
+	is_triggered_only = yes
+
+	option = {
+		name = usar.150.a # historical: Eisenhower goes on Stagg's forecast
+		ai_chance = { factor = 90 }
+		random_list = {
+			80 = {
+				custom_effect_tooltip = USAR_overlord_surprise_tt
+				add_timed_idea = { idea = USAR_overlord_surprise days = 60 }
+			}
+			20 = {
+				custom_effect_tooltip = USAR_overlord_storm_tt
+				add_timed_idea = { idea = USAR_overlord_storm days = 30 }
+			}
+		}
+		USAR_launch_overlord = yes
+	}
+	option = {
+		name = usar.150.b
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = USAR_overlord_postpone_tt
+		hidden_effect = { country_event = { id = usar.154 days = 14 } }
+	}
+}
+
+### D-Day ###################################################
+country_event = {
+	id = usar.151
+	title = usar.151.t
+	desc = usar.151.d
+	picture = GFX_report_event_usar_151
+	is_triggered_only = yes
+
+	option = {
+		name = usar.151.a
+		army_experience = 20
+	}
+}
+
+### A Bridge Too Far ########################################
+country_event = {
+	id = usar.152
+	title = usar.152.t
+	desc = usar.152.d
+	picture = GFX_report_event_usar_152
+	is_triggered_only = yes
+
+	option = {
+		name = usar.152.a
+		random_list = {
+			25 = {
+				custom_effect_tooltip = USAR_market_garden_success_tt
+				GER = { add_war_support = -0.05 }
+				army_experience = 25
+			}
+			75 = {
+				custom_effect_tooltip = USAR_market_garden_failure_tt
+				add_war_support = -0.03
+				army_experience = 10
+			}
+		}
+	}
+}
+
+### The Battle of the Bulge #################################
+country_event = {
+	id = usar.153
+	title = usar.153.t
+	desc = usar.153.d
+	picture = GFX_report_event_usar_153
+	is_triggered_only = yes
+	trigger = {
+		has_war_with = GER
+		GER = { has_capitulated = no }
+	}
+
+	option = {
+		name = usar.153.a
+		add_war_support = 0.03
+		army_experience = 15
+	}
+}
+
+### Overlord, postponed #####################################
+country_event = {
+	id = usar.154
+	title = usar.154.t
+	desc = usar.154.d
+	picture = GFX_report_event_usar_154
+	is_triggered_only = yes
+
+	option = {
+		name = usar.154.a
+		USAR_launch_overlord = yes
+	}
+}
+
+#######################################################
+# PACIFIC
+#######################################################
+
+country_event = {
+	id = usar.160
+	title = usar.160.t
+	desc = usar.160.d
+	picture = GFX_report_event_usar_160
+	is_triggered_only = yes
+	option = { name = usar.160.a }
+}
+
+country_event = {
+	id = usar.161
+	title = usar.161.t
+	desc = {
+		text = usar.161.d_hypo
+		trigger = { has_country_flag = USAR_hypo }
+	}
+	desc = {
+		text = usar.161.d_blind
+		trigger = { NOT = { has_country_flag = USAR_hypo } }
+	}
+	picture = GFX_report_event_usar_161
+	is_triggered_only = yes
+	option = { name = usar.161.a }
+}
+
+country_event = {
+	id = usar.162
+	title = usar.162.t
+	desc = usar.162.d
+	picture = GFX_report_event_usar_162
+	is_triggered_only = yes
+	option = { name = usar.162.a }
+}
+
+country_event = {
+	id = usar.165
+	title = usar.165.t
+	desc = usar.165.d
+	picture = GFX_report_event_usar_165
+	is_triggered_only = yes
+	option = { name = usar.165.a }
+}
+
+#######################################################
+# LEND-LEASE
+#######################################################
+
+### PQ 17 ###################################################
+country_event = {
+	id = usar.200
+	title = usar.200.t
+	desc = usar.200.d
+	picture = GFX_report_event_usar_200
+	is_triggered_only = yes
+
+	option = {
+		name = usar.200.a
+		add_war_support = -0.01
+	}
+	option = {
+		name = usar.200.b
+		trigger = { NOT = { has_country_flag = USAR_route_persian } }
+		add_political_power = -25
+		custom_effect_tooltip = USAR_ll_rush_persian_tt
+	}
+}
+
+country_event = {
+	id = usar.201
+	title = usar.201.t
+	desc = usar.201.d
+	picture = GFX_report_event_usar_201
+	is_triggered_only = yes
+	option = {
+		name = usar.201.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = usar.202
+	title = usar.202.t
+	desc = usar.202.d
+	picture = GFX_report_event_usar_202
+	is_triggered_only = yes
+	option = {
+		name = usar.202.a
+		add_war_support = 0.03
+		add_political_power = 75
+	}
+}
+
+#######################################################
+# INTELLIGENCE
+#######################################################
+
+country_event = {
+	id = usar.220
+	title = usar.220.t
+	desc = usar.220.d
+	picture = GFX_report_event_usar_220
+	is_triggered_only = yes
+	option = { name = usar.220.a }
+}
+
+country_event = {
+	id = usar.221
+	title = usar.221.t
+	desc = usar.221.d
+	picture = GFX_report_event_usar_221
+	is_triggered_only = yes
+	option = { name = usar.221.a }
+}
+
+country_event = {
+	id = usar.222
+	title = usar.222.t
+	desc = usar.222.d
+	picture = GFX_report_event_usar_222
+	is_triggered_only = yes
+	option = { name = usar.222.a }
+}
+
+#######################################################
+# STRATEGIC BOMBING
+#######################################################
+
+### Heavy losses ############################################
+country_event = {
+	id = usar.250
+	title = usar.250.t
+	desc = usar.250.d
+	picture = GFX_report_event_usar_250
+	is_triggered_only = yes
+
+	option = {
+		name = usar.250.a
+		add_war_support = -0.02
+		air_experience = 5
+	}
+}
+
+### Raid report - Europe ####################################
+country_event = {
+	id = usar.260
+	title = usar.260.t
+	desc = usar.260.d
+	picture = GFX_report_event_usar_260
+	is_triggered_only = yes
+	option = { name = usar.260.a }
+}
+
+### Raid report - Pacific ###################################
+country_event = {
+	id = usar.261
+	title = usar.261.t
+	desc = usar.261.d
+	picture = GFX_report_event_usar_261
+	is_triggered_only = yes
+	option = { name = usar.261.a }
+}
+
+### The fuel crisis #########################################
+country_event = {
+	id = usar.262
+	title = usar.262.t
+	desc = usar.262.d
+	picture = GFX_report_event_usar_262
+	is_triggered_only = yes
+
+	option = {
+		name = usar.262.a
+		custom_effect_tooltip = USAR_fuel_crisis_tt
+		hidden_effect = { subtract_from_variable = { USAR_lw_defense = 15 } USAR_update_bombing = yes }
+	}
+}
+
+### LeMay's change of tactics ###############################
+country_event = {
+	id = usar.270
+	title = usar.270.t
+	desc = usar.270.d
+	picture = GFX_report_event_usar_270
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_country_flag = USAR_xxi_bomber_command
+		has_war_with = JAP
+		date > 1945.1.20
+	}
+	mean_time_to_happen = { days = 7 }
+
+	option = {
+		name = usar.270.a # historical
+		ai_chance = { factor = 90 }
+		set_country_flag = USAR_lemay_incendiary
+		custom_effect_tooltip = USAR_lemay_incendiary_tt
+		hidden_effect = {
+			set_variable = { USAR_raid_target = 12 }
+			set_variable = { USAR_raid_size_mult = 2.5 }
+			set_variable = { USAR_raid_accuracy = 0.45 }
+			set_variable = { USAR_raid_loss_mult = 0.5 }
+			country_event = { id = usar.271 }
+			USAR_resolve_pac_raid = yes
+		}
+	}
+	option = {
+		name = usar.270.b
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = USAR_lemay_precision_tt
+	}
+}
+
+### Operation Meetinghouse ##################################
+country_event = {
+	id = usar.271
+	title = usar.271.t
+	desc = usar.271.d
+	picture = GFX_report_event_usar_271
+	is_triggered_only = yes
+	option = { name = usar.271.a }
+}
+
+### The Strategic Bombing Survey ############################
+country_event = {
+	id = usar.280
+	title = usar.280.t
+	desc = usar.280.d
+	picture = GFX_report_event_usar_280
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_country_flag = USAR_eighth_af
+		OR = {
+			NOT = { country_exists = GER }
+			GER = { has_capitulated = yes }
+		}
+	}
+	mean_time_to_happen = { days = 30 }
+
+	option = {
+		name = usar.280.a
+		air_experience = 25
+		add_doctrine_cost_reduction = {
+			name = usar.280.a
+			cost_reduction = 0.5
+			uses = 1
+			category = air_doctrine
+		}
+	}
+}
+
+### Monthly tick (hidden, reschedules itself) ###############
+country_event = {
+	id = usar.299
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		USAR_bombing_monthly = yes
+		# The war is won: unlock the postwar branch (usar.700).
+		if = {
+			limit = {
+				NOT = { has_country_flag = USAR_ww2_won }
+				OR = {
+					USAR_ww2_won = yes
+					AND = { date > 1947.1.1 has_war = no }
+				}
+			}
+			set_country_flag = USAR_ww2_won
+			country_event = { id = usar.700 }
+		}
+		USAR_check_designs = yes
+		country_event = { id = usar.299 days = 30 }
+	}
+}
+
+#######################################################
+# HOME FRONT
+#######################################################
+
+### Executive Order 9066 ####################################
+# Fires 74 days after war with Japan begins (Dec 7 -> Feb 19).
+country_event = {
+	id = usar.300
+	title = usar.300.t
+	desc = usar.300.d
+	picture = GFX_report_event_usar_300
+	is_triggered_only = yes
+
+	option = {
+		name = usar.300.a # historical
+		ai_chance = { factor = 90 }
+		add_ideas = USAR_incarceration
+		set_country_flag = USAR_eo_9066
+		USAR_congress_up_5 = yes
+		add_war_support = 0.01
+		hidden_effect = {
+			country_event = { id = usar.301 days = 220 }
+			country_event = { id = usar.302 days = 360 }
+		}
+	}
+	option = {
+		name = usar.300.b # the Justice Department's position
+		ai_chance = { factor = 10 }
+		set_country_flag = USAR_no_mass_removal
+		USAR_congress_down_10 = yes
+		add_war_support = -0.02
+		custom_effect_tooltip = USAR_no_mass_removal_tt
+	}
+}
+
+### Seasonal leave: the sugar beet harvest ##################
+country_event = {
+	id = usar.301
+	title = usar.301.t
+	desc = usar.301.d
+	picture = GFX_report_event_usar_301
+	is_triggered_only = yes
+
+	option = {
+		name = usar.301.a
+		add_political_power = 25
+	}
+}
+
+### The loyalty questionnaire ###############################
+country_event = {
+	id = usar.302
+	title = usar.302.t
+	desc = usar.302.d
+	picture = GFX_report_event_usar_302
+	is_triggered_only = yes
+
+	option = {
+		name = usar.302.a
+		add_stability = -0.02
+		custom_effect_tooltip = USAR_loyalty_questionnaire_tt
+	}
+}
+
+### Ex parte Endo / Korematsu ###############################
+country_event = {
+	id = usar.303
+	title = usar.303.t
+	desc = usar.303.d
+	picture = GFX_report_event_usar_303
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_idea = USAR_incarceration
+		date > 1944.12.18
+	}
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = usar.303.a
+		remove_ideas = USAR_incarceration
+		add_stability = 0.02
+	}
+}
+
+### Go For Broke ############################################
+country_event = {
+	id = usar.304
+	title = usar.304.t
+	desc = usar.304.d
+	picture = GFX_report_event_usar_304
+	is_triggered_only = yes
+	option = { name = usar.304.a }
+}
+
+### Enemy aliens ############################################
+country_event = {
+	id = usar.310
+	title = usar.310.t
+	desc = usar.310.d
+	picture = GFX_report_event_usar_310
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		OR = {
+			has_war_with = GER
+			has_war_with = ITA
+			has_war_with = JAP
+		}
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {
+		name = usar.310.a # historical: individual hearing boards
+		ai_chance = { factor = 90 }
+		add_ideas = USAR_alien_hearing_boards
+		hidden_effect = { country_event = { id = usar.311 days = 300 } }
+	}
+	option = {
+		name = usar.310.b
+		ai_chance = { factor = 0 }
+		add_ideas = USAR_mass_alien_internment
+	}
+	option = {
+		name = usar.310.c
+		ai_chance = { factor = 10 }
+		add_stability = 0.02
+		custom_effect_tooltip = USAR_registration_only_tt
+	}
+}
+
+### Columbus Day, 1942 ######################################
+country_event = {
+	id = usar.311
+	title = usar.311.t
+	desc = usar.311.d
+	picture = GFX_report_event_usar_311
+	is_triggered_only = yes
+
+	option = {
+		name = usar.311.a
+		add_stability = 0.02
+		USAR_congress_up_5 = yes
+	}
+}
+
+### Deportations from Latin America #########################
+country_event = {
+	id = usar.312
+	title = usar.312.t
+	desc = usar.312.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1942.3.1
+		has_completed_focus = USAR_good_neighbor_policy
+		OR = { has_war_with = GER has_war_with = JAP }
+	}
+	mean_time_to_happen = { days = 30 }
+
+	option = {
+		name = usar.312.a # historical
+		ai_chance = { factor = 80 }
+		add_political_power = 25
+		every_other_country = {
+			limit = { USAR_is_latin_american = yes }
+			add_opinion_modifier = { target = ROOT modifier = USAR_deportation_pressure }
+		}
+	}
+	option = {
+		name = usar.312.b
+		ai_chance = { factor = 20 }
+		add_political_power = -25
+	}
+}
+
+### The POWs arrive #########################################
+country_event = {
+	id = usar.320
+	title = usar.320.t
+	desc = usar.320.d
+	picture = GFX_report_event_usar_320
+	is_triggered_only = yes
+
+	option = {
+		name = usar.320.a # historical: strict Geneva compliance
+		ai_chance = { factor = 90 }
+		add_war_support = 0.01
+		custom_effect_tooltip = USAR_geneva_compliance_tt
+	}
+}

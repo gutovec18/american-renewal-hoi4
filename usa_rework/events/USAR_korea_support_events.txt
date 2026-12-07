@@ -1,0 +1,99 @@
+###########################################################
+# American Renewal - Soviet support for the North in the
+# Korean War. The Soviet Union never goes to war: it ships
+# equipment each month and, from November 1950, flies MiGs
+# with Soviet pilots (usar.710 - usar.711).
+###########################################################
+add_namespace = usar
+
+# Monthly tick, started by the invasion (usar.702).
+country_event = {
+	id = usar.710
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = USAR_korean_war_over }
+				event_target:USAR_prk = { exists = yes has_war_with = event_target:USAR_rok }
+			}
+			if = {
+				limit = {
+					country_exists = SOV
+					SOV = { has_government = communism NOT = { has_war_with = event_target:USAR_prk } }
+				}
+				USAR_soviet_aid_to_prk = yes
+				if = {
+					limit = { date > 1950.10.31 NOT = { has_global_flag = USAR_soviet_air_volunteers } }
+					USAR_soviet_air_volunteers = yes
+					if = {
+						limit = { has_country_flag = USAR_korean_war }
+						country_event = { id = usar.711 days = 3 }
+					}
+				}
+			}
+			country_event = { id = usar.710 days = 30 }
+		}
+	}
+}
+
+### MiG Alley (Nov 1950) ####################################
+country_event = {
+	id = usar.711
+	title = usar.711.t
+	desc = usar.711.d
+	picture = GFX_report_event_china_soviet_volunteers
+	is_triggered_only = yes
+
+	option = {	# historical: both sides kept the secret
+		name = usar.711.a
+		ai_chance = { factor = 80 }
+		add_political_power = 25
+		custom_effect_tooltip = USAR_mig_alley_secret_tt
+	}
+	option = {
+		name = usar.711.b
+		ai_chance = { factor = 20 }
+		add_war_support = 0.05
+		add_stability = -0.03
+		if = {
+			limit = { country_exists = SOV SOV = { has_government = communism } }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_cold_war_rival } }
+		}
+	}
+}
+
+# A day after we chose to fight (usar.702.a): if joining the South's war
+# did not take, join again; if that fails too, declare war on the North.
+country_event = {
+	id = usar.712
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = USAR_korean_war
+				NOT = { has_country_flag = USAR_korean_war_over }
+				NOT = { has_war_with = event_target:USAR_prk }
+				event_target:USAR_prk = { exists = yes has_war_with = event_target:USAR_rok }
+			}
+			add_to_war = { targeted_alliance = event_target:USAR_rok enemy = event_target:USAR_prk hostility_reason = asked_to_join }
+			country_event = { id = usar.713 days = 1 }
+		}
+	}
+}
+country_event = {
+	id = usar.713
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_war_with = event_target:USAR_prk }
+				event_target:USAR_prk = { exists = yes has_war_with = event_target:USAR_rok }
+			}
+			declare_war_on = { target = event_target:USAR_prk type = annex_everything }
+		}
+	}
+}

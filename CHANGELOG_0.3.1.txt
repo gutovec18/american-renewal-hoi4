@@ -1,0 +1,9 @@
+[h1]Version 0.3.1: Korea fixes[/h1]
+
+A small update to how the two Koreas are created after the war with Japan.
+
+[list]
+[*][b]South Korea joins your faction.[/b] When the Republic of Korea is created, it joins whatever faction the United States is in. It also leaves any faction the United States is not part of, so a Korea released by someone else no longer stays in their alliance.
+[*][b]Korea is divided after the peace with Japan, not during the war.[/b] "The 38th Parallel" used to fire as soon as Japan capitulated, even if the war was still going on against Germany. That redrew Korea before the peace conference and took it off the table. The event now waits until the war with Japan is over.
+[*][b]A Korean puppet is set free first.[/b] If Korea already exists as someone's puppet when the peninsula is divided (for example, released by the Soviet Union at the peace conference), it becomes independent before it turns into the Republic of Korea.
+[/list]

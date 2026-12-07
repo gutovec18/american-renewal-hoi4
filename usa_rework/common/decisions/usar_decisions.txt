@@ -1,0 +1,43 @@
+USAR_american_politics = {
+
+	USAR_fireside_chat_economy = {
+		ai_will_do = { factor = 3 modifier = { factor = 2 check_variable = { USAR_depression > 30 } } }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = {
+			has_country_flag = USAR_fireside_chats
+			has_dynamic_modifier = { modifier = USAR_great_depression_dm }
+		}
+		cost = 35
+		days_re_enable = 120
+		complete_effect = {
+			add_stability = 0.02
+			USAR_depression_down_3 = yes
+		}
+	}
+
+	USAR_fireside_chat_world = {
+		ai_will_do = { factor = 3 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = {
+			has_country_flag = USAR_fireside_chats
+			has_war = no
+		}
+		available = { threat > 0.2 }
+		cost = 35
+		days_re_enable = 120
+		complete_effect = { USAR_intervention_up_5 = yes }
+	}
+
+	USAR_public_works_project = {
+		ai_will_do = { factor = 3 modifier = { factor = 2 check_variable = { USAR_depression > 30 } } }  # gen_ai_weights
+		icon = generic_industry
+		visible = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		cost = 75
+		days_re_enable = 180
+		complete_effect = {
+			USAR_build_infrastructure_random = yes
+			USAR_depression_down_5 = yes
+			USAR_congress_up_5 = yes
+		}
+	}
+}

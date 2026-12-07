@@ -1,0 +1,52 @@
+# Values come from variables computed in USAR_update_meters.
+
+USAR_great_depression_dm = {
+	icon = GFX_idea_usa_great_depression_3
+	enable = { always = yes }
+
+	stability_factor = USAR_dep_stability
+	political_power_gain = USAR_dep_pp
+	consumer_goods_factor = USAR_dep_cg
+	production_speed_buildings_factor = USAR_dep_build
+}
+
+USAR_political_climate_dm = {
+	icon = GFX_idea_generic_democratic_drift_bonus
+	enable = { always = yes }
+
+	war_support_factor = USAR_opinion_ws
+	political_power_gain = USAR_congress_pp
+}
+
+# Applied to GER / JAP with `scope = USA`: the variables are read from USA.
+USAR_bombing_germany_dm = {
+	icon = GFX_idea_combined_bomber_offensive
+	enable = { always = yes }
+	remove_trigger = { has_capitulated = yes }
+
+	fuel_gain_factor = USAR_ger_mod_fuel
+	production_factory_max_efficiency_factor = USAR_ger_mod_eff
+	industrial_capacity_factory = USAR_ger_mod_ic
+	industrial_capacity_dockyard = USAR_ger_mod_dock
+}
+
+USAR_bombing_japan_dm = {
+	icon = GFX_idea_strategic_bombing_focus
+	enable = { always = yes }
+	remove_trigger = { has_capitulated = yes }
+
+	industrial_capacity_factory = USAR_jap_mod_ic
+	stability_factor = USAR_jap_mod_stab
+	war_support_factor = USAR_jap_mod_stab
+	fuel_gain_factor = USAR_jap_mod_fuel
+	industrial_capacity_dockyard = USAR_jap_mod_dock
+}
+
+# War mobilization meter (0-100), see USAR_update_meters.
+USAR_war_mobilization_dm = {
+	icon = GFX_idea_war_economy
+	industrial_capacity_factory = USAR_mob_ic
+	production_speed_buildings_factor = USAR_mob_build
+	consumer_goods_factor = USAR_mob_cg
+	stability_factor = USAR_mob_stab
+}

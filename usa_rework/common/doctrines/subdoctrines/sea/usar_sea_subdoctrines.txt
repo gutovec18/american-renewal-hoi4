@@ -1,0 +1,155 @@
+###########################################################
+# American Renewal - U.S.-only subdoctrines.
+###########################################################
+
+USAR_sub_fast_carrier_doctrine = {
+	track = carriers
+	name = USAR_SUB_FAST_CARRIER_DOCTRINE
+	description = USAR_SUB_FAST_CARRIER_DOCTRINE_DESC
+	icon = GFX_doctrine_carrier_task_forces_medium
+
+	xp_cost = 100
+	xp_type = navy
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	carrier = {
+		anti_air_attack = 0.05
+	}
+
+	rewards = {
+		task_force_screens = {
+			carrier = {
+				max_organisation = 5
+			}
+		}
+		combat_air_patrol = {
+			carrier = {
+				anti_air_attack = 0.1
+			}
+		}
+		deck_load_strikes = {
+			sortie_efficiency = 0.1
+		}
+		thirty_knot_formations = {
+			carrier = {
+				naval_speed = 0.05
+			}
+		}
+		underway_replenishment = {
+			navy_max_range_factor = 0.1
+		}
+	}
+}
+
+USAR_sub_silent_service = {
+	track = submarines
+	name = USAR_SUB_SILENT_SERVICE
+	description = USAR_SUB_SILENT_SERVICE_DESC
+	icon = GFX_doctrine_long_range_submarines_medium
+
+	xp_cost = 100
+	xp_type = navy
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	submarine = {
+		torpedo_attack = 0.05
+	}
+
+	rewards = {
+		patrol_areas_off_japan = {
+			submarine = {
+				naval_range = 0.1
+			}
+		}
+		end_around = {
+			submarine = {
+				naval_speed = 0.05
+			}
+		}
+		night_surface_attacks = {
+			submarine = {
+				torpedo_attack = 0.1
+			}
+		}
+		ultra_contacts = {
+			convoy_raiding_efficiency_factor = 0.1
+		}
+		lifeguard_duty = {
+			submarine = {
+				max_organisation = 5
+			}
+		}
+	}
+}
+
+USAR_sub_hunter_killer = {
+	track = screens
+	name = USAR_SUB_HUNTER_KILLER
+	description = USAR_SUB_HUNTER_KILLER_DESC
+	icon = GFX_doctrine_hunter_killer_groups_medium
+
+	xp_cost = 100
+	xp_type = navy
+
+	visible = { original_tag = USA }
+	available = { original_tag = USA }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 30
+			original_tag = USA
+		}
+	}
+
+	# EFFECTS
+	destroyer = {
+		sub_detection = 0.05
+	}
+
+	rewards = {
+		huff_duff = {
+			destroyer = {
+				sub_detection = 0.1
+			}
+		}
+		hedgehog = {
+			destroyer = {
+				sub_attack = 0.1
+			}
+		}
+		escort_groups = {
+			convoy_escort_efficiency = 0.1
+		}
+		creeping_attack = {
+			destroyer = {
+				max_organisation = 5
+			}
+		}
+		jeep_carrier_cover = {
+			navy_submarine_detection_factor = 0.1
+		}
+	}
+}

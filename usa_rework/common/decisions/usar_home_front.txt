@@ -1,0 +1,109 @@
+###########################################################
+# The Home Front: internment, the Nisei units, and POW labor
+#
+# Modeled on the historical record:
+# - Executive Order 9066 (Feb 19, 1942) led to the forced removal of
+#   roughly 120,000 people of Japanese ancestry from the West Coast,
+#   about two-thirds of them U.S. citizens, to ten WRA camps. Hawaii,
+#   where they were ~40% of the population, saw no mass removal.
+#   No Japanese American was ever convicted of espionage or sabotage.
+#   The 1983 federal commission (CWRIC) attributed it to "race
+#   prejudice, war hysteria, and a failure of political leadership";
+#   the Civil Liberties Act of 1988 apologized and paid reparations.
+#   In game terms it is therefore a political choice with real costs,
+#   not an economic bonus.
+# - The Enemy Alien Control Program: German, Italian and Japanese
+#   nationals were designated enemy aliens (Proclamations 2525-2527).
+#   Internment of Germans and Italians was selective - individual
+#   hearing boards - and Italians lost enemy-alien status on
+#   Columbus Day 1942. 31,000+ were interned in all (DOJ/INS camps
+#   such as Crystal City, Texas), incl. people deported from Latin
+#   America at U.S. request.
+# - 425,000+ Axis POWs were held in the U.S., most of them German.
+#   Under the 1929 Geneva Convention enlisted POWs could be put to
+#   paid, non-war work - mostly farms, pulpwood and food processing.
+###########################################################
+
+USAR_home_front_category = {
+
+	### Nisei service ##########################################
+
+	USAR_hf_mis_language_school = {
+		icon = generic_research
+		visible = { has_war_with = JAP }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = USAR_mis_linguists
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_hf_form_the_442nd = {
+		icon = generic_military
+		visible = { has_war_with = GER }
+		available = {
+			OR = {
+				date > 1943.2.1
+				custom_trigger_tooltip = { tooltip = USAR_req_no_mass_removal_tt has_country_flag = USAR_no_mass_removal }
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = USAR_go_for_broke
+			army_experience = 10
+			country_event = { id = usar.304 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	### POW labor ##############################################
+
+	USAR_hf_pow_camps = {
+		icon = generic_construction
+		visible = { has_war_with = GER }
+		available = {
+			OR = {
+				custom_trigger_tooltip = { tooltip = USAR_req_torch_tt has_country_flag = USAR_torch }
+				date > 1943.5.1
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pow_camps
+			custom_effect_tooltip = USAR_hf_pow_camps_tt
+			country_event = { id = usar.320 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_hf_pow_farm_labor = {
+		icon = generic_industry
+		visible = { has_country_flag = USAR_pow_camps }
+		available = {
+			has_war = yes
+			NOT = { has_idea = USAR_pow_labor_program }
+		}
+		cost = 25
+		days_re_enable = 30
+		complete_effect = {
+			add_timed_idea = { idea = USAR_pow_labor_program days = 365 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_hf_pow_reeducation = {
+		ai_will_do = { factor = 2 }  # gen_ai_weights
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_pow_camps }
+		available = { date > 1944.9.1 }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pow_reeducation
+			GER = { add_war_support = -0.03 }
+		}
+	}
+}

@@ -1,0 +1,74 @@
+USAR_american_politics = {
+	icon = generic_political_actions
+	allowed = { original_tag = USA }
+	priority = 100
+}
+
+USAR_lend_lease_category = {
+	icon = generic_industry
+	allowed = { original_tag = USA }
+	visible = { has_country_flag = USAR_lend_lease }
+	priority = 90
+}
+
+USAR_intelligence_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = USA }
+	visible = { has_country_flag = USAR_intel }
+	priority = 80
+}
+
+USAR_air_campaign_category = {
+	icon = generic_air
+	allowed = { original_tag = USA }
+	visible = {
+		has_completed_focus = USAR_army_air_forces
+		OR = {
+			has_war_with = GER
+			has_war_with = JAP
+		}
+	}
+	priority = 75
+}
+
+USAR_european_theater_category = {
+	icon = generic_operation
+	allowed = { original_tag = USA }
+	visible = { has_war_with = GER }
+	priority = 70
+}
+
+USAR_pacific_war_category = {
+	icon = generic_operation
+	allowed = { original_tag = USA }
+	visible = { has_war_with = JAP }
+	priority = 70
+}
+
+USAR_home_front_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = USA }
+	visible = { has_war = yes }
+	priority = 60
+}
+
+USAR_war_production_category = {
+	icon = generic_industry
+	allowed = { original_tag = USA }
+	visible = { has_completed_focus = USAR_national_defense_advisory_commission }
+	priority = 95
+}
+
+USAR_high_command_category = {
+	icon = generic_military
+	allowed = { original_tag = USA }
+	visible = { has_country_flag = USAR_high_command }
+	priority = 85
+}
+
+USAR_nuremberg_category = {
+	icon = generic_police_action
+	allowed = { original_tag = USA }
+	visible = { has_country_flag = USAR_nuremberg_planning }
+	priority = 80
+}

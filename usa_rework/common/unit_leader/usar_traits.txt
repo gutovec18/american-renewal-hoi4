@@ -1,0 +1,148 @@
+###########################################################
+# American Renewal - personal traits for historical U.S.
+# commanders, granted by High Command focuses, decisions and
+# events. They never appear on randomly generated leaders.
+###########################################################
+leader_traits = {
+
+	### Army ##############################################
+
+	USAR_old_blood_and_guts = {		# Patton
+		type = land
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			army_morale_factor = 0.05
+			breakthrough_factor = 0.10
+			supply_consumption_factor = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_soldiers_general = {		# Bradley
+		type = land
+		trait_type = personality_trait
+		planning_skill = 1
+		modifier = {
+			supply_consumption_factor = -0.05
+			army_morale_factor = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_supreme_commander = {		# Eisenhower
+		type = land
+		trait_type = personality_trait
+		planning_skill = 1
+		logistics_skill = 1
+		modifier = {
+			planning_speed = 0.10
+			max_planning = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_trait_i_shall_return = {		# MacArthur
+		type = land
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			army_morale_factor = 0.10
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_trait_lightning_joe = {		# Collins
+		type = land
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			planning_speed = 0.15
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_vinegar_joe = {		# Stilwell
+		type = land
+		trait_type = personality_trait
+		defense_skill = 1
+		modifier = {
+			supply_consumption_factor = -0.10
+			attrition = -0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_kasserine_lessons = {		# whoever learns from Kasserine
+		type = land
+		trait_type = personality_trait
+		defense_skill = 1
+		planning_skill = 1
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_patton_unleashed = {		# timed, from the "Unleash Patton" decision
+		type = land
+		trait_type = status_trait
+		attack_skill = 2
+		modifier = {
+			breakthrough_factor = 0.10
+			supply_consumption_factor = 0.20
+		}
+	}
+
+	USAR_in_the_doghouse = {		# timed, after a scandal or a defeat
+		type = all
+		trait_type = status_trait
+		attack_skill = -1
+		defense_skill = -1
+		planning_skill = -1
+		logistics_skill = -1
+	}
+
+	### Navy ##############################################
+
+	USAR_bull = {		# Halsey
+		type = navy
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			naval_damage_factor = 0.05
+			naval_retreat_chance = -0.10
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_quiet_warrior = {		# Spruance
+		type = navy
+		trait_type = personality_trait
+		coordination_skill = 1
+		modifier = {
+			spotting_chance = 0.10
+			positioning = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_cincpac = {		# Nimitz
+		type = navy
+		trait_type = personality_trait
+		coordination_skill = 1
+		modifier = {
+			navy_org_factor = 0.05
+			naval_coordination = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	USAR_thirty_one_knot = {		# Arleigh Burke
+		type = navy
+		trait_type = personality_trait
+		maneuvering_skill = 1
+		modifier = {
+			naval_speed_factor = 0.05
+			naval_torpedo_hit_chance_factor = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+}

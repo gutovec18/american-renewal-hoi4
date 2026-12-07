@@ -1,0 +1,73 @@
+###########################################################
+# Lend-Lease: supply routes to the USSR and Reverse Lend-Lease
+###########################################################
+
+USAR_lend_lease_category = {
+
+	USAR_ll_arctic_convoys = {
+		ai_will_do = { factor = 3 }  # gen_ai_weights
+		icon = generic_naval
+		visible = { country_exists = SOV SOV = { has_war_with = GER } }
+		available = { NOT = { has_war_with = SOV } }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_route_arctic
+			custom_effect_tooltip = USAR_ll_arctic_convoys_tt
+		}
+	}
+
+	USAR_ll_persian_corridor = {
+		ai_will_do = { factor = 5 }  # gen_ai_weights
+		icon = generic_construction
+		visible = { has_country_flag = USAR_route_arctic }
+		available = {
+			date > 1942.1.1
+			SOV = { has_war_with = GER }
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = {
+			custom_effect_tooltip = USAR_ll_persian_corridor_tt
+		}
+		remove_effect = {
+			set_country_flag = USAR_route_persian
+			custom_effect_tooltip = USAR_ll_persian_bonus_tt
+		}
+	}
+
+	USAR_ll_alsib = {
+		ai_will_do = { factor = 4 }  # gen_ai_weights
+		icon = generic_air
+		visible = { has_country_flag = USAR_route_arctic }
+		available = {
+			date > 1942.6.1
+			SOV = { has_war_with = GER }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			SOV = { add_ideas = USAR_alsib_ferry }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_lend_lease } }
+		}
+	}
+
+	USAR_ll_reverse_lend_lease = {
+		ai_will_do = { factor = 3 }  # gen_ai_weights
+		icon = generic_industry
+		allowed = { original_tag = USA }
+		target_root_trigger = { has_country_flag = USAR_lend_lease }
+		targets = { ENG AST NZL CAN RAJ SAF }
+		target_trigger = { FROM = { USAR_valid_lend_lease_target = yes } }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_ll_received_5_tt FROM = { check_variable = { USAR_ll_received > 4 } } }
+			NOT = { has_idea = USAR_reverse_lend_lease }
+		}
+		cost = 10
+		days_re_enable = 365
+		complete_effect = {
+			add_timed_idea = { idea = USAR_reverse_lend_lease days = 180 }
+		}
+	}
+}

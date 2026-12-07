@@ -1,0 +1,109 @@
+###########################################################
+# American Renewal - outside support for the North in the
+# Korean War. Historically neither the USSR nor China went
+# to war: Moscow sent weapons and (secretly) pilots, Peking
+# sent "volunteers". So the DPRK stays the only belligerent
+# on that side, and neither the USSR nor China can end up in
+# a peace conference.
+#   usar.710 (hidden, monthly)  Soviet lend-lease, and from
+#                               Nov 1950 the 64th Fighter Corps
+#   usar.705                    Chinese People's Volunteers
+#
+# Equipment "made by" the USSR only arrives if the USSR has the
+# tech for it, so each shipment checks: Soviet-built if it can be,
+# otherwise the North gets the tech and the equipment as its own.
+###########################################################
+
+# Monthly Soviet shipment: rifles, trucks, guns and T-34s.
+USAR_soviet_aid_to_prk = {
+	event_target:USAR_prk = {
+		if = { limit = { country_exists = SOV SOV = { has_tech = infantry_weapons1 } } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = SOV } }
+		else = { set_technology = { infantry_weapons1 = 1 } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 } }
+		if = { limit = { country_exists = SOV SOV = { has_tech = tech_support } } add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = SOV } }
+		else = { set_technology = { tech_support = 1 } add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 } }
+		if = { limit = { country_exists = SOV SOV = { has_tech = artillery1 } } add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 60 producer = SOV } }
+		else = { set_technology = { artillery1 = 1 } add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 60 } }
+		if = { limit = { country_exists = SOV SOV = { has_tech = motorised_infantry } } add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = SOV } }
+		else = { set_technology = { motorised_infantry = 1 } add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 } }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			if = { limit = { country_exists = SOV SOV = { has_tech = improved_medium_tank_chassis } } add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 20 producer = SOV } }
+			else = { set_technology = { improved_medium_tank_chassis = 1 } add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 20 } }
+		}
+		else = {
+			if = { limit = { country_exists = SOV SOV = { has_tech = improved_medium_tank } } add_equipment_to_stockpile = { type = medium_tank_equipment_2 amount = 20 producer = SOV } }
+			else = { set_technology = { improved_medium_tank = 1 } add_equipment_to_stockpile = { type = medium_tank_equipment_2 amount = 20 } }
+		}
+	}
+}
+
+# 1 November 1950: the 64th Fighter Aviation Corps. Soviet pilots
+# in MiG-15s with North Korean markings, ordered never to fly over
+# the sea or south of Pyongyang, so none could be captured.
+USAR_soviet_air_volunteers = {
+	set_global_flag = USAR_soviet_air_volunteers
+	event_target:USAR_prk = {
+		add_ideas = USAR_soviet_64th_iak
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			if = { limit = { country_exists = SOV SOV = { has_tech = improved_small_airframe } } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 150 producer = SOV } }
+			else = { set_technology = { improved_small_airframe = 1 } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 150 } }
+		}
+		else = {
+			if = { limit = { country_exists = SOV SOV = { has_tech = fighter2 } } add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 150 producer = SOV } }
+			else = { set_technology = { fighter2 = 1 } add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 150 } }
+		}
+	}
+}
+
+# October-November 1950: the Chinese People's Volunteers cross the
+# Yalu. China never declared war; its armies fought as "volunteers"
+# under Peng Dehuai. Here they join the Korean People's Army as
+# divisions of the North, and China stays at peace with everyone.
+USAR_chinese_peoples_volunteers = {
+	if = {
+		limit = { country_exists = PRC PRC = { has_government = communism } }
+		PRC = { set_country_flag = USAR_chinese_volunteers }
+	}
+	else_if = {
+		limit = { country_exists = CHI CHI = { has_government = communism } }
+		CHI = { set_country_flag = USAR_chinese_volunteers }
+	}
+	event_target:USAR_prk = {
+		add_ideas = USAR_cpv_idea
+		add_manpower = 300000
+		division_template = {
+			name = "CPV Field Army"
+			is_locked = yes
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+		random_owned_controlled_state = {
+			# 13th Army Group: the first offensive in the west
+			create_unit = { division = "name = \"CPV 38th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 39th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 40th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 42nd Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 50th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 66th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			# 9th Army Group: the Chosin Reservoir
+			create_unit = { division = "name = \"CPV 20th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 26th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+			create_unit = { division = "name = \"CPV 27th Army\" division_template = \"CPV Field Army\" start_experience_factor = 0.5 start_equipment_factor = 0.8" owner = PREV }
+		}
+	}
+}

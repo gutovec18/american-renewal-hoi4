@@ -1,0 +1,347 @@
+###########################################################
+# American Renewal - The Presidents (usar.900 - usar.919)
+#   900  The 1944 Democratic Convention (running mate)
+#   902  Warm Springs: Roosevelt dies, the running mate succeeds
+#   903  news: President Roosevelt Is Dead
+#   904  The new President is told about the bomb
+#   905  The Tehran Conference
+#   906  The Yalta Conference
+#   907  (hidden) the Soviet Union enters the war against Japan
+#   908  news: The Soviet Union Declares War on Japan
+#   909  Executive Order 9981
+#   910  The 1948 Election
+###########################################################
+add_namespace = usar
+
+### The 1944 Democratic Convention ##########################
+country_event = {
+	id = usar.900
+	title = usar.900.t
+	desc = usar.900.d
+	picture = GFX_report_event_usa_election_generic
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1944.7.18
+		has_government = democratic
+		USAR_roosevelt_in_office = yes
+		has_country_flag = USAR_third_term
+	}
+	mean_time_to_happen = { days = 1 }
+
+	option = {	# historical: nominated on the second ballot, 21 July 1944
+		name = usar.900.a
+		ai_chance = { factor = 80 }
+		set_country_flag = USAR_vp_truman
+		USAR_congress_up_5 = yes
+		custom_effect_tooltip = USAR_vp_truman_tt
+	}
+	option = {
+		name = usar.900.b
+		ai_chance = { factor = 10 }
+		set_country_flag = USAR_vp_wallace
+		USAR_congress_down_10 = yes
+		add_stability = 0.02
+		custom_effect_tooltip = USAR_vp_wallace_tt
+	}
+	option = {
+		name = usar.900.c
+		ai_chance = { factor = 10 }
+		set_country_flag = USAR_vp_byrnes
+		USAR_congress_up_10 = yes
+		add_stability = -0.03
+		custom_effect_tooltip = USAR_vp_byrnes_tt
+	}
+}
+
+### Warm Springs ############################################
+country_event = {
+	id = usar.902
+	title = usar.902.t
+	desc = {
+		text = usar.902.d_wallace
+		trigger = { has_country_flag = USAR_vp_wallace }
+	}
+	desc = {
+		text = usar.902.d_byrnes
+		trigger = { has_country_flag = USAR_vp_byrnes }
+	}
+	desc = {
+		text = usar.902.d_truman
+		trigger = { NOT = { has_country_flag = USAR_vp_wallace has_country_flag = USAR_vp_byrnes } }
+	}
+	picture = GFX_report_event_generic_funeral
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1945.4.11
+		has_government = democratic
+		USAR_roosevelt_in_office = yes
+		has_country_flag = USAR_third_term
+	}
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = USAR_roosevelt_died
+			news_event = { id = usar.903 }
+		}
+	}
+
+	option = {
+		name = usar.902.a
+		USAR_roosevelt_successor = yes
+		add_timed_idea = { idea = USAR_nation_mourns days = 30 }
+		hidden_effect = {
+			if = {
+				limit = { has_completed_focus = USAR_manhattan_project }
+				country_event = { id = usar.904 days = 13 }
+			}
+		}
+	}
+}
+
+news_event = {
+	id = usar.903
+	title = usar.903.t
+	desc = usar.903.d
+	picture = GFX_report_event_generic_funeral
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = usar.903.a
+		trigger = { original_tag = USA }
+	}
+	option = {
+		name = usar.903.b
+		trigger = { original_tag = ENG }
+	}
+	option = {
+		name = usar.903.c
+		trigger = { NOT = { original_tag = USA original_tag = ENG } }
+	}
+}
+
+### The new President learns of the bomb ####################
+country_event = {
+	id = usar.904
+	title = usar.904.t
+	desc = {
+		text = usar.904.d_truman
+		trigger = { has_country_flag = USAR_president_truman }
+	}
+	desc = {
+		text = usar.904.d_other
+		trigger = { NOT = { has_country_flag = USAR_president_truman } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = usar.904.a
+		add_political_power = 25
+	}
+}
+
+### The Tehran Conference ###################################
+country_event = {
+	id = usar.905
+	title = usar.905.t
+	desc = usar.905.d
+	picture = GFX_report_event_generic_conference
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1943.11.27
+		date < 1944.4.1
+		has_war_with = GER
+		country_exists = SOV
+		SOV = { has_government = communism has_war_with = GER has_capitulated = no }
+		country_exists = ENG
+		ENG = { has_war_with = GER has_capitulated = no }
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {	# historical: Overlord in May 1944, with a landing in southern France
+		name = usar.905.a
+		ai_chance = { factor = 90 }
+		set_country_flag = USAR_tehran_overlord
+		SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_second_front_promised } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = usar.905.b
+		ai_chance = { factor = 10 }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = USAR_mediterranean_backed } }
+		SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_second_front_delayed } }
+	}
+}
+
+### The Yalta Conference ####################################
+country_event = {
+	id = usar.906
+	title = usar.906.t
+	desc = usar.906.d
+	picture = GFX_report_event_generic_conference
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1945.2.3
+		date < 1945.5.1
+		has_war_with = GER
+		has_war_with = JAP
+		country_exists = SOV
+		SOV = { has_government = communism has_war_with = GER has_capitulated = no NOT = { has_war_with = JAP } }
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {	# historical: the Far Eastern agreement
+		name = usar.906.a
+		ai_chance = { factor = 90 }
+		set_country_flag = USAR_yalta_far_east
+		SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_yalta_partner } }
+		custom_effect_tooltip = USAR_yalta_far_east_tt
+	}
+	option = {
+		name = usar.906.b
+		ai_chance = { factor = 10 }
+		SOV = { add_opinion_modifier = { target = ROOT modifier = USAR_yalta_rebuffed } }
+		USAR_congress_up_5 = yes
+	}
+}
+
+### The Soviet Union enters the Pacific war (hidden) ########
+# Yalta: "two or three months after Germany has surrendered".
+# Only an AI Soviet Union is moved; a human one decides for itself.
+country_event = {
+	id = usar.907
+	hidden = yes
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		has_country_flag = USAR_yalta_far_east
+		date > 1945.8.7
+		USAR_germany_defeated = yes
+		has_war_with = JAP
+		JAP = { has_capitulated = no }
+		country_exists = SOV
+		SOV = {
+			is_ai = yes
+			has_government = communism
+			has_capitulated = no
+			NOT = { has_war_with = JAP }
+			NOT = { has_war_with = ROOT }
+		}
+	}
+	mean_time_to_happen = { days = 2 }
+
+	immediate = {
+		SOV = { declare_war_on = { target = JAP type = annex_everything } }
+		news_event = { id = usar.908 }
+	}
+}
+
+news_event = {
+	id = usar.908
+	title = usar.908.t
+	desc = usar.908.d
+	picture = GFX_report_event_soviet_tanks
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = usar.908.a
+		trigger = { original_tag = USA }
+	}
+	option = {
+		name = usar.908.b
+		trigger = { original_tag = SOV }
+	}
+	option = {
+		name = usar.908.c
+		trigger = { original_tag = JAP }
+	}
+	option = {
+		name = usar.908.e
+		trigger = { NOT = { original_tag = USA original_tag = SOV original_tag = JAP } }
+	}
+}
+
+### Executive Order 9981 ####################################
+country_event = {
+	id = usar.909
+	title = usar.909.t
+	desc = usar.909.d
+	picture = GFX_report_event_journalists_speech
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1948.7.25
+		has_government = democratic
+		USAR_successor_in_office = yes
+	}
+	mean_time_to_happen = { days = 2 }
+
+	option = {	# historical: signed 26 July 1948
+		name = usar.909.a
+		ai_chance = { factor = 90 }
+		set_country_flag = USAR_eo_9981
+		add_ideas = USAR_desegregated_armed_forces
+		USAR_congress_down_5 = yes
+	}
+	option = {
+		name = usar.909.b
+		ai_chance = { factor = 10 }
+		USAR_congress_up_5 = yes
+		add_stability = -0.02
+	}
+}
+
+### The 1948 Election #######################################
+country_event = {
+	id = usar.910
+	title = usar.910.t
+	desc = {
+		text = usar.910.d_truman
+		trigger = { has_country_flag = USAR_president_truman }
+	}
+	desc = {
+		text = usar.910.d_other
+		trigger = { NOT = { has_country_flag = USAR_president_truman } }
+	}
+	picture = GFX_report_event_election_vote
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1948.11.2
+		has_government = democratic
+		USAR_successor_in_office = yes
+	}
+	mean_time_to_happen = { days = 1 }
+
+	option = {	# historical: Truman 303 electoral votes, Dewey 189, Thurmond 39
+		name = usar.910.a
+		ai_chance = { factor = 75 }
+		set_country_flag = USAR_won_1948
+		add_political_power = 100
+		add_stability = 0.03
+		USAR_congress_up_10 = yes
+	}
+	option = {
+		name = usar.910.b
+		ai_chance = { factor = 25 }
+		set_country_flag = USAR_dewey_1948
+		set_party_name = { ideology = democratic long_name = USA_republican_party name = USA_republican_party }
+		create_country_leader = {
+			name = "Thomas E. Dewey"
+			desc = "POLITICS_THOMAS_DEWEY_DESC"
+			picture = GFX_portrait_Thomas_E_Dewey
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = { }
+		}
+		USAR_congress_up_5 = yes
+		add_stability = -0.02
+	}
+}

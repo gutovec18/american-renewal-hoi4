@@ -1,0 +1,548 @@
+###########################################################
+# Strategic Air Campaigns - the Combined Bomber Offensive and
+# the B-29 campaign against Japan. Mechanics in
+# common/scripted_effects/usar_bombing_effects.txt
+#
+# Flow (Europe):
+#   Eighth Air Force -> deploy bomb groups -> raid target systems
+#   escorts: P-47 Thunderbolts (0.3) -> P-51s with drop tanks (0.75)
+#   Doolittle's "release the fighters" doubles Luftwaffe attrition
+#   one-off operations: Tidal Wave, Schweinfurt-Regensburg, Big Week,
+#   Transportation Plan, Oil Plan, Clarion
+# Flow (Pacific):
+#   XX Bomber Command from China (weak) -> XXI from the Marianas
+#   -> Iwo Jima airfields (escorts, emergency landings)
+#   -> LeMay's change of tactics (event) -> Starvation (mining)
+###########################################################
+
+USAR_air_campaign_category = {
+
+	#######################################################
+	# EUROPE - forces
+	#######################################################
+
+	USAR_air_eighth_air_force = {
+		icon = generic_air
+		visible = { has_war_with = GER }
+		available = {
+			country_exists = ENG
+			ENG = { has_war_with = GER has_capitulated = no }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_eighth_af
+			set_variable = { USAR_eto_bombers = 15 }
+			custom_effect_tooltip = USAR_air_eighth_air_force_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	USAR_air_deploy_bomb_groups = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = { custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_lt90_tt check_variable = { USAR_eto_bombers < 90 } } }
+		cost = 35
+		days_re_enable = 45
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_bombers_up_10_tt
+			hidden_effect = {
+				add_to_variable = { USAR_eto_bombers = 10 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_air_fifteenth_air_force = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			OR = {
+				custom_trigger_tooltip = { tooltip = USAR_req_husky_tt has_country_flag = USAR_husky }
+				ITA = { has_capitulated = yes }
+			}
+			date > 1943.10.1
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_fifteenth_af
+			custom_effect_tooltip = USAR_air_fifteenth_air_force_tt
+			hidden_effect = {
+				add_to_variable = { USAR_eto_bombers = 15 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_p47_escorts = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = { date > 1943.4.1 }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_variable = { USAR_eto_escort = 0.3 }
+			set_country_flag = USAR_p47_escorts
+			custom_effect_tooltip = USAR_air_p47_escorts_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_p51_drop_tanks = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_p47_escorts }
+		available = { date > 1943.12.1 }
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_variable = { USAR_eto_escort = 0.75 }
+			set_country_flag = USAR_long_range_escorts
+			add_tech_bonus = {
+				name = USAR_air_p51_drop_tanks
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+			custom_effect_tooltip = USAR_air_p51_drop_tanks_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_release_the_fighters = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_long_range_escorts }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_free_hunting
+			custom_effect_tooltip = USAR_air_release_the_fighters_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_pointblank_directive = {
+		icon = generic_political_discourse
+		visible = { has_country_flag = USAR_eighth_af }
+		available = { date > 1943.6.1 }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_pointblank
+			custom_effect_tooltip = USAR_air_pointblank_directive_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	#######################################################
+	# EUROPE - routine raids (one every 14 days)
+	#######################################################
+
+	USAR_air_raid_oil = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			has_war_with = GER
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge10_tt check_variable = { USAR_eto_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 1 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	USAR_air_raid_aircraft = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			has_war_with = GER
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge10_tt check_variable = { USAR_eto_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 2 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	USAR_air_raid_bearings = {
+		ai_will_do = { factor = 4 }  # gen_ai_weights
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			has_war_with = GER
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge10_tt check_variable = { USAR_eto_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 3 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+	}
+
+	USAR_air_raid_transport = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			has_war_with = GER
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge10_tt check_variable = { USAR_eto_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 4 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	USAR_air_raid_uboat_pens = {
+		icon = generic_naval
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			has_war_with = GER
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge10_tt check_variable = { USAR_eto_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_uboat_pens_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 5 }
+				# Reinforced concrete pens: bombs barely scratched them
+				set_variable = { USAR_raid_accuracy = 0.08 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	#######################################################
+	# EUROPE - historical operations
+	#######################################################
+
+	USAR_air_tidal_wave = {
+		icon = generic_air
+		visible = {
+			has_country_flag = USAR_torch
+			country_exists = ROM
+		}
+		available = {
+			has_war_with = ROM
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge20_tt check_variable = { USAR_eto_bombers > 19 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_tidal_wave_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 1 }
+				set_variable = { USAR_raid_size_mult = 1.5 }
+				set_variable = { USAR_raid_accuracy = 0.35 }
+				set_variable = { USAR_raid_loss_mult = 2.5 }
+				USAR_resolve_eto_raid = yes
+				ROM = { add_timed_idea = { idea = USAR_ploiesti_burning days = 120 } }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_air_schweinfurt_regensburg = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_eighth_af }
+		available = {
+			date > 1943.6.1
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge30_tt check_variable = { USAR_eto_bombers > 29 } }
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_schweinfurt_regensburg_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 3 }
+				set_variable = { USAR_raid_size_mult = 2 }
+				set_variable = { USAR_raid_loss_mult = 2 }
+				USAR_resolve_eto_raid = yes
+				add_to_variable = { USAR_ger_aircraft = 10 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_air_big_week = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_long_range_escorts }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge40_tt check_variable = { USAR_eto_bombers > 39 } }
+			custom_trigger_tooltip = { tooltip = USAR_req_not_eto_stood_down_tt NOT = { has_country_flag = USAR_eto_stood_down } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_big_week_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 2 }
+				set_variable = { USAR_raid_size_mult = 2 }
+				USAR_resolve_eto_raid = yes
+				subtract_from_variable = { USAR_lw_defense = 20 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_transportation_plan = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_bolero }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge30_tt check_variable = { USAR_eto_bombers > 29 } }
+			custom_trigger_tooltip = { tooltip = USAR_req_not_overlord_launched_tt NOT = { has_country_flag = USAR_overlord_launched } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_transportation_plan_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 4 }
+				set_variable = { USAR_raid_size_mult = 2 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_oil_plan = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_long_range_escorts }
+		available = { date > 1944.3.1 }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_oil_plan
+			custom_effect_tooltip = USAR_air_oil_plan_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 1 }
+				set_variable = { USAR_raid_size_mult = 1.5 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_clarion = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_overlord_launched }
+		available = {
+			date > 1945.1.1
+			custom_trigger_tooltip = { tooltip = USAR_req_eto_bombers_ge40_tt check_variable = { USAR_eto_bombers > 39 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_clarion_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 4 }
+				set_variable = { USAR_raid_size_mult = 2 }
+				set_variable = { USAR_raid_loss_mult = 1.5 }
+				USAR_resolve_eto_raid = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	#######################################################
+	# PACIFIC - forces
+	#######################################################
+
+	USAR_air_xx_bomber_command = {
+		icon = generic_air
+		visible = { has_war_with = JAP }
+		available = {
+			date > 1944.1.1
+			country_exists = CHI
+			CHI = { has_war_with = JAP }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_xx_bomber_command
+			set_variable = { USAR_pac_bombers = 10 }
+			custom_effect_tooltip = USAR_air_xx_bomber_command_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_xxi_bomber_command = {
+		icon = generic_air
+		visible = { has_war_with = JAP }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_646_allied_tt 646 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_xxi_bomber_command
+			custom_effect_tooltip = USAR_air_xxi_bomber_command_tt
+			hidden_effect = {
+				add_to_variable = { USAR_pac_bombers = 20 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	USAR_air_deploy_b29_groups = {
+		icon = generic_air
+		visible = {
+			OR = {
+				has_country_flag = USAR_xx_bomber_command
+				has_country_flag = USAR_xxi_bomber_command
+			}
+		}
+		available = { custom_trigger_tooltip = { tooltip = USAR_req_pac_bombers_lt90_tt check_variable = { USAR_pac_bombers < 90 } } }
+		cost = 35
+		days_re_enable = 45
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_b29s_up_10_tt
+			hidden_effect = {
+				add_to_variable = { USAR_pac_bombers = 10 }
+				USAR_update_bombing = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	USAR_air_iwo_jima_airfields = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_xxi_bomber_command }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_state_645_allied_tt 645 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_iwo_jima_airfields
+			set_variable = { USAR_pac_escort = 0.6 }
+			custom_effect_tooltip = USAR_air_iwo_jima_airfields_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	#######################################################
+	# PACIFIC - raids
+	#######################################################
+
+	USAR_air_raid_engines = {
+		icon = generic_air
+		visible = {
+			OR = {
+				has_country_flag = USAR_xx_bomber_command
+				has_country_flag = USAR_xxi_bomber_command
+			}
+		}
+		available = {
+			has_war_with = JAP
+			custom_trigger_tooltip = { tooltip = USAR_req_not_pac_stood_down_tt NOT = { has_country_flag = USAR_pac_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_bombers_ge10_tt check_variable = { USAR_pac_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_pac_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 11 }
+				# High-altitude precision runs into the jet stream and cloud
+				set_variable = { USAR_raid_accuracy = 0.15 }
+				USAR_resolve_pac_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	USAR_air_raid_urban_industry = {
+		icon = generic_air
+		visible = { has_country_flag = USAR_lemay_incendiary }
+		available = {
+			has_war_with = JAP
+			custom_trigger_tooltip = { tooltip = USAR_req_not_pac_stood_down_tt NOT = { has_country_flag = USAR_pac_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_bombers_ge10_tt check_variable = { USAR_pac_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_urban_industry_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 12 }
+				set_variable = { USAR_raid_accuracy = 0.40 }
+				set_variable = { USAR_raid_loss_mult = 0.5 }
+				USAR_resolve_pac_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	USAR_air_operation_starvation = {
+		icon = generic_naval
+		visible = { has_country_flag = USAR_xxi_bomber_command }
+		available = {
+			date > 1945.3.1
+			custom_trigger_tooltip = { tooltip = USAR_req_not_pac_stood_down_tt NOT = { has_country_flag = USAR_pac_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_bombers_ge20_tt check_variable = { USAR_pac_bombers > 19 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USAR_starvation
+			custom_effect_tooltip = USAR_air_operation_starvation_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 13 }
+				set_variable = { USAR_raid_size_mult = 2 }
+				set_variable = { USAR_raid_accuracy = 0.40 }
+				set_variable = { USAR_raid_loss_mult = 0.5 }
+				USAR_resolve_pac_raid = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	USAR_air_raid_mining = {
+		icon = generic_naval
+		visible = { has_country_flag = USAR_starvation }
+		available = {
+			has_war_with = JAP
+			custom_trigger_tooltip = { tooltip = USAR_req_not_pac_stood_down_tt NOT = { has_country_flag = USAR_pac_stood_down } }
+			custom_trigger_tooltip = { tooltip = USAR_req_pac_bombers_ge10_tt check_variable = { USAR_pac_bombers > 9 } }
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = USAR_air_raid_pac_tt
+			hidden_effect = {
+				set_variable = { USAR_raid_target = 13 }
+				set_variable = { USAR_raid_accuracy = 0.35 }
+				set_variable = { USAR_raid_loss_mult = 0.5 }
+				USAR_resolve_pac_raid = yes
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}

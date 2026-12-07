@@ -1,0 +1,7 @@
+# Local tool settings and private notes (not part of the mod)
+.claude/
+discord_setup.md
+hoi4_germany_playbook.md
+.DS_Store
+__pycache__/
+*.pyc

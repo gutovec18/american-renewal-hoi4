@@ -1,0 +1,344 @@
+###########################################################
+# American Renewal - Combined Bomber Offensive
+#
+# All variables live on USA. The dynamic modifiers placed on
+# GER and JAP read them through `scope = USA`.
+#
+# EUROPE                          PACIFIC
+#   USAR_eto_bombers   0-100        USAR_pac_bombers   0-100
+#   USAR_lw_defense    0-100        USAR_jp_defense    0-100
+#   USAR_eto_escort    0-1          USAR_pac_escort    0-1
+#   USAR_ger_oil       0-100        USAR_jap_engines   0-100
+#   USAR_ger_aircraft  0-100        USAR_jap_urban     0-100
+#   USAR_ger_bearings  0-100        USAR_jap_shipping  0-100
+#   USAR_ger_transport 0-100
+#   USAR_ger_uboat     0-100
+#
+# A raid: set USAR_raid_target (+ optional size/accuracy/loss
+# multipliers), then call USAR_resolve_eto_raid or
+# USAR_resolve_pac_raid.
+#
+# Target codes: 1 oil, 2 aircraft, 3 bearings, 4 transport,
+# 5 U-boat pens | 11 engines, 12 urban industry, 13 shipping
+###########################################################
+
+USAR_init_bombing = {
+	set_variable = { USAR_eto_bombers = 0 }
+	set_variable = { USAR_lw_defense = 70 }
+	set_variable = { USAR_eto_escort = 0 }
+	set_variable = { USAR_pac_bombers = 0 }
+	set_variable = { USAR_jp_defense = 50 }
+	set_variable = { USAR_pac_escort = 0 }
+	set_variable = { USAR_ger_oil = 0 }
+	set_variable = { USAR_ger_aircraft = 0 }
+	set_variable = { USAR_ger_bearings = 0 }
+	set_variable = { USAR_ger_transport = 0 }
+	set_variable = { USAR_ger_uboat = 0 }
+	set_variable = { USAR_jap_engines = 0 }
+	set_variable = { USAR_jap_urban = 0 }
+	set_variable = { USAR_jap_shipping = 0 }
+	USAR_reset_raid_parameters = yes
+	USAR_update_bombing = yes
+}
+
+USAR_reset_raid_parameters = {
+	set_variable = { USAR_raid_size_mult = 1 }
+	set_variable = { USAR_raid_loss_mult = 1 }
+	set_variable = { USAR_raid_accuracy = 0.25 }
+}
+
+USAR_roll_weather = {
+	random_list = {
+		30 = { set_variable = { USAR_weather = 0.5 } }
+		40 = { set_variable = { USAR_weather = 0.75 } }
+		30 = { set_variable = { USAR_weather = 1 } }
+	}
+}
+
+###########################################################
+# Raid resolution - Europe
+###########################################################
+
+USAR_resolve_eto_raid = {
+	USAR_roll_weather = yes
+
+	# Fighters that actually reach the bombers: defense x (1 - escort)
+	set_variable = { USAR_eff_def = 1 }
+	subtract_from_variable = { USAR_eff_def = USAR_eto_escort }
+	multiply_variable = { USAR_eff_def = USAR_lw_defense }
+
+	# Damage = bombers x weather x accuracy x size x (1 - eff_def/200)
+	set_variable = { USAR_def_factor = USAR_eff_def }
+	divide_variable = { USAR_def_factor = -200 }
+	add_to_variable = { USAR_def_factor = 1 }
+	set_variable = { USAR_raid_damage = USAR_eto_bombers }
+	multiply_variable = { USAR_raid_damage = USAR_weather }
+	multiply_variable = { USAR_raid_damage = USAR_raid_accuracy }
+	multiply_variable = { USAR_raid_damage = USAR_raid_size_mult }
+	multiply_variable = { USAR_raid_damage = USAR_def_factor }
+
+	# Bomber losses = bombers x eff_def x 0.002 x loss multiplier
+	set_variable = { USAR_raid_losses = USAR_eto_bombers }
+	multiply_variable = { USAR_raid_losses = USAR_eff_def }
+	multiply_variable = { USAR_raid_losses = 0.002 }
+	multiply_variable = { USAR_raid_losses = USAR_raid_loss_mult }
+	if = {
+		limit = { has_country_flag = USAR_free_hunting }
+		multiply_variable = { USAR_raid_losses = 1.2 }
+	}
+	subtract_from_variable = { USAR_eto_bombers = USAR_raid_losses }
+
+	# Luftwaffe attrition from escorts = escort x bombers x 0.05
+	set_variable = { USAR_raid_attrition = USAR_eto_escort }
+	multiply_variable = { USAR_raid_attrition = USAR_eto_bombers }
+	multiply_variable = { USAR_raid_attrition = 0.05 }
+	if = {
+		limit = { has_country_flag = USAR_free_hunting }
+		multiply_variable = { USAR_raid_attrition = 2 }
+	}
+	subtract_from_variable = { USAR_lw_defense = USAR_raid_attrition }
+
+	# Apply damage to the chosen target system
+	if = {
+		limit = { check_variable = { USAR_raid_target = 1 } }
+		add_to_variable = { USAR_ger_oil = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 2 } }
+		if = {
+			limit = { has_country_flag = USAR_pointblank }
+			multiply_variable = { USAR_raid_damage = 1.25 }
+		}
+		add_to_variable = { USAR_ger_aircraft = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 3 } }
+		add_to_variable = { USAR_ger_bearings = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 4 } }
+		add_to_variable = { USAR_ger_transport = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 5 } }
+		add_to_variable = { USAR_ger_uboat = USAR_raid_damage }
+	}
+
+	air_experience = 3
+	if = {
+		limit = { check_variable = { USAR_raid_losses > 4 } }
+		add_war_support = -0.01
+	}
+	set_country_flag = { flag = USAR_eto_stood_down days = 14 value = 1 }
+	USAR_update_bombing = yes
+	country_event = { id = usar.260 }
+	USAR_reset_raid_parameters = yes
+}
+
+###########################################################
+# Raid resolution - Pacific
+###########################################################
+
+USAR_resolve_pac_raid = {
+	USAR_roll_weather = yes
+
+	set_variable = { USAR_eff_def = 1 }
+	subtract_from_variable = { USAR_eff_def = USAR_pac_escort }
+	multiply_variable = { USAR_eff_def = USAR_jp_defense }
+
+	set_variable = { USAR_def_factor = USAR_eff_def }
+	divide_variable = { USAR_def_factor = -200 }
+	add_to_variable = { USAR_def_factor = 1 }
+	set_variable = { USAR_raid_damage = USAR_pac_bombers }
+	multiply_variable = { USAR_raid_damage = USAR_weather }
+	multiply_variable = { USAR_raid_damage = USAR_raid_accuracy }
+	multiply_variable = { USAR_raid_damage = USAR_raid_size_mult }
+	multiply_variable = { USAR_raid_damage = USAR_def_factor }
+
+	# Flying from China: fewer aircraft per raid, fuel hauled over the Hump
+	if = {
+		limit = { NOT = { has_country_flag = USAR_xxi_bomber_command } }
+		multiply_variable = { USAR_raid_damage = 0.4 }
+	}
+
+	set_variable = { USAR_raid_losses = USAR_pac_bombers }
+	multiply_variable = { USAR_raid_losses = USAR_eff_def }
+	multiply_variable = { USAR_raid_losses = 0.002 }
+	multiply_variable = { USAR_raid_losses = USAR_raid_loss_mult }
+	# Iwo Jima: crippled B-29s can land instead of ditching
+	if = {
+		limit = { has_country_flag = USAR_iwo_jima_airfields }
+		multiply_variable = { USAR_raid_losses = 0.6 }
+	}
+	subtract_from_variable = { USAR_pac_bombers = USAR_raid_losses }
+
+	set_variable = { USAR_raid_attrition = USAR_pac_escort }
+	multiply_variable = { USAR_raid_attrition = USAR_pac_bombers }
+	multiply_variable = { USAR_raid_attrition = 0.05 }
+	subtract_from_variable = { USAR_jp_defense = USAR_raid_attrition }
+
+	if = {
+		limit = { check_variable = { USAR_raid_target = 11 } }
+		add_to_variable = { USAR_jap_engines = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 12 } }
+		add_to_variable = { USAR_jap_urban = USAR_raid_damage }
+	}
+	else_if = {
+		limit = { check_variable = { USAR_raid_target = 13 } }
+		add_to_variable = { USAR_jap_shipping = USAR_raid_damage }
+	}
+
+	air_experience = 3
+	if = {
+		limit = { check_variable = { USAR_raid_losses > 4 } }
+		add_war_support = -0.01
+	}
+	set_country_flag = { flag = USAR_pac_stood_down days = 14 value = 1 }
+	USAR_update_bombing = yes
+	country_event = { id = usar.261 }
+	USAR_reset_raid_parameters = yes
+}
+
+###########################################################
+# Turn damage into modifiers on GER / JAP
+###########################################################
+
+USAR_update_bombing = {
+	clamp_variable = { var = USAR_eto_bombers min = 0 max = 100 }
+	clamp_variable = { var = USAR_pac_bombers min = 0 max = 100 }
+	clamp_variable = { var = USAR_lw_defense min = 0 max = 100 }
+	clamp_variable = { var = USAR_jp_defense min = 0 max = 100 }
+	clamp_variable = { var = USAR_ger_oil min = 0 max = 100 }
+	clamp_variable = { var = USAR_ger_aircraft min = 0 max = 100 }
+	clamp_variable = { var = USAR_ger_bearings min = 0 max = 100 }
+	clamp_variable = { var = USAR_ger_transport min = 0 max = 100 }
+	clamp_variable = { var = USAR_ger_uboat min = 0 max = 100 }
+	clamp_variable = { var = USAR_jap_engines min = 0 max = 100 }
+	clamp_variable = { var = USAR_jap_urban min = 0 max = 100 }
+	clamp_variable = { var = USAR_jap_shipping min = 0 max = 100 }
+
+	# Germany: oil -> fuel (max -60%), bearings -> max efficiency (max -20%),
+	# transport -> factory output (max -30%), U-boat pens -> dockyards (max -20%)
+	set_variable = { USAR_ger_mod_fuel = USAR_ger_oil }
+	multiply_variable = { USAR_ger_mod_fuel = -0.006 }
+	set_variable = { USAR_ger_mod_eff = USAR_ger_bearings }
+	multiply_variable = { USAR_ger_mod_eff = -0.002 }
+	set_variable = { USAR_ger_mod_ic = USAR_ger_transport }
+	multiply_variable = { USAR_ger_mod_ic = -0.003 }
+	set_variable = { USAR_ger_mod_dock = USAR_ger_uboat }
+	multiply_variable = { USAR_ger_mod_dock = -0.002 }
+
+	# Japan: engines + urban industry -> factory output, urban -> stability
+	# and war support, shipping -> fuel and dockyards
+	set_variable = { USAR_jap_mod_ic = USAR_jap_urban }
+	multiply_variable = { USAR_jap_mod_ic = -0.003 }
+	set_variable = { USAR_jap_tmp = USAR_jap_engines }
+	multiply_variable = { USAR_jap_tmp = -0.001 }
+	add_to_variable = { USAR_jap_mod_ic = USAR_jap_tmp }
+	set_variable = { USAR_jap_mod_stab = USAR_jap_urban }
+	multiply_variable = { USAR_jap_mod_stab = -0.002 }
+	set_variable = { USAR_jap_mod_fuel = USAR_jap_shipping }
+	multiply_variable = { USAR_jap_mod_fuel = -0.005 }
+	set_variable = { USAR_jap_mod_dock = USAR_jap_shipping }
+	multiply_variable = { USAR_jap_mod_dock = -0.002 }
+
+	if = {
+		limit = {
+			country_exists = GER
+			has_war_with = GER
+			GER = { NOT = { has_dynamic_modifier = { modifier = USAR_bombing_germany_dm } } }
+			OR = {
+				check_variable = { USAR_ger_oil > 0 }
+				check_variable = { USAR_ger_aircraft > 0 }
+				check_variable = { USAR_ger_bearings > 0 }
+				check_variable = { USAR_ger_transport > 0 }
+				check_variable = { USAR_ger_uboat > 0 }
+			}
+		}
+		GER = { add_dynamic_modifier = { modifier = USAR_bombing_germany_dm scope = ROOT } }
+	}
+	if = {
+		limit = {
+			country_exists = JAP
+			has_war_with = JAP
+			JAP = { NOT = { has_dynamic_modifier = { modifier = USAR_bombing_japan_dm } } }
+			OR = {
+				check_variable = { USAR_jap_engines > 0 }
+				check_variable = { USAR_jap_urban > 0 }
+				check_variable = { USAR_jap_shipping > 0 }
+			}
+		}
+		JAP = { add_dynamic_modifier = { modifier = USAR_bombing_japan_dm scope = ROOT } }
+	}
+}
+
+###########################################################
+# Monthly tick (from the self-rescheduling hidden event usar.299)
+###########################################################
+
+USAR_bombing_monthly = {
+	# Repairs. Rates reflect how each target system actually recovered:
+	# bearings had stockpiles and dispersed fast; oil was slow to fix,
+	# slower still under the Oil Plan; burned cities stayed burned.
+	if = {
+		limit = { has_country_flag = USAR_oil_plan }
+		multiply_variable = { USAR_ger_oil = 0.96 }
+	}
+	else = {
+		multiply_variable = { USAR_ger_oil = 0.92 }
+	}
+	multiply_variable = { USAR_ger_aircraft = 0.88 }
+	multiply_variable = { USAR_ger_bearings = 0.75 }
+	multiply_variable = { USAR_ger_transport = 0.85 }
+	multiply_variable = { USAR_ger_uboat = 0.80 }
+	multiply_variable = { USAR_jap_engines = 0.90 }
+	multiply_variable = { USAR_jap_urban = 0.95 }
+	multiply_variable = { USAR_jap_shipping = 0.90 }
+
+	# Luftwaffe regeneration: 4/month, cut by aircraft-industry damage
+	# and by oil damage (no fuel = no pilot training)
+	set_variable = { USAR_lw_regen = 100 }
+	subtract_from_variable = { USAR_lw_regen = USAR_ger_aircraft }
+	multiply_variable = { USAR_lw_regen = 0.04 }
+	set_variable = { USAR_tmp = USAR_ger_oil }
+	divide_variable = { USAR_tmp = -150 }
+	add_to_variable = { USAR_tmp = 1 }
+	multiply_variable = { USAR_lw_regen = USAR_tmp }
+	add_to_variable = { USAR_lw_defense = USAR_lw_regen }
+
+	# Japanese air defense regeneration: 3/month, cut by engine damage
+	set_variable = { USAR_jp_regen = 100 }
+	subtract_from_variable = { USAR_jp_regen = USAR_jap_engines }
+	multiply_variable = { USAR_jp_regen = 0.03 }
+	add_to_variable = { USAR_jp_defense = USAR_jp_regen }
+
+	# Replacement crews and aircraft from the training pipeline
+	if = {
+		limit = { has_country_flag = USAR_eighth_af has_war_with = GER }
+		add_to_variable = { USAR_eto_bombers = 2 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = USAR_xx_bomber_command
+				has_country_flag = USAR_xxi_bomber_command
+			}
+			has_war_with = JAP
+		}
+		add_to_variable = { USAR_pac_bombers = 2 }
+	}
+
+	# Milestone events
+	if = {
+		limit = {
+			check_variable = { USAR_ger_oil > 59 }
+			NOT = { has_country_flag = USAR_fuel_crisis_seen }
+		}
+		set_country_flag = USAR_fuel_crisis_seen
+		country_event = { id = usar.262 }
+	}
+
+	USAR_update_bombing = yes
+}

@@ -1,0 +1,86 @@
+﻿###########################################################
+# American Renewal - the USA enters the war on time
+#   usar.35   Pearl Harbor: an AI Japan at war (normally with China) attacks the
+#             USA from 7 December 1941 once the oil embargo is in force; if the
+#             AI USA never imposed it, from 1 January 1942 anyway
+#   usar.37   the attack on Pearl Harbor, seen from Washington: no warning
+#             comes before it, as none did in 1941
+#   usar.36   four days later an AI Germany and Italy at war with the Allies
+#             declare war on the USA, as they did on 11 December 1941
+# Human-played Japan, Germany and Italy are never forced. The game rule
+# "American Entry into the War" (common/game_rules) can turn this off.
+# Then the existing events follow: usar.33 (Infamy) and usar.34 (Germany).
+###########################################################
+add_namespace = usar
+
+country_event = {
+	id = usar.35
+	hidden = yes
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		date > 1941.12.6
+		NOT = { has_game_rule = { rule = USAR_war_entry option = FREE } }
+		country_exists = JAP
+		NOT = { has_war_with = JAP }
+		JAP = {
+			is_ai = yes
+			has_war = yes
+			has_government = fascism
+			is_subject = no
+			has_capitulated = no
+			NOT = { is_in_faction_with = USA }
+		}
+		OR = {
+			JAP = { has_idea = USAR_oil_embargo_spirit }
+			AND = { is_ai = yes date > 1941.12.31 }
+		}
+	}
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		set_country_flag = USAR_pearl_harbor_attack
+		set_global_flag = JAP_pearl_harbor_raid_happened_flag	# vanilla's flag for the raid
+		JAP = { declare_war_on = { target = USA type = annex_everything } }
+		country_event = { id = usar.37 }
+		country_event = { id = usar.36 days = 4 }
+	}
+}
+
+country_event = {
+	id = usar.36
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = {
+				OR = { original_tag = GER original_tag = ITA }
+				exists = yes
+				is_ai = yes
+				has_government = fascism
+				is_subject = no
+				has_capitulated = no
+				OR = { has_war_with = ENG has_war_with = SOV }
+				NOT = { has_war_with = USA }
+				NOT = { is_in_faction_with = USA }
+			}
+			declare_war_on = { target = USA type = annex_everything }
+		}
+	}
+}
+
+### Pearl Harbor ############################################
+country_event = {
+	id = usar.37
+	title = usar.37.t
+	desc = usar.37.d
+	picture = GFX_report_event_usa_pearl_harbor_airphoto
+	is_triggered_only = yes
+
+	option = {
+		name = usar.37.a
+		add_timed_idea = { idea = JAP_day_of_infamy_2 days = 180 }
+		add_war_support = 0.05
+	}
+}
