@@ -31,7 +31,7 @@ ENTRIES = {
         focuses=['USAR_cash_and_carry', 'USAR_lend_lease_act', 'USAR_selective_service_act']),
 }
 
-# start values: USAR_init_meters sets depression 60, intervention 10, congress 60 (1939: 40, 25, 45);
+# start values: USAR_init_meters sets depression 100, intervention 10, congress 60 (1939: 70, 25, 45);
 # the formulas are in USAR_update_meters (common/scripted_effects/usar_scripted_effects.txt)
 PREVIEW_IDEAS = '''ideas = {
 	country = {
@@ -42,10 +42,12 @@ PREVIEW_IDEAS = '''ideas = {
 			picture = usa_great_depression_3
 			allowed = { always = no }
 			modifier = {
-				stability_factor = -0.12
-				political_power_gain = -0.15
-				consumer_goods_factor = 0.12
-				production_speed_buildings_factor = -0.12
+				stability_factor = -0.25
+				political_power_gain = -0.25
+				consumer_goods_factor = 0.4
+				production_speed_buildings_factor = -0.2
+				conscription_factor = -0.3
+				local_resources_factor = -0.15
 			}
 		}
 		USAR_preview_political_climate = {
@@ -60,10 +62,12 @@ PREVIEW_IDEAS = '''ideas = {
 			picture = usa_great_depression_3
 			allowed = { always = no }
 			modifier = {
-				stability_factor = -0.08
-				political_power_gain = -0.1
-				consumer_goods_factor = 0.08
-				production_speed_buildings_factor = -0.08
+				stability_factor = -0.175
+				political_power_gain = -0.175
+				consumer_goods_factor = 0.28
+				production_speed_buildings_factor = -0.14
+				conscription_factor = -0.21
+				local_resources_factor = -0.105
 			}
 		}
 		USAR_preview_political_climate_1939 = {
@@ -80,7 +84,7 @@ PREVIEW_IDEAS = '''ideas = {
 
 LOC = '''l_english:
  USAR_preview_great_depression:0 "The Great Depression"
- USAR_preview_great_depression_desc:0 "A quarter of the workforce was out of work in 1933, and recovery is still fragile. In game this spirit changes with the §YDepression§! meter in the American Politics decisions: the New Deal, rearmament and war production bring it down."
+ USAR_preview_great_depression_desc:0 "A quarter of the workforce was out of work in 1933, and recovery is still fragile. In game this spirit changes with the §YDepression§! meter in the American Politics decisions: the New Deal brings it down, but only rearmament and war production can end it."
  USAR_preview_political_climate:0 "The Political Climate"
  USAR_preview_great_depression_1939:0 "$USAR_preview_great_depression$"
  USAR_preview_great_depression_1939_desc:0 "$USAR_preview_great_depression_desc$"

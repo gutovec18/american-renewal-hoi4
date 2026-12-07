@@ -17,16 +17,43 @@ USAR_update_meters = {
 	clamp_variable = { var = USAR_mobilization min = 0 max = 100 }
 
 	# --- Great Depression ---------------------------------------------
-	# At 100: -20% stability, -25% PP gain, +20% consumer goods,
-	#         -20% construction speed. Scales down linearly to 0.
+	# The New Deal alone did not end it: until war production starts
+	# (at war, War Mobilization 30+, or 1940) the meter cannot fall
+	# below 20. Once the war economy has started, the floor is gone for good.
+	if = {
+		limit = {
+			NOT = { has_country_flag = USAR_war_economy }
+			OR = {
+				has_war = yes
+				check_variable = { USAR_mobilization > 29 }
+				date > 1940.1.1
+			}
+		}
+		set_country_flag = USAR_war_economy
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = USAR_war_economy }
+			has_dynamic_modifier = { modifier = USAR_great_depression_dm }
+		}
+		clamp_variable = { var = USAR_depression min = 20 max = 100 }
+	}
+
+	# At 100: -25% stability, -0.25 PP per day, +40% consumer goods,
+	#         -20% construction speed, -30% conscription, -15% resources.
+	# Scales down linearly to 0.
 	set_variable = { USAR_dep_stability = USAR_depression }
-	multiply_variable = { USAR_dep_stability = -0.002 }
+	multiply_variable = { USAR_dep_stability = -0.0025 }
 	set_variable = { USAR_dep_pp = USAR_depression }
 	multiply_variable = { USAR_dep_pp = -0.0025 }
 	set_variable = { USAR_dep_cg = USAR_depression }
-	multiply_variable = { USAR_dep_cg = 0.002 }
+	multiply_variable = { USAR_dep_cg = 0.004 }
 	set_variable = { USAR_dep_build = USAR_depression }
 	multiply_variable = { USAR_dep_build = -0.002 }
+	set_variable = { USAR_dep_conscription = USAR_depression }
+	multiply_variable = { USAR_dep_conscription = -0.003 }
+	set_variable = { USAR_dep_resources = USAR_depression }
+	multiply_variable = { USAR_dep_resources = -0.0015 }
 
 	if = {
 		limit = {
@@ -69,6 +96,7 @@ USAR_update_meters = {
 		}
 		add_dynamic_modifier = { modifier = USAR_war_mobilization_dm }
 	}
+	force_update_dynamic_modifier = yes	# show the new values now, not at the next daily refresh
 }
 
 ###########################################################
@@ -175,12 +203,12 @@ USAR_init_meters = {
 		limit = { has_country_flag = USAR_1939_start }
 		# late 1938: the 1937 recession undid part of the recovery, Munich shook the
 		# isolationists, and the court fight and the 1938 midterms cost Roosevelt Congress
-		set_variable = { USAR_depression = 40 }
+		set_variable = { USAR_depression = 70 }
 		set_variable = { USAR_intervention = 25 }
 		set_variable = { USAR_congress = 45 }
 	}
 	else = {
-		set_variable = { USAR_depression = 60 }
+		set_variable = { USAR_depression = 100 }
 		set_variable = { USAR_intervention = 10 }
 		set_variable = { USAR_congress = 60 }
 	}

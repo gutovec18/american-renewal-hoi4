@@ -7,10 +7,12 @@ ideas = {
 			picture = usa_great_depression_3
 			allowed = { always = no }
 			modifier = {
-				stability_factor = -0.12
-				political_power_gain = -0.15
-				consumer_goods_factor = 0.12
-				production_speed_buildings_factor = -0.12
+				stability_factor = -0.25
+				political_power_gain = -0.25
+				consumer_goods_factor = 0.4
+				production_speed_buildings_factor = -0.2
+				conscription_factor = -0.3
+				local_resources_factor = -0.15
 			}
 		}
 		USAR_preview_political_climate = {
@@ -25,10 +27,12 @@ ideas = {
 			picture = usa_great_depression_3
 			allowed = { always = no }
 			modifier = {
-				stability_factor = -0.08
-				political_power_gain = -0.1
-				consumer_goods_factor = 0.08
-				production_speed_buildings_factor = -0.08
+				stability_factor = -0.175
+				political_power_gain = -0.175
+				consumer_goods_factor = 0.28
+				production_speed_buildings_factor = -0.14
+				conscription_factor = -0.21
+				local_resources_factor = -0.105
 			}
 		}
 		USAR_preview_political_climate_1939 = {

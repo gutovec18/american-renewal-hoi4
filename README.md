@@ -14,7 +14,7 @@ A historical rework of the United States. It needs no DLC, and uses the DLC you 
 ### Three meters (0–100), shown in the American Politics decisions
 | Meter | Starts at | What it does |
 |---|---|---|
-| Great Depression | 60 | A dynamic spirit that scales with the meter: up to −20% stability, −25% PP, +20% consumer goods, −20% construction speed. It is removed at 0. |
+| Great Depression | 100 (1939: 70) | A dynamic spirit that scales with the meter: up to −25% stability, −0.25 PP per day, +40% consumer goods, −20% construction speed, −30% conscription, −15% resources. Until war production starts (at war, War Mobilization 30+, or 1940) it cannot fall below 20, and The Depression Ends also needs war or War Mobilization 30+. It is removed at 0. |
 | Interventionist sentiment | 10 | Moves war support between −15% and +15%. It gates Cash and Carry (25), Destroyers for Bases (35), the Arsenal of Democracy (40) and Lend-Lease (50). |
 | Congressional support | 60 | Moves PP gain between −20% and +20%. It gates legislation: Lend-Lease, the Selective Service Act and the FLSA all need 50+, and Court packing needs 70+ to pass. |
 

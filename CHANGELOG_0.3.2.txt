@@ -1,0 +1,13 @@
+[h1]Version 0.3.2: A harder Great Depression[/h1]
+Player feedback: the Great Depression was too mild, too easy to get rid of, and its penalties only appeared after a few days. It now starts at full strength and only rearmament can end it.
+
+[list]
+[*][b]It starts at 100.[/b] The Depression meter now starts at 100 in 1936 (70 in 1939), and the spirit is much harsher. At 100 it gives -25% stability, -0.25 political power per day, +40% consumer goods, -20% construction speed, and two new penalties: -30% conscription and -15% resources. Everything scales down as the meter falls.
+[*][b]The penalties apply from day one.[/b] The spirit used to show its full values only after a couple of in-game days. Every change to the meters now applies at once.
+[*][b]The New Deal can't end it alone.[/b] Until war production starts (you are at war, War Mobilization reaches 30, or it is 1940), the meter can't fall below 20. New Deal focuses and decisions still soften it.
+[*][b]Rearmament puts America back to work.[/b] Every rise in War Mobilization now also lowers the Depression meter by the same amount. Build the Arsenal of Democracy and the Depression goes with it, so the U.S. still goes to war at full strength.
+[*][b]"The Depression Ends"[/b] now also needs war, or War Mobilization of at least 30 (the Defense Advisory Commission, Office of Production Management, Arsenal of Democracy and Defense Plant Corporation focuses get you there before the war).
+[*]The American Politics decisions and the new-game screen show the new values.
+[/list]
+
+The new start values need a new game. In a 0.3.1 save, the other changes apply the next time a meter changes.

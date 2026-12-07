@@ -1,4 +1,4 @@
-###########################################################
+﻿###########################################################
 # American Renewal - USA historical focus tree
 # Prefix for everything in this mod: USAR_
 #
@@ -568,7 +568,10 @@ focus_tree = {
 		x = 13
 		y = 6
 		cost = @long
-		available = { custom_trigger_tooltip = { tooltip = USAR_req_depression_lt25_tt check_variable = { USAR_depression < 25 } } }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_req_depression_lt25_tt check_variable = { USAR_depression < 25 } }
+			OR = { has_war = yes custom_trigger_tooltip = { tooltip = USAR_req_mobilization_ge30_tt check_variable = { USAR_mobilization > 29 } } }	# the war economy, not the New Deal, ends it
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 		ai_will_do = { factor = 4 modifier = { factor = 1.5 OR = { has_war = yes check_variable = { USAR_intervention > 34 } } } modifier = { factor = 2 check_variable = { USAR_depression > 30 } } }  # gen_ai_weights
 		completion_reward = {

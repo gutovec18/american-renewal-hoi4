@@ -43,6 +43,14 @@ USAR_depression_down_15 = {
 	}
 }
 
+USAR_depression_down_20 = {
+	custom_effect_tooltip = USAR_depression_down_20_tt
+	hidden_effect = {
+		add_to_variable = { USAR_depression = -20 }
+		USAR_update_meters = yes
+	}
+}
+
 USAR_depression_down_30 = {
 	custom_effect_tooltip = USAR_depression_down_30_tt
 	hidden_effect = {
@@ -213,40 +221,80 @@ USAR_congress_down_20 = {
 
 USAR_mobilization_up_3 = {
 	custom_effect_tooltip = USAR_mobilization_up_3_tt
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		custom_effect_tooltip = USAR_depression_down_3_tt
+	}
 	hidden_effect = {
 		add_to_variable = { USAR_mobilization = 3 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+			add_to_variable = { USAR_depression = -3 }
+		}
 		USAR_update_meters = yes
 	}
 }
 
 USAR_mobilization_up_5 = {
 	custom_effect_tooltip = USAR_mobilization_up_5_tt
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		custom_effect_tooltip = USAR_depression_down_5_tt
+	}
 	hidden_effect = {
 		add_to_variable = { USAR_mobilization = 5 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+			add_to_variable = { USAR_depression = -5 }
+		}
 		USAR_update_meters = yes
 	}
 }
 
 USAR_mobilization_up_10 = {
 	custom_effect_tooltip = USAR_mobilization_up_10_tt
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		custom_effect_tooltip = USAR_depression_down_10_tt
+	}
 	hidden_effect = {
 		add_to_variable = { USAR_mobilization = 10 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+			add_to_variable = { USAR_depression = -10 }
+		}
 		USAR_update_meters = yes
 	}
 }
 
 USAR_mobilization_up_15 = {
 	custom_effect_tooltip = USAR_mobilization_up_15_tt
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		custom_effect_tooltip = USAR_depression_down_15_tt
+	}
 	hidden_effect = {
 		add_to_variable = { USAR_mobilization = 15 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+			add_to_variable = { USAR_depression = -15 }
+		}
 		USAR_update_meters = yes
 	}
 }
 
 USAR_mobilization_up_20 = {
 	custom_effect_tooltip = USAR_mobilization_up_20_tt
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+		custom_effect_tooltip = USAR_depression_down_20_tt
+	}
 	hidden_effect = {
 		add_to_variable = { USAR_mobilization = 20 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }
+			add_to_variable = { USAR_depression = -20 }
+		}
 		USAR_update_meters = yes
 	}
 }

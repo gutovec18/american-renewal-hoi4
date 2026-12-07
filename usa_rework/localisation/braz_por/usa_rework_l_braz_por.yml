@@ -57,7 +57,7 @@
  USAR_balance_the_budget_desc:0 "Secretary Morgenthau insists that confidence returns only with a balanced budget. Business and Congress agree."
  USAR_balance_the_budget_tt:0 "§RThe Roosevelt Recession will still come in late 1937 (Depression +10 or +20).§!"
  USAR_the_depression_ends:0 "The Depression Ends"
- USAR_the_depression_ends_desc:0 "Factories are hiring, farms are solvent, and the breadlines are gone. The long emergency is over."
+ USAR_the_depression_ends_desc:0 "Defense orders have done what relief alone could not: factories are hiring, farms are solvent, and the breadlines are gone. The long emergency is over."
 
  # --- Foreign Policy ---
  USAR_neutrality_question:0 "The Neutrality Question"
@@ -141,7 +141,7 @@
 
  # --- Decision categories ---
  USAR_american_politics:0 "American Politics"
- USAR_american_politics_desc:0 "Great Depression severity: §Y[?USAR_depression|0]§!/100\nInterventionist sentiment: §Y[?USAR_intervention|0]§!/100\n\nSteps toward war need the public behind them. Congressional support and the Congress decisions are in the §YCongress§! category."
+ USAR_american_politics_desc:0 "Great Depression severity: §Y[?USAR_depression|0]§!/100 (until war production starts, the New Deal alone cannot bring it below §Y20§!)\nInterventionist sentiment: §Y[?USAR_intervention|0]§!/100\n\nSteps toward war need the public behind them. Congressional support and the Congress decisions are in the §YCongress§! category."
  USAR_lend_lease_category:0 "Lend-Lease Administration"
  USAR_lend_lease_category_desc:0 "Shipments sent so far: §Y[?USAR_ll_shipments|0]§!\n\nArms go only to nations fighting the Axis. The Soviet Union can be supplied only once a route is open: the §YArctic convoys§! are fast but deadly, the §YPersian Corridor§! is slow to build but safe and adds 50% to every shipment."
  USAR_intelligence_category:0 "Intelligence Operations"

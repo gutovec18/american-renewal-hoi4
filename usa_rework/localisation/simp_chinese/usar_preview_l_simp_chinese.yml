@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  USAR_preview_great_depression:0 "The Great Depression"
- USAR_preview_great_depression_desc:0 "A quarter of the workforce was out of work in 1933, and recovery is still fragile. In game this spirit changes with the §YDepression§! meter in the American Politics decisions: the New Deal, rearmament and war production bring it down."
+ USAR_preview_great_depression_desc:0 "A quarter of the workforce was out of work in 1933, and recovery is still fragile. In game this spirit changes with the §YDepression§! meter in the American Politics decisions: the New Deal brings it down, but only rearmament and war production can end it."
  USAR_preview_political_climate:0 "The Political Climate"
  USAR_preview_great_depression_1939:0 "$USAR_preview_great_depression$"
  USAR_preview_great_depression_1939_desc:0 "$USAR_preview_great_depression_desc$"

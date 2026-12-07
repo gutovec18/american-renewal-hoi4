@@ -8,6 +8,8 @@ USAR_great_depression_dm = {
 	political_power_gain = USAR_dep_pp
 	consumer_goods_factor = USAR_dep_cg
 	production_speed_buildings_factor = USAR_dep_build
+	conscription_factor = USAR_dep_conscription
+	local_resources_factor = USAR_dep_resources
 }
 
 USAR_political_climate_dm = {

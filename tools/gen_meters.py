@@ -1,7 +1,7 @@
 import sys
 mod = sys.argv[1]
 meters = {
-    "depression":   ("USAR_depression",   "Great Depression severity", {"down": [3,5,8,10,15,30], "up": [5,10,15,20]}, {"down":"G","up":"R"}),
+    "depression":   ("USAR_depression",   "Great Depression severity", {"down": [3,5,8,10,15,20,30], "up": [5,10,15,20]}, {"down":"G","up":"R"}),
     "intervention": ("USAR_intervention", "Interventionist sentiment", {"up": [3,5,10,15,20,30], "down": [5,10]}, {"up":"Y","down":"Y"}),
     "congress":     ("USAR_congress",     "Congressional support",     {"up": [5,10,15,20], "down": [5,10,15,20]}, {"up":"G","down":"R"}),
     "mobilization": ("USAR_mobilization", "War mobilization",          {"up": [3,5,10,15,20], "down": [5,10]}, {"up":"G","down":"R"}),
@@ -16,11 +16,24 @@ for key,(var,label,steps,colors) in meters.items():
         for a in amounts:
             name = f"USAR_{key}_{d}_{a}"
             sign = "-" if d == "down" else ""
+            # War production hires: every rise in War Mobilization also lowers the
+            # Great Depression meter by the same amount, while the Depression lasts.
+            jobs = key == "mobilization" and d == "up"
             fx += [f"{name} = {{",
-                   f"\tcustom_effect_tooltip = {name}_tt",
-                   "\thidden_effect = {",
-                   f"\t\tadd_to_variable = {{ {var} = {sign}{a} }}",
-                   "\t\tUSAR_update_meters = yes",
+                   f"\tcustom_effect_tooltip = {name}_tt"]
+            if jobs:
+                fx += ["\tif = {",
+                       "\t\tlimit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }",
+                       f"\t\tcustom_effect_tooltip = USAR_depression_down_{a}_tt",
+                       "\t}"]
+            fx += ["\thidden_effect = {",
+                   f"\t\tadd_to_variable = {{ {var} = {sign}{a} }}"]
+            if jobs:
+                fx += ["\t\tif = {",
+                       "\t\t\tlimit = { has_dynamic_modifier = { modifier = USAR_great_depression_dm } }",
+                       f"\t\t\tadd_to_variable = {{ USAR_depression = -{a} }}",
+                       "\t\t}"]
+            fx += ["\t\tUSAR_update_meters = yes",
                    "\t}", "}", ""]
             word = "decreases" if d == "down" else "increases"
             loc.append(f' {name}_tt:0 "§{colors[d]}{label} {word} by {a}§! (currently [?{var}|0]/100)"')
