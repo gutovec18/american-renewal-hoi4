@@ -49,6 +49,7 @@ FLAGS = {
     'USAR_pac_forager': 'Operation §YForager§! (the Marianas) has been launched',
     'USAR_pac_iceberg': 'Operation §YIceberg§! (Okinawa) has been launched',
     'USAR_pac_midway_done': 'The Battle of §YMidway§! has been fought',
+    'USAR_japan_surrendered': 'Japan has §Ysurrendered§!',
     'USAR_potsdam': 'The §YPotsdam Declaration§! has been issued',
     'USAR_rationing': 'Rationing is in force (focus §YPrice Controls and Rationing§!)',
 }

@@ -1,0 +1,88 @@
+# American Renewal - the Pacific War rework: the road to Tokyo overview in The Pacific War category description
+
+defined_text = {
+	name = GetUSARPacMarianas
+	text = {
+		trigger = { 646 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		localization_key = USAR_pac_ov_marianas_done
+	}
+	text = { localization_key = USAR_pac_ov_marianas_todo }
+}
+
+defined_text = {
+	name = GetUSARPacIwoJima
+	text = {
+		trigger = { 645 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		localization_key = USAR_pac_ov_iwojima_done
+	}
+	text = { localization_key = USAR_pac_ov_iwojima_todo }
+}
+
+defined_text = {
+	name = GetUSARPacOkinawa
+	text = {
+		trigger = { 526 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		localization_key = USAR_pac_ov_okinawa_done
+	}
+	text = { localization_key = USAR_pac_ov_okinawa_todo }
+}
+
+defined_text = {
+	name = GetUSARPacHiroshima
+	text = {
+		trigger = { has_country_flag = USAR_hiroshima }
+		localization_key = USAR_pac_ov_hiroshima_done
+	}
+	text = { localization_key = USAR_pac_ov_hiroshima_todo }
+}
+
+defined_text = {
+	name = GetUSARPacNagasaki
+	text = {
+		trigger = { has_country_flag = USAR_nagasaki }
+		localization_key = USAR_pac_ov_nagasaki_done
+	}
+	text = { localization_key = USAR_pac_ov_nagasaki_todo }
+}
+
+defined_text = {
+	name = GetUSARPacFleet
+	text = {
+		trigger = { has_idea = USAR_fleet_crippled }
+		localization_key = USAR_pac_ov_fleet_crippled
+	}
+	text = {
+		trigger = { has_idea = USAR_fleet_damaged }
+		localization_key = USAR_pac_ov_fleet_damaged
+	}
+	text = {
+		trigger = { has_idea = USAR_fleet_recovering }
+		localization_key = USAR_pac_ov_fleet_recovering
+	}
+	text = { localization_key = USAR_pac_ov_fleet_ready }
+}
+defined_text = {
+	name = GetUSARPacKetsuGo
+	text = {
+		trigger = { JAP = { has_idea = USAR_ketsu_go } }
+		localization_key = USAR_pac_ov_ketsu_go
+	}
+	text = { localization_key = USAR_pac_ov_empty }
+}
+
+defined_text = {
+	name = GetUSARArmyReadiness
+	text = {
+		trigger = { has_idea = USAR_army_hollow }
+		localization_key = USAR_army_ov_hollow
+	}
+	text = {
+		trigger = { has_idea = USAR_army_green }
+		localization_key = USAR_army_ov_green
+	}
+	text = {
+		trigger = { has_idea = USAR_army_untested }
+		localization_key = USAR_army_ov_untested
+	}
+	text = { localization_key = USAR_army_ov_ready }
+}

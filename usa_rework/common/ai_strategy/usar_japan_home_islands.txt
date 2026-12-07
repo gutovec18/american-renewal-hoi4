@@ -1,0 +1,54 @@
+###########################################################
+# American Renewal - an AI Japan holds its home islands
+#
+# Vanilla's AI empties the home islands into China and the Pacific, so a
+# few landings take Japan. At war with the USA it now keeps a share of its
+# army as garrisons on the home islands, and more once Ketsu-Go starts
+# (the outer islands have fallen: common/ideas/usar_ideas_pacific.txt).
+# No units are spawned: the AI only places the army it has.
+###########################################################
+
+# 282 Kanto, 528 Nagasaki, 529 Hiroshima, 530 Tokushima, 531 Osaka,
+# 532 Nagoya, 533 Akita, 534 Niigata, 535 Nagano, 536 Hokkaido,
+# 1018 South Kyushu, 1019 South Tohoku, 1020 Sanin
+
+USAR_JAP_hold_home_islands = {
+	allowed = { original_tag = JAP }
+	enable = { has_war_with = USA }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.20
+		order_id = 71
+		states = { 282 528 529 530 531 532 533 534 535 536 1018 1019 1020 }
+		area = japan
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+}
+
+USAR_JAP_ketsu_go = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_war_with = USA
+		has_idea = USAR_ketsu_go
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.20
+		order_id = 72
+		states = { 282 528 529 530 531 532 533 534 535 536 1018 1019 1020 }
+		area = japan
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+
+	ai_strategy = {
+		type = area_priority
+		id = japan
+		value = 150
+	}
+}

@@ -72,3 +72,16 @@ USAR_nuremberg_category = {
 	visible = { has_country_flag = USAR_nuremberg_planning }
 	priority = 80
 }
+
+USAR_army_category = {
+	icon = army
+	allowed = { original_tag = USA }
+	visible = {
+		OR = {
+			has_idea = USAR_army_hollow
+			has_idea = USAR_army_green
+			has_idea = USAR_army_untested
+		}
+	}
+	priority = 65
+}

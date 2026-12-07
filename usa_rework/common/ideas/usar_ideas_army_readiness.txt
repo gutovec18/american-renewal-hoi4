@@ -1,0 +1,54 @@
+###########################################################
+# American Renewal - Army Readiness
+#
+# In 1939 the US Army was the 17th largest in the world, smaller than
+# Portugal's, with First World War rifles and no divisions ready to fight.
+# A human USA gets The Hollow Army on day 1 (usar.169); it is dropped if
+# the AI takes the USA over (cancel = is_ai). Three stages, each removed by a decision in the
+# Army Readiness category (common/decisions/usar_army_readiness.txt):
+#   USAR_army_hollow -> USAR_army_green -> USAR_army_untested -> gone
+###########################################################
+ideas = {
+	country = {
+
+		USAR_army_hollow = {
+			picture = constraining_hierarchy_spirit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { is_ai = yes }
+			modifier = {
+				army_org_factor = -0.20
+				army_attack_factor = -0.15
+				army_defence_factor = -0.10
+				training_time_army_factor = 0.30
+			}
+		}
+
+		USAR_army_green = {
+			picture = constraining_hierarchy_spirit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { is_ai = yes }
+			modifier = {
+				army_org_factor = -0.10
+				army_attack_factor = -0.10
+				army_defence_factor = -0.05
+				training_time_army_factor = 0.15
+			}
+		}
+
+		USAR_army_untested = {
+			picture = constraining_hierarchy_spirit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { is_ai = yes }
+			modifier = {
+				army_attack_factor = -0.10
+				army_morale_factor = -0.10
+			}
+		}
+	}
+}

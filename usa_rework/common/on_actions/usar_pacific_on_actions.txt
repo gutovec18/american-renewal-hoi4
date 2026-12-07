@@ -1,0 +1,6 @@
+# American Renewal - the Pacific War rework (common/scripted_effects/usar_pacific_effects.txt)
+on_actions = {
+	on_weekly_JAP = {
+		effect = { USAR_ketsu_go_check = yes }
+	}
+}

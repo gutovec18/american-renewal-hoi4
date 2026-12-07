@@ -208,7 +208,7 @@
  USAR_cic:0 "Combat Information Centers"
  USAR_vt_fuze:0 "Proximity-Fuzed Shells"
  USAR_faulty_torpedoes:0 "Faulty Mark 14 Torpedoes"
- USAR_faulty_torpedoes_desc:0 "Torpedoes run too deep and their magnetic exploders fail. Removed by the focus §YFix the Mark 14 Torpedo§!."
+ USAR_faulty_torpedoes_desc:0 "Torpedoes run too deep and their magnetic exploders fail, and the Bureau of Ordnance blames the crews. Removed by the focus §YFix the Mark 14 Torpedo§!, which can only be started once the faults have shown in combat: after nine months of war with Japan, or from mid-1943."
  USAR_unrestricted_sub_warfare:0 "Unrestricted Submarine Warfare"
  USAR_hunter_killer:0 "Hunter-Killer Groups"
  USAR_udt:0 "Underwater Demolition Teams"

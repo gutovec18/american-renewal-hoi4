@@ -9,6 +9,7 @@ on_actions = {
 				if = { limit = { has_idea = great_depression_2 } remove_ideas = great_depression_2 }
 				if = { limit = { has_idea = great_depression_3 } remove_ideas = great_depression_3 }
 				USAR_init_meters = yes
+				country_event = { id = usar.169 days = 1 }	# Army Readiness: The Hollow Army for a human USA
 				USAR_init_bombing = yes
 				# Grand Coulee Dam is complete in the 1939 start; its aluminium cannot be added from history
 				if = {

@@ -91,11 +91,18 @@ country_event = {
 			country_event = { id = usar.807 days = 18 }
 		}
 	}
-	option = {	# Ketsu-Go: fight on
+	option = {	# Ketsu-Go: fight on (only a human Japan can; the AI always surrenders)
 		name = usar.804.b
 		ai_chance = { factor = 0 }
-		add_war_support = 0.05
 		add_stability = -0.10
+		if = {
+			limit = { NOT = { has_idea = USAR_ichioku_gyokusai } }
+			add_ideas = USAR_ichioku_gyokusai
+		}
+		else = {
+			add_stability = -0.10
+			add_war_support = -0.10
+		}
 		FROM = { country_event = { id = usar.806 } }
 	}
 }

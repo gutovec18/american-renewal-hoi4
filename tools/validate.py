@@ -269,6 +269,11 @@ print(f'focuses {len(focuses)}  ideas {len(ideas)}  decisions {len(decisions)}  
 for _f in glob.glob(f'{MOD}/common/technologies/*.txt'):
     if open(_f, 'rb').read(3) == b'\xef\xbb\xbf':
         err(f'{_f}: starts with a UTF-8 BOM (the game rejects technology files with one)')
+# The game rejects a whole on_actions file that starts with a UTF-8 byte-order mark
+# ("Unexpected token: \ufeffon_actions"); events and focus files tolerate one.
+for f in glob.glob(f'{MOD}/common/on_actions/*.txt'):
+    if open(f, 'rb').read(3) == b'\xef\xbb\xbf':
+        err(f'{f}: starts with a UTF-8 BOM (the game will not load it)')
 print('ERRORS:', len(errors)); [print('  ', e) for e in sorted(set(errors))]
 print('MISSING LOC:', len(missing))
 open('tools/missing_loc.txt','w').write('\n'.join(missing))

@@ -1,0 +1,25 @@
+###########################################################
+# American Renewal - the Pacific War rework
+###########################################################
+
+# Weekly, for Japan (common/on_actions/usar_pacific_on_actions.txt).
+# Ketsu-Go: once an outer island - the Marianas (646), Iwo Jima (645) or
+# Okinawa (526) - is held by an enemy, an AI Japan prepares the home islands
+# for a last stand. Only the AI gets it: a human Japan garrisons on its own,
+# and the bonuses would be too strong in multiplayer.
+USAR_ketsu_go_check = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_war_with = USA
+			NOT = { has_idea = USAR_ketsu_go }
+			OR = {
+				646 = { controller = { has_war_with = ROOT } }
+				645 = { controller = { has_war_with = ROOT } }
+				526 = { controller = { has_war_with = ROOT } }
+			}
+		}
+		add_ideas = USAR_ketsu_go
+		USA = { country_event = { id = usar.166 days = 2 } }
+	}
+}

@@ -151,7 +151,7 @@
  USAR_european_theater_category:0 "The European Theater"
  USAR_european_theater_category_desc:0 "Build up in Britain, land in North Africa and Italy, and prepare the invasion of France. Every preparation finished before D-Day makes the landing stronger."
  USAR_pacific_war_category:0 "The Pacific War"
- USAR_pacific_war_category_desc:0 "Two drives across the Pacific: MacArthur through New Guinea to the Philippines, Nimitz across the central Pacific island chains. Each operation needs the previous objective in Allied hands."
+ USAR_pacific_war_category_desc:0 "Two drives across the Pacific: MacArthur through New Guinea to the Philippines, Nimitz across the central Pacific island chains. Each operation needs the previous objective in Allied hands.\n\n§YThe road to Tokyo§!\nJapan surrenders once the outer islands are in Allied hands and both atomic bombs have fallen (§YThe Manhattan Project§!). It can also be conquered, but the home islands will be held to the last man.\n[GetUSARPacMarianas]\n[GetUSARPacIwoJima]\n[GetUSARPacOkinawa]\n[GetUSARPacHiroshima]\n[GetUSARPacNagasaki]\n\n[GetUSARPacFleet][GetUSARPacKetsuGo]"
  USAR_home_front_category:0 "The Home Front"
  USAR_home_front_category_desc:0 "Mobilizing a nation of 130 million people - and the choices it made about the people it chose to distrust."
 

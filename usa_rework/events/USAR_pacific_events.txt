@@ -1,0 +1,45 @@
+###########################################################
+# American Renewal - the Pacific War rework
+#   usar.166  Ketsu-Go: Japan prepares the home islands   (USA)
+#   usar.168  The war in the Pacific drags on             (USA)
+#   usar.169  Army Readiness: The Hollow Army for a human USA (hidden, day 1;
+#             on_startup is too early to tell who plays the USA)
+###########################################################
+add_namespace = usar
+
+country_event = {
+	id = usar.166
+	title = usar.166.t
+	desc = usar.166.d
+	picture = GFX_report_event_japan_army_mountainside
+	is_triggered_only = yes
+	trigger = { has_war_with = JAP }
+	option = {
+		name = usar.166.a
+		custom_effect_tooltip = USAR_ketsu_go_tt
+	}
+}
+
+country_event = {
+	id = usar.168
+	title = usar.168.t
+	desc = usar.168.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	option = {
+		name = usar.168.a
+		add_ideas = USAR_pacific_war_weariness
+	}
+}
+
+country_event = {
+	id = usar.169
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { is_ai = no }
+			add_ideas = USAR_army_hollow
+		}
+	}
+}

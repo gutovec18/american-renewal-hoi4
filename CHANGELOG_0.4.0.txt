@@ -1,0 +1,36 @@
+[h1]Version 0.4.0: The Pacific War and Army Readiness[/h1]
+Player feedback: the U.S. could steamroll from day one, Pearl Harbor didn't matter, Japan fell in 1942, and the army, navy and air focuses felt pointless. The Pacific War now has to be won the hard way, and the army has to be built before it can fight.
+
+[h2]The Pacific Fleet after Pearl Harbor[/h2]
+[list]
+[*][b]The Pacific Fleet Crippled[/b] replaces the 180-day Day of Infamy. It has no time limit: -30% repair speed, -25% naval AA, -15% naval intel, -10% navy organization, and against Japan -30% spotting, -35% capital ship attack and -30% screen attack.
+[*]Rebuild it in three steps, each a decision with a timer in The Pacific War category:
+[list]
+[*][b]Salvage Pearl Harbor[/b]: 30+ dockyards, 120 days. The fleet becomes Damaged.
+[*][b]Rebuild the Pacific Fleet[/b]: Midway fought, the Essex class focus and 45+ dockyards, 150 days. The fleet becomes Recovering.
+[*][b]The Fast Carrier Forces[/b]: the Fast Carrier Task Force focus and Operation Watchtower, 90 days. The fleet is restored.
+[/list]
+[*][b]Fix the Mark 14 Torpedo[/b] can only be started once the faults have shown in combat: after nine months of war with Japan, or from June 1943.
+[*]An AI USA keeps the old 180-day spirit.
+[/list]
+
+[h2]The road to Tokyo[/h2]
+[list]
+[*][b]A surrender checklist[/b] in The Pacific War category: the Marianas, Iwo Jima, Okinawa, Hiroshima and Nagasaki, plus the state of the fleet.
+[*][b]An AI Japan holds its home islands.[/b] At war with the U.S. it keeps a fifth of its army as garrisons there. Once you take the Marianas, Iwo Jima or Okinawa it starts [b]Ketsu-Go[/b]: +30% defense at home, more dig-in, stronger coastal forts, more manpower and another fifth of its army on the home islands. No units are spawned, and a human Japan never gets it.
+[*][b]The Road to Tokyo[/b]: a five-year mission that starts with the war. If Japan hasn't surrendered or been beaten by then, [b]War Weariness[/b] (-15% stability, -20% war support, +5% consumer goods) lasts until the war with Japan ends.
+[*][b]Multiplayer:[/b] a human Japan can still refuse to surrender, but it gets [b]The Glorious Death of One Hundred Million[/b] (-30% army morale, -20% army organization, -20% factory output, falling stability) until the war ends. The U.S. can demand surrender again every 30 days.
+[/list]
+
+[h2]Army Readiness[/h2]
+[list]
+[*]The U.S. starts with [b]The Hollow Army[/b]: -20% division organization, -15% attack, -10% defense, +30% training time. Rebuild it in a new Army Readiness category:
+[list]
+[*][b]Expand the Regular Army[/b]: the Marshall focus and 30+ divisions, 120 days. The army becomes Green.
+[*][b]The Carolina Maneuvers[/b]: the Louisiana Maneuvers focus, 60+ divisions, 25 command power and 35 army experience, 90 days. The army is Untested in Battle.
+[*][b]Lessons of Kasserine[/b]: the Army Ground Forces focus, at war, 25,000+ casualties, 60 days. The army is ready.
+[/list]
+[*]An AI USA doesn't get it.
+[/list]
+
+These changes need a new game.

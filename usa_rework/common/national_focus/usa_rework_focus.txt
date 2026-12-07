@@ -3088,6 +3088,7 @@ focus_tree = {
 		x = 36
 		y = 14
 		cost = @short
+		available = { custom_trigger_tooltip = { tooltip = USAR_torpedo_faults_found_tt OR = { has_country_flag = { flag = USAR_fought_japan days > 270 } date > 1943.6.1 } } }
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		ai_will_do = { factor = 1 modifier = { factor = 1.5 has_war = yes } }  # gen_ai_weights
 		completion_reward = {

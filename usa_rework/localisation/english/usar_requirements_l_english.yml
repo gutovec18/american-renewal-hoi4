@@ -25,6 +25,7 @@
  USAR_req_intervention_ge45_tt:0 "Interventionist sentiment is at least §Y45§! (now §Y[?USAR_intervention|0]§!)"
  USAR_req_intervention_ge50_tt:0 "Interventionist sentiment is at least §Y50§! (now §Y[?USAR_intervention|0]§!)"
  USAR_req_jackson_prosecutor_tt:0 "A chief prosecutor has been appointed"
+ USAR_req_japan_surrendered_tt:0 "Japan has §Ysurrendered§!"
  USAR_req_japan_will_surrender_tt:0 "The §YMarianas§!, §YIwo Jima§! and §YOkinawa§! are in Allied hands and both bombs have fallen"
  USAR_req_little_boy_tt:0 "§YLittle Boy§! is ready"
  USAR_req_ll_received_5_tt:0 "This country has received at least §Y5§! Lend-Lease shipments from us"

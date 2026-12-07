@@ -387,7 +387,9 @@ F('USAR_cleveland_class', 97, 3, "Cleveland and Baltimore Cruisers",
 F('USAR_mark_14_torpedo', 99, 3, "Fix the Mark 14 Torpedo",
   "Submarine captains report hit after hit with no explosion. BuOrd blames the crews. It takes until late 1943, and tests the submariners run themselves, to fix the depth control and the exploders.",
   ['if = { limit = { has_idea = USAR_faulty_torpedoes } remove_ideas = USAR_faulty_torpedoes }', tb('ss_tech', 0.5, 1)],
-  pre=[['USAR_gato_class']], icon='GFX_goal_generic_navy_submarine', filt=NV)
+  pre=[['USAR_gato_class']], icon='GFX_goal_generic_navy_submarine', filt=NV,
+  # the faults only showed in combat: nine months of war with Japan, or mid-1943 (historically fixed Sept. 1943)
+  avail='custom_trigger_tooltip = { tooltip = USAR_torpedo_faults_found_tt OR = { has_country_flag = { flag = USAR_fought_japan days > 270 } date > 1943.6.1 } }')
 F('USAR_escort_carriers', 101, 3, "Escort Carriers",
   "Kaiser builds 'jeep carriers' on merchant hulls, fifty of them in a single year. They close the mid-Atlantic air gap.",
   ['USAR_design_casablanca = yes', tb('cv_tech', 0.5, 1)], pre=[['USAR_destroyer_escorts']], icon='GFX_goal_generic_navy_carrier', filt=NV)
@@ -426,7 +428,7 @@ I('USAR_cic', 'generic_radar', {'naval_detection': 0.10, 'naval_hit_chance': 0.0
 I('USAR_vt_fuze', 'aa_curtain_navy_spirit', {'navy_anti_air_attack_factor': 0.20}, "Proximity-Fuzed Shells")
 I('USAR_fleet_train', 'naval_refit_yards_spirit', {'navy_max_range_factor': 0.25, 'repair_speed_factor': 0.10}, "The Fleet Train")
 I('USAR_faulty_torpedoes', 'generic_navy_submarines', {'navy_submarine_attack_factor': -0.25}, "Faulty Mark 14 Torpedoes",
-  "Torpedoes run too deep and their magnetic exploders fail. Removed by the focus §YFix the Mark 14 Torpedo§!.")
+  "Torpedoes run too deep and their magnetic exploders fail, and the Bureau of Ordnance blames the crews. Removed by the focus §YFix the Mark 14 Torpedo§!, which can only be started once the faults have shown in combat: after nine months of war with Japan, or from mid-1943.")
 I('USAR_unrestricted_sub_warfare', 'generic_navy_submarines', {'navy_submarine_attack_factor': 0.15, 'convoy_raiding_efficiency_factor': 0.15}, "Unrestricted Submarine Warfare")
 I('USAR_hunter_killer', 'generic_navy_anti_submarine_western_european_2d', {'navy_submarine_detection_factor': 0.20, 'convoy_escort_efficiency': 0.15}, "Hunter-Killer Groups")
 I('USAR_udt', 'generic_naval_invasion', {'naval_invasion_penalty': -0.15}, "Underwater Demolition Teams")

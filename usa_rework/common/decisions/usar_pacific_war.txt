@@ -13,6 +13,95 @@
 
 USAR_pacific_war_category = {
 
+	### The road to Tokyo: Japan must be beaten within five years ##
+	# Completes when Japan surrenders or leaves the war; on timeout the
+	# home front tires (USAR_pacific_war_weariness, until the war with Japan ends).
+	USAR_pac_road_to_tokyo = {
+		icon = generic_operation
+		allowed = { original_tag = USA }
+		activation = {
+			has_war_with = JAP
+			has_country_flag = USAR_fought_japan
+		}
+		available = {
+			OR = {
+				custom_trigger_tooltip = { tooltip = USAR_req_japan_surrendered_tt has_country_flag = USAR_japan_surrendered }
+				NOT = { has_war_with = JAP }
+			}
+		}
+		days_mission_timeout = 1825
+		fire_only_once = yes
+		is_good = yes
+		complete_effect = {
+			add_war_support = 0.05
+		}
+		timeout_effect = {
+			country_event = { id = usar.168 }
+		}
+	}
+
+	### The Pacific Fleet after Pearl Harbor ###################
+	# Crippled -> Damaged -> Recovering -> restored (common/ideas/usar_ideas_pacific.txt)
+
+	USAR_pac_salvage_pearl_harbor = {
+		icon = generic_naval
+		visible = { has_idea = USAR_fleet_crippled }
+		available = {
+			num_of_naval_factories > 29
+		}
+		cost = 50
+		days_remove = 120
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_fleet_crippled }
+				swap_ideas = { remove_idea = USAR_fleet_crippled add_idea = USAR_fleet_damaged }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	USAR_pac_rebuild_pacific_fleet = {
+		icon = generic_naval
+		visible = { has_idea = USAR_fleet_damaged }
+		available = {
+			custom_trigger_tooltip = { tooltip = USAR_pac_midway_fought_tt has_country_flag = USAR_pac_midway_done }
+			has_completed_focus = USAR_essex_class
+			num_of_naval_factories > 44
+		}
+		cost = 75
+		days_remove = 150
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_fleet_damaged }
+				swap_ideas = { remove_idea = USAR_fleet_damaged add_idea = USAR_fleet_recovering }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	USAR_pac_fast_carrier_forces = {
+		icon = generic_naval
+		visible = { has_idea = USAR_fleet_recovering }
+		available = {
+			has_completed_focus = USAR_fast_carrier_task_force
+			custom_trigger_tooltip = { tooltip = USAR_pac_watchtower_launched_tt has_country_flag = USAR_pac_watchtower }
+		}
+		cost = 50
+		days_remove = 90
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_fleet_recovering }
+				remove_ideas = USAR_fleet_recovering
+			}
+			navy_experience = 25
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 20 }
+	}
+
 	USAR_pac_doolittle_raid = {
 		icon = generic_air
 		available = { country_exists = JAP }

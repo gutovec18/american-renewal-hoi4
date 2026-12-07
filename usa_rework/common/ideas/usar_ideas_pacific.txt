@@ -1,0 +1,118 @@
+###########################################################
+# American Renewal - the Pacific War rework
+#
+# The Pacific Fleet after Pearl Harbor (a human USA; an AI USA keeps
+# vanilla's 180-day Day of Infamy): three stages, each removed by a
+# decision in The Pacific War category (common/decisions/usar_pacific_war.txt).
+#   USAR_fleet_crippled -> USAR_fleet_damaged -> USAR_fleet_recovering -> gone
+# The penalties against Japan are targeted, so the Atlantic is hit less.
+#
+# USAR_pacific_war_weariness   the USA, if Japan has not been beaten within
+#                              five years of the war's start (the mission
+#                              USAR_pac_road_to_tokyo)
+# USAR_ketsu_go                an AI Japan, once the outer islands fall
+#                              (USAR_ketsu_go_check, weekly)
+# USAR_ichioku_gyokusai        a human Japan that refuses to surrender (usar.804)
+###########################################################
+ideas = {
+	country = {
+
+		USAR_fleet_crippled = {
+			picture = generic_japanese_conflict
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = JAP } }
+			modifier = {
+				repair_speed_factor = -0.30
+				navy_anti_air_attack_factor = -0.25
+				navy_intel_factor = -0.15
+				navy_org_factor = -0.10
+			}
+			targeted_modifier = {
+				tag = JAP
+				spotting_chance_against = -0.30
+				navy_capital_ship_attack_factor_against = -0.35
+				navy_screen_attack_factor_against = -0.30
+			}
+		}
+
+		USAR_fleet_damaged = {
+			picture = generic_japanese_conflict
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = JAP } }
+			modifier = {
+				repair_speed_factor = -0.15
+				navy_anti_air_attack_factor = -0.15
+				navy_intel_factor = -0.10
+			}
+			targeted_modifier = {
+				tag = JAP
+				spotting_chance_against = -0.20
+				navy_capital_ship_attack_factor_against = -0.20
+				navy_screen_attack_factor_against = -0.20
+			}
+		}
+
+		USAR_fleet_recovering = {
+			picture = generic_japanese_conflict
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = JAP } }
+			modifier = {
+				repair_speed_factor = -0.05
+				navy_anti_air_attack_factor = -0.05
+			}
+			targeted_modifier = {
+				tag = JAP
+				spotting_chance_against = -0.10
+				navy_capital_ship_attack_factor_against = -0.10
+				navy_screen_attack_factor_against = -0.10
+			}
+		}
+
+		USAR_pacific_war_weariness = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = JAP } }
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.20
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		USAR_ketsu_go = {
+			picture = JAP_national_defense_state
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = USA } }
+			modifier = {
+				army_core_defence_factor = 0.30
+				max_dig_in = 5
+				coastal_bunker_effectiveness_factor = 0.25
+				recruitable_population_factor = 0.30
+			}
+		}
+
+		USAR_ichioku_gyokusai = {
+			picture = JAP_national_defense_brotherhood
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = USA } }
+			modifier = {
+				army_morale_factor = -0.30
+				army_org_factor = -0.20
+				industrial_capacity_factory = -0.20
+				stability_weekly = -0.005
+			}
+		}
+	}
+}

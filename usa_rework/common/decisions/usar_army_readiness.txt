@@ -1,0 +1,78 @@
+###########################################################
+# American Renewal - Army Readiness (common/ideas/usar_ideas_army_readiness.txt)
+#   The Hollow Army  -- Expand the Regular Army -->  A Green Army
+#   A Green Army     -- The Carolina Maneuvers  -->  Untested in Battle
+#   Untested         -- Lessons of Kasserine    -->  removed
+###########################################################
+
+USAR_army_category = {
+
+	USAR_army_expand_regular_army = {
+		icon = generic_military
+		visible = { has_idea = USAR_army_hollow }
+		available = {
+			has_completed_focus = USAR_marshall_chief_of_staff
+			has_army_size = { size > 29 }
+		}
+		cost = 50
+		days_remove = 120
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_army_hollow }
+				swap_ideas = { remove_idea = USAR_army_hollow add_idea = USAR_army_green }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	USAR_army_carolina_maneuvers = {
+		icon = generic_train
+		visible = { has_idea = USAR_army_green }
+		available = {
+			has_completed_focus = USAR_louisiana_maneuvers
+			has_army_size = { size > 59 }
+			command_power > 24
+			has_army_experience > 34
+		}
+		custom_cost_trigger = {
+			command_power > 24
+			has_army_experience > 34
+		}
+		custom_cost_text = decision_cost_CP_25_army_exp_35
+		days_remove = 90
+		fire_only_once = yes
+		complete_effect = {
+			add_command_power = -25
+			army_experience = -35
+		}
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_army_green }
+				swap_ideas = { remove_idea = USAR_army_green add_idea = USAR_army_untested }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	USAR_army_lessons_of_kasserine = {
+		icon = generic_army_support
+		visible = { has_idea = USAR_army_untested }
+		available = {
+			has_completed_focus = USAR_army_ground_forces
+			has_war = yes
+			custom_trigger_tooltip = { tooltip = USAR_army_blooded_tt casualties_k > 24 }
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_idea = USAR_army_untested }
+				remove_ideas = USAR_army_untested
+			}
+			army_experience = 25
+		}
+		ai_will_do = { factor = 20 }
+	}
+}

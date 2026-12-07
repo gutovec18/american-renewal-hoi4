@@ -4,7 +4,8 @@
 #             USA from 7 December 1941 once the oil embargo is in force; if the
 #             AI USA never imposed it, from 1 January 1942 anyway
 #   usar.37   the attack on Pearl Harbor, seen from Washington: no warning
-#             comes before it, as none did in 1941
+#             comes before it, as none did in 1941. A human USA gets the
+#             Crippled Pacific Fleet (common/ideas/usar_ideas_pacific.txt)
 #   usar.36   four days later an AI Germany and Italy at war with the Allies
 #             declare war on the USA, as they did on 11 December 1941
 # Human-played Japan, Germany and Italy are never forced. The game rule
@@ -80,7 +81,16 @@ country_event = {
 
 	option = {
 		name = usar.37.a
-		add_timed_idea = { idea = JAP_day_of_infamy_2 days = 180 }
+		# a human USA: the Pacific Fleet is crippled until it is rebuilt through
+		# decisions (The Pacific War); an AI USA keeps vanilla's 180 days
+		if = {
+			limit = { is_ai = no }
+			add_ideas = USAR_fleet_crippled
+			custom_effect_tooltip = USAR_fleet_crippled_tt
+		}
+		else = {
+			add_timed_idea = { idea = JAP_day_of_infamy_2 days = 180 }
+		}
 		add_war_support = 0.05
 	}
 }
