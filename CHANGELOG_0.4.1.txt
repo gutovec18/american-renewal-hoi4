@@ -1,0 +1,25 @@
+[h1]Version 0.4.1: Works with tech mods[/h1]
+Players asked for American Renewal to run alongside tech mods. The mod no longer touches research at all.
+
+[b]Finish your current campaign before updating, or start a new game.[/b] Saves from 0.4.0 will not carry over: the USA's researched techs and its 1946-1950 infantry equipment were part of the removed U.S. tech tree.
+
+[h2]Research[/h2]
+[list]
+[*][b]The U.S.-only tech tree is gone.[/b] The USA researches the vanilla tree, or the tree of whatever tech mod you use. The historical tech names (M1 Garand, P-51 and so on) and the extra infantry and support techs to 1950 went with it.
+[*]The mod has [b]no technology files[/b] and no longer changes the tech screen.
+[*]29 copies of base-game files that only existed for the U.S. techs are removed. Fewer conflicts with other mods.
+[/list]
+
+[h2]Kept[/h2]
+[list]
+[*][b]The historical designs[/b] (M3 Stuart to M26 Pershing, B-17F to P-80, Fletcher to Iowa) still unlock from their focuses. Each design is created once the USA has the vanilla chassis or airframe and module techs it needs.
+[*][b]A Police Action[/b] (Korean War) now gives research bonuses to infantry weapons and support companies.
+[/list]
+
+[h2]Playing with a tech mod[/h2]
+[list]
+[*]Put the tech mod [b]below[/b] American Renewal in your playset, so the USA gets the tech mod's starting techs.
+[*]The mod's 1939 setup, its advisors and the spirit changes now also run at game start, so they still apply when another mod's USA history file loads.
+[*]Known side effects, 1939 start with a tech mod's USA history only: a "National Focus Completed" popup for each of the 24 focuses completed at the start, and the vanilla War Plans decisions may appear.
+[*]If a tech mod renames vanilla tank or plane techs, the historical designs that need them will not unlock.
+[/list]
