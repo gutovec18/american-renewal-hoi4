@@ -4025,8 +4025,8 @@ focus_tree = {
 			add_ideas = USAR_police_action
 			add_war_support = 0.05
 			army_experience = 25
-			add_tech_bonus = { name = USAR_un_police_action bonus = 1.0 uses = 1 technology = USAR_super_bazooka }
-			add_tech_bonus = { name = USAR_un_police_action bonus = 1.0 uses = 1 technology = USAR_field_hospital_1950 }
+			add_tech_bonus = { name = USAR_un_police_action bonus = 1.0 uses = 1 category = infantry_weapons }
+			add_tech_bonus = { name = USAR_un_police_action bonus = 1.0 uses = 1 category = support_tech }
 		}
 	}
 

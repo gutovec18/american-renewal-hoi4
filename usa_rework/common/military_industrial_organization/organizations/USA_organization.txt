@@ -1,4 +1,4 @@
-# American Renewal: generated from the vanilla file by tools/gen_compat.py (tech/focus checks also accept the U.S. versions)
+# American Renewal: generated from the vanilla file by tools/gen_compat.py (vanilla focus checks also accept the American Renewal focuses)
 #####################
 
 ###  ##  #  # # #  ## 
@@ -656,7 +656,7 @@ USA_electric_boat_company_organization = {
 
 		available = {
 			FROM = {
-				OR = { has_tech = centimetric_radar has_tech = USAR_centimetric_radar }
+				has_tech = centimetric_radar
 			}
 		}
 
@@ -1147,7 +1147,7 @@ USA_douglas_aircraft_company_organization = {
 		
 		available = {
 			FROM = {
-				OR = { has_tech = computing_machine has_tech = USAR_computing_machine }
+				has_tech = computing_machine
 			}
 		}
 

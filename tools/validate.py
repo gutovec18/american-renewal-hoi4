@@ -49,7 +49,7 @@ def err(m): errors.append(m)
 trees = {}
 VANILLA_COPY = ('/history/', '/common/technologies/', '/common/ai_equipment/')   # generated from vanilla files
 def is_copy(f, s=None):
-    """Patched copies of vanilla files (gen_tech / gen_compat): only their braces are checked."""
+    """Patched copies of vanilla files (gen_compat, bookmarks, congress): only their braces are checked."""
     if any(x in f for x in VANILLA_COPY): return True
     s = s if s is not None else open(f, encoding='utf-8-sig').read()
     return s.startswith('# American Renewal: generated from the vanilla file')

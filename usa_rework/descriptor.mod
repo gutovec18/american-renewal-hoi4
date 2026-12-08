@@ -4,7 +4,6 @@ tags={
 	"Historical"
 	"National Focuses"
 	"Events"
-	"Technologies"
 	"Military"
 	"Graphics"
 }

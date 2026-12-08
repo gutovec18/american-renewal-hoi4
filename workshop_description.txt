@@ -47,7 +47,6 @@ Discord: https://discord.gg/eNwaMgXyq7
 [list]
 [*][b]Separate army, armor, air and navy branches[/b] in the focus tree.
 [*][b]Army Readiness[/b]: the US Army starts hollow: small, badly armed and untrained. Expand it, train it in the Carolina Maneuvers and learn the lessons of Kasserine in battle before it fights at full strength.
-[*][b]A U.S.-only tech tree[/b] with historical names (M1 Garand, M4 Sherman, P-51, B-29, ENIAC), running to 1950. Every other country keeps vanilla research.
 [*][b]U.S. doctrines, spirits, laws, advisors and high command[/b].
 [/list]
 
@@ -86,7 +85,8 @@ Discord: https://discord.gg/eNwaMgXyq7
 [h2]Compatibility[/h2]
 [list]
 [*]Built for Hearts of Iron IV [b]1.20[/b].
-[*][b]Not compatible[/b] with mods that replace the USA, its focus tree, the technology files, the tech tree screen or the bookmarks (e.g. Millennium Dawn, Kaiserreich, total conversions).
+[*][b]Works with tech mods[/b]: the mod has no technology files and leaves the tech screen alone, so the USA researches whatever tree you have.
+[*][b]Not compatible[/b] with mods that replace the USA, its focus tree or the bookmarks (e.g. Millennium Dawn, Kaiserreich, total conversions).
 [*]English text, shown in every game language.
 [*]Achievements are disabled, as with any mod that changes the checksum.
 [/list]

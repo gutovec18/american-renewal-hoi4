@@ -1,27 +1,23 @@
-"""American Renewal - keep vanilla and DLC systems working with the U.S. tech twins.
+"""American Renewal - keep vanilla and DLC systems working with the new focus tree.
 
-The USA researches USAR_<id> twins instead of vanilla techs, so every vanilla
-`has_tech = <id>` the USA can meet would fail for it: No Step Back tank
-upgrades, Arms Against Tyranny MIOs, Gotterdammerung special projects,
-La Resistance agency upgrades and operations, resource prospecting, faction
-goals, AI templates and the shared scripted triggers/effects.
+Vanilla USA focus checks that our tree replaced are mapped to the
+American Renewal focus that stands for them (FOCUS_MAP):
+    OR = { has_completed_focus = <vanilla> has_completed_focus = <ours> }
+Only files that contain such a check are written.
 
-For the files listed in FILES this writes patched copies of the vanilla file
-where every such check becomes
-    OR = { has_tech = <id> has_tech = USAR_<id> }
-which is unchanged for every other country (they can never own a USAR_ twin).
-Vanilla USA focus checks that our tree replaced are mapped the same way
-(FOCUS_MAP).
+(The mod used to have a U.S.-only research tree; it was removed in 0.4.1 so
+the mod works with tech mods. The USA now researches the vanilla techs, so
+tech checks need no patching.)
 
-Run after tools/gen_tech.py, from the session root:  python3 tools/gen_compat.py
+Run from the session root:  python3 tools/gen_compat.py
 """
 import re, os, glob, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from gen_designs import twins, enc
+from gen_designs import enc
 
 GAME = os.path.expanduser('~/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV')
 MOD = 'usa_rework'
-HEADER = '# American Renewal: generated from the vanilla file by tools/gen_compat.py (tech/focus checks also accept the U.S. versions)\n'
+HEADER = '# American Renewal: generated from the vanilla file by tools/gen_compat.py (vanilla focus checks also accept the American Renewal focuses)\n'
 
 FILES = [
     'common/units/equipment/upgrades/*.txt',                                      # No Step Back tank upgrades
@@ -55,7 +51,7 @@ FOCUS_MAP = {
 }
 
 def main():
-    tw = twins()
+    tw = {}   # no U.S. tech twins any more
     TECH = re.compile(r'\b(has_tech|is_researching_technology)(\s*=\s*)(\w+)\b')
     FOCUS = re.compile(r'\bhas_completed_focus(\s*=\s*)(\w+)\b')
     written, n_tech, n_focus = [], 0, 0

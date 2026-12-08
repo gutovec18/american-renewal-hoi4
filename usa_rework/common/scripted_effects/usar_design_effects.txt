@@ -177,7 +177,7 @@ USAR_design_casablanca = {
 }
 
 USAR_check_designs = {
-	if = { limit = { has_country_flag = USAR_design_m3_stuart_pending has_dlc = "No Step Back" has_tech = USAR_improved_light_tank_chassis has_tech = gw_artillery has_tech = gwtank_chassis has_tech = radio has_tech = infantry_weapons }
+	if = { limit = { has_country_flag = USAR_design_m3_stuart_pending has_dlc = "No Step Back" has_tech = improved_light_tank_chassis has_tech = gw_artillery has_tech = gwtank_chassis has_tech = radio has_tech = infantry_weapons }
 		clr_country_flag = USAR_design_m3_stuart_pending
 		set_country_flag = USAR_design_m3_stuart_done
 		create_equipment_variant = {
@@ -200,7 +200,7 @@ USAR_check_designs = {
 			icon = "GFX_USA_improved_light_tank_medium"
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m3_lee_pending has_dlc = "No Step Back" has_tech = USAR_basic_medium_tank_chassis OR = { has_tech = USAR_antitank1 has_tech = USAR_artillery1 } has_tech = gwtank_chassis has_tech = radio has_tech = infantry_weapons }
+	if = { limit = { has_country_flag = USAR_design_m3_lee_pending has_dlc = "No Step Back" has_tech = basic_medium_tank_chassis OR = { has_tech = antitank1 has_tech = artillery1 } has_tech = gwtank_chassis has_tech = radio has_tech = infantry_weapons }
 		clr_country_flag = USAR_design_m3_lee_pending
 		set_country_flag = USAR_design_m3_lee_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -247,7 +247,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m4a3_sherman_pending has_dlc = "No Step Back" has_tech = USAR_improved_medium_tank_chassis OR = { has_tech = USAR_antitank1 has_tech = USAR_artillery1 } has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = radio has_tech = USAR_improved_computing_machine has_tech = USAR_tech_maintenance_company2 }
+	if = { limit = { has_country_flag = USAR_design_m4a3_sherman_pending has_dlc = "No Step Back" has_tech = improved_medium_tank_chassis OR = { has_tech = antitank1 has_tech = artillery1 } has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = radio has_tech = improved_computing_machine has_tech = tech_maintenance_company2 }
 		clr_country_flag = USAR_design_m4a3_sherman_pending
 		set_country_flag = USAR_design_m4a3_sherman_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -298,7 +298,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m7_priest_pending has_dlc = "No Step Back" has_tech = USAR_basic_medium_tank_chassis has_tech = USAR_artillery1 has_tech = gwtank_chassis has_tech = USAR_tech_maintenance_company2 }
+	if = { limit = { has_country_flag = USAR_design_m7_priest_pending has_dlc = "No Step Back" has_tech = basic_medium_tank_chassis has_tech = artillery1 has_tech = gwtank_chassis has_tech = tech_maintenance_company2 }
 		clr_country_flag = USAR_design_m7_priest_pending
 		set_country_flag = USAR_design_m7_priest_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -343,7 +343,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m4a3e8_sherman_pending has_dlc = "No Step Back" has_tech = USAR_advanced_medium_tank_chassis has_tech = USAR_interwar_antitank has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = USAR_improved_radio has_tech = USAR_improved_computing_machine has_tech = USAR_tech_maintenance_company2 }
+	if = { limit = { has_country_flag = USAR_design_m4a3e8_sherman_pending has_dlc = "No Step Back" has_tech = advanced_medium_tank_chassis has_tech = interwar_antitank has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = improved_radio has_tech = improved_computing_machine has_tech = tech_maintenance_company2 }
 		clr_country_flag = USAR_design_m4a3e8_sherman_pending
 		set_country_flag = USAR_design_m4a3e8_sherman_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -394,7 +394,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m18_hellcat_pending has_dlc = "No Step Back" has_tech = USAR_improved_medium_tank_chassis has_tech = USAR_interwar_antitank has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = USAR_improved_radio }
+	if = { limit = { has_country_flag = USAR_design_m18_hellcat_pending has_dlc = "No Step Back" has_tech = improved_medium_tank_chassis has_tech = interwar_antitank has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = improved_radio }
 		clr_country_flag = USAR_design_m18_hellcat_pending
 		set_country_flag = USAR_design_m18_hellcat_done
 		create_equipment_variant = {
@@ -416,7 +416,7 @@ USAR_check_designs = {
 			icon = "GFX_USA_advanced_light_tank_medium"
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m24_chaffee_pending has_dlc = "No Step Back" has_tech = USAR_advanced_light_tank_chassis has_tech = USAR_interwar_artillery has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = USAR_improved_radio }
+	if = { limit = { has_country_flag = USAR_design_m24_chaffee_pending has_dlc = "No Step Back" has_tech = advanced_light_tank_chassis has_tech = interwar_artillery has_tech = gwtank_chassis has_tech = armor_tech_1 has_tech = improved_radio }
 		clr_country_flag = USAR_design_m24_chaffee_pending
 		set_country_flag = USAR_design_m24_chaffee_done
 		create_equipment_variant = {
@@ -439,7 +439,7 @@ USAR_check_designs = {
 			icon = "GFX_USA_advanced_light_tank_medium"
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_m26_pershing_pending has_dlc = "No Step Back" has_tech = USAR_advanced_heavy_tank_chassis OR = { has_tech = USAR_interwar_antiair has_tech = USAR_interwar_antitank } has_tech = gwtank_chassis has_tech = USAR_improved_radio }
+	if = { limit = { has_country_flag = USAR_design_m26_pershing_pending has_dlc = "No Step Back" has_tech = advanced_heavy_tank_chassis OR = { has_tech = interwar_antiair has_tech = interwar_antitank } has_tech = gwtank_chassis has_tech = improved_radio }
 		clr_country_flag = USAR_design_m26_pershing_pending
 		set_country_flag = USAR_design_m26_pershing_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -486,7 +486,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_b17f_pending has_dlc = "By Blood Alone" has_tech = USAR_basic_large_airframe has_tech = early_bombs has_tech = USAR_engines_3 has_tech = USAR_aa_hmg has_tech = USAR_mechanical_computing }
+	if = { limit = { has_country_flag = USAR_design_b17f_pending has_dlc = "By Blood Alone" has_tech = basic_large_airframe has_tech = early_bombs has_tech = engines_3 has_tech = aa_hmg has_tech = mechanical_computing }
 		clr_country_flag = USAR_design_b17f_pending
 		set_country_flag = USAR_design_b17f_done
 		create_equipment_variant = {
@@ -503,7 +503,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_b24_pending has_dlc = "By Blood Alone" has_tech = USAR_improved_large_airframe has_tech = early_bombs has_tech = USAR_engines_3 has_tech = USAR_aa_hmg }
+	if = { limit = { has_country_flag = USAR_design_b24_pending has_dlc = "By Blood Alone" has_tech = improved_large_airframe has_tech = early_bombs has_tech = engines_3 has_tech = aa_hmg }
 		clr_country_flag = USAR_design_b24_pending
 		set_country_flag = USAR_design_b24_done
 		create_equipment_variant = {
@@ -520,7 +520,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_b29_pending has_dlc = "By Blood Alone" has_tech = USAR_advanced_large_airframe has_tech = early_bombs has_tech = USAR_engines_4 has_tech = USAR_aa_hmg has_tech = USAR_range_improvements }
+	if = { limit = { has_country_flag = USAR_design_b29_pending has_dlc = "By Blood Alone" has_tech = advanced_large_airframe has_tech = early_bombs has_tech = engines_4 has_tech = aa_hmg has_tech = range_improvements }
 		clr_country_flag = USAR_design_b29_pending
 		set_country_flag = USAR_design_b29_done
 		create_equipment_variant = {
@@ -538,7 +538,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_p38_pending has_dlc = "By Blood Alone" has_tech = USAR_basic_medium_airframe has_tech = USAR_aa_hmg has_tech = USAR_aa_cannon_1 has_tech = USAR_engines_2 }
+	if = { limit = { has_country_flag = USAR_design_p38_pending has_dlc = "By Blood Alone" has_tech = basic_medium_airframe has_tech = aa_hmg has_tech = aa_cannon_1 has_tech = engines_2 }
 		clr_country_flag = USAR_design_p38_pending
 		set_country_flag = USAR_design_p38_done
 		create_equipment_variant = {
@@ -552,7 +552,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_p47_pending has_dlc = "By Blood Alone" has_tech = USAR_improved_small_airframe has_tech = USAR_aa_hmg has_tech = USAR_engines_3 has_tech = USAR_survivability_studies }
+	if = { limit = { has_country_flag = USAR_design_p47_pending has_dlc = "By Blood Alone" has_tech = improved_small_airframe has_tech = aa_hmg has_tech = engines_3 has_tech = survivability_studies }
 		clr_country_flag = USAR_design_p47_pending
 		set_country_flag = USAR_design_p47_done
 		create_equipment_variant = {
@@ -567,7 +567,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_p51d_pending has_dlc = "By Blood Alone" has_tech = USAR_advanced_small_airframe has_tech = USAR_aa_hmg has_tech = USAR_engines_4 has_tech = USAR_range_improvements }
+	if = { limit = { has_country_flag = USAR_design_p51d_pending has_dlc = "By Blood Alone" has_tech = advanced_small_airframe has_tech = aa_hmg has_tech = engines_4 has_tech = range_improvements }
 		clr_country_flag = USAR_design_p51d_pending
 		set_country_flag = USAR_design_p51d_done
 		create_equipment_variant = {
@@ -583,7 +583,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_p80_pending has_dlc = "By Blood Alone" has_tech = USAR_modern_small_airframe has_tech = USAR_aa_hmg has_tech = jet_engines }
+	if = { limit = { has_country_flag = USAR_design_p80_pending has_dlc = "By Blood Alone" has_tech = modern_small_airframe has_tech = aa_hmg has_tech = jet_engines }
 		clr_country_flag = USAR_design_p80_pending
 		set_country_flag = USAR_design_p80_done
 		create_equipment_variant = {
@@ -597,7 +597,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_f6f_pending has_dlc = "By Blood Alone" has_tech = USAR_improved_small_airframe has_tech = USAR_aa_hmg has_tech = USAR_engines_3 has_tech = USAR_survivability_studies }
+	if = { limit = { has_country_flag = USAR_design_f6f_pending has_dlc = "By Blood Alone" has_tech = improved_small_airframe has_tech = aa_hmg has_tech = engines_3 has_tech = survivability_studies }
 		clr_country_flag = USAR_design_f6f_pending
 		set_country_flag = USAR_design_f6f_done
 		create_equipment_variant = {
@@ -612,7 +612,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_essex_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_carrier has_tech = USAR_interwar_antiair }
+	if = { limit = { has_country_flag = USAR_design_essex_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_carrier has_tech = interwar_antiair }
 		clr_country_flag = USAR_design_essex_pending
 		set_country_flag = USAR_design_essex_done
 		if = { limit = { has_dlc = "Arms Against Tyranny" }
@@ -651,7 +651,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_fletcher_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_light has_tech = basic_dp_light_battery has_tech = USAR_interwar_antiair has_tech = USAR_basic_fire_control_system has_tech = improved_ship_torpedo_launcher has_tech = improved_depth_charges }
+	if = { limit = { has_country_flag = USAR_design_fletcher_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_light has_tech = basic_dp_light_battery has_tech = interwar_antiair has_tech = basic_fire_control_system has_tech = improved_ship_torpedo_launcher has_tech = improved_depth_charges }
 		clr_country_flag = USAR_design_fletcher_pending
 		set_country_flag = USAR_design_fletcher_done
 		create_equipment_variant = {
@@ -707,7 +707,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_south_dakota_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_heavy has_tech = improved_heavy_battery has_tech = USAR_interwar_antiair has_tech = USAR_basic_fire_control_system has_tech = basic_ship_hull_heavy has_tech = basic_dp_light_battery has_tech = improved_heavy_armor_scheme }
+	if = { limit = { has_country_flag = USAR_design_south_dakota_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_heavy has_tech = improved_heavy_battery has_tech = interwar_antiair has_tech = basic_fire_control_system has_tech = basic_ship_hull_heavy has_tech = basic_dp_light_battery has_tech = improved_heavy_armor_scheme }
 		clr_country_flag = USAR_design_south_dakota_pending
 		set_country_flag = USAR_design_south_dakota_done
 		create_equipment_variant = {
@@ -731,7 +731,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_iowa_pending has_dlc = "Man the Guns" has_tech = advanced_ship_hull_heavy has_tech = improved_heavy_battery has_tech = USAR_antiair2 has_tech = USAR_improved_fire_control_system has_tech = USAR_cavity_magnatron has_tech = improved_ship_hull_heavy has_tech = basic_dp_light_battery has_tech = improved_heavy_armor_scheme }
+	if = { limit = { has_country_flag = USAR_design_iowa_pending has_dlc = "Man the Guns" has_tech = advanced_ship_hull_heavy has_tech = improved_heavy_battery has_tech = antiair2 has_tech = improved_fire_control_system has_tech = cavity_magnatron has_tech = improved_ship_hull_heavy has_tech = basic_dp_light_battery has_tech = improved_heavy_armor_scheme }
 		clr_country_flag = USAR_design_iowa_pending
 		set_country_flag = USAR_design_iowa_done
 		create_equipment_variant = {
@@ -755,7 +755,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_cleveland_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_cruiser has_tech = basic_light_battery has_tech = USAR_interwar_antiair has_tech = USAR_basic_fire_control_system has_tech = basic_dp_light_battery has_tech = basic_cruiser_armor_scheme has_tech = early_ship_hull_cruiser }
+	if = { limit = { has_country_flag = USAR_design_cleveland_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_cruiser has_tech = basic_light_battery has_tech = interwar_antiair has_tech = basic_fire_control_system has_tech = basic_dp_light_battery has_tech = basic_cruiser_armor_scheme has_tech = early_ship_hull_cruiser }
 		clr_country_flag = USAR_design_cleveland_pending
 		set_country_flag = USAR_design_cleveland_done
 		create_equipment_variant = {
@@ -778,7 +778,7 @@ USAR_check_designs = {
 			}
 		}
 	}
-	if = { limit = { has_country_flag = USAR_design_baltimore_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_cruiser has_tech = basic_heavy_battery has_tech = USAR_interwar_antiair has_tech = USAR_basic_fire_control_system has_tech = basic_dp_light_battery has_tech = basic_heavy_armor_scheme has_tech = early_ship_hull_cruiser }
+	if = { limit = { has_country_flag = USAR_design_baltimore_pending has_dlc = "Man the Guns" has_tech = improved_ship_hull_cruiser has_tech = basic_heavy_battery has_tech = interwar_antiair has_tech = basic_fire_control_system has_tech = basic_dp_light_battery has_tech = basic_heavy_armor_scheme has_tech = early_ship_hull_cruiser }
 		clr_country_flag = USAR_design_baltimore_pending
 		set_country_flag = USAR_design_baltimore_done
 		create_equipment_variant = {

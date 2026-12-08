@@ -2,7 +2,7 @@
 
 A historical rework of the United States. It needs no DLC, and uses the DLC you own (designers, intelligence agency, MIOs, special projects); see *DLC compatibility*. Every ID in the mod starts with `USAR_`.
 
-**Do not run it with Millennium Dawn or other mods that replace the USA, its focus tree or the technology files.**
+**Do not run it with Millennium Dawn or other mods that replace the USA or its focus tree.** Tech mods are fine: the mod has no technology files.
 
 ## Install
 1. Launch HOI4 once, so that `~/Documents/Paradox Interactive/Hearts of Iron IV/mod/` exists.
@@ -65,21 +65,10 @@ A focus costs `cost × 7` days. Standard focuses are `@short = 5` (35 days). Mil
 ### Doctrines, laws, advisors, high command
 - US-specific subdoctrines (land, air, sea), laws (Selective Service, the war economy, Cash and Carry trade), advisors with historical traits, and High Command decisions (unleash Patton, the Ghost Army, coalition management, MacArthur's communiqués, relieve and replace).
 
-### Research: a U.S.-only tech tree (`tools/gen_tech.py`)
-- Industry, electronics, infantry/support/artillery, armor and air are reworked **for the USA only**. Every other country keeps vanilla research.
-- Each vanilla tech in those trees gets `allow_branch = { NOT = { original_tag = USA } }` and a twin `USAR_<id>` with historical names (M1 Garand, M4 Sherman, P-51, B-29, ENIAC, Big Inch, Buna-S) that only the USA can see.
-- 17 tedious incremental pairs are merged into one tech (cost ×0.85 of the pair).
-- The USA's starting techs (`history/countries/USA - USA.txt`) are swapped for twins.
-- The DLC trees are twinned too: `NSB_armor` (No Step Back) and `bba_air_techs` (By Blood Alone). The game picks the tree by DLC, so the USA always gets the U.S. version of whichever tree is active.
-- Sub-technologies (tank destroyer/SPAA/artillery variants, carrier planes) get twins as well, because a sub-technology may have only one parent.
-- The mod overrides those 9 vanilla technology files and the USA history file. Tech files must be written **without** a UTF-8 BOM, or the game drops them (the validator checks this).
-
-### U.S. infantry and support techs to 1950 (`tools/gen_tech_1950.py`)
-- After the U.S. twins: Recoilless Rifles (1946, new equipment *M1 Garand and M18 Recoilless Rifle*) → The Infantry Conference (1947) → The 3.5-inch Super Bazooka (1950, new equipment *M1 Garand and M20 Super Bazooka*); Heavy Recoilless Rifles and Mortars (1948).
-- One more support-company level each: Postwar Combat Engineers, Occupation Constabulary, Ordnance Rebuild Programs (1947); Helicopter Reconnaissance, AN/GRC Radio Sets (1948); MASH and Helicopter Medevac, the M35 Deuce-and-a-Half (1950). Helicopter companies are vanilla Götterdämmerung subunits; without them those lines do nothing.
-- *A Police Action* (Korean War) gives research bonuses for the Super Bazooka and MASH.
-- Icons reuse vanilla art. Rerun after `gen_tech.py`, which rewrites the tech files.
-- `tools/gen_tech_years.py` copies vanilla `interface/countrytechtreeview.gui` and adds year labels 1947–1950 to the Infantry and Support tabs, widening their scroll areas to reach the 1950 column. Rerun it after a game patch that changes the tech screen.
+### Research: vanilla techs (compatible with tech mods)
+- The mod has **no technology files** and does not override the tech screen. The USA researches the vanilla (or another mod's) tech tree, so tech mods work alongside it.
+- Up to 0.4.0 the USA had its own twin tree (`USAR_<id>` techs with historical names, plus infantry and support techs to 1950). It was removed in 0.4.1 at players' request, along with the vanilla-file copies that only existed to accept those twins.
+- Focuses give research bonuses by vanilla category or tech; the historical designs check vanilla techs.
 
 ### Decisions
 - **Lend-Lease** (`tools/gen_lendlease.py`):
@@ -142,14 +131,14 @@ Every DLC effect sits inside `if = { limit = { has_dlc = "..." } }`, so the base
   - the *Uranium Committee* and *Manhattan Project* (nuclear);
   - the *Radiation Laboratory* and *Jet Program* (air);
   - the *Proximity Fuze* (naval).
-- **Vanilla systems that check techs (`tools/gen_compat.py`):** 26 vanilla files are overridden with each `has_tech = X` turned into `OR = { has_tech = X has_tech = USAR_X }`. This is unchanged for every other country. The list is in `tools/compat_files.txt`. These copies are tied to 1.20.1: **after a game update, rerun the script.**
+- **Vanilla focus checks (`tools/gen_compat.py`):** `USA_organization.txt` is overridden so its checks for replaced vanilla U.S. focuses also accept the American Renewal focus that stands for them. Tied to 1.20.1: **after a game update, rerun the script.**
   - tank upgrades, MIOs, special projects;
   - agency upgrades, operations;
   - AI templates, faction goals, resource prospecting;
   - shared scripted triggers and effects.
 
 ### The 1939 start
-Vanilla's 1939 setup completes vanilla U.S. focuses. `tools/gen_tech.py` comments those out of the generated history and instead completes the 24 focuses of this tree that had happened by January 1939:
+Vanilla's 1939 setup completes vanilla U.S. focuses. The history file (`history/countries/USA - USA.txt`, edited by hand since `gen_tech.py` was removed in 0.4.1) comments those out and instead completes the 24 focuses of this tree that had happened by January 1939:
 - the New Deal branch through the 1938 spending program;
 - the court fight of 1937, which was lost;
 - the Quarantine Speech and the moral embargo;
@@ -175,7 +164,7 @@ The 1936 and 1939 bookmarks show this mod's U.S. description, its starting spiri
   - effect and trigger names;
   - missing or duplicate English text.
 - The generators rewrite their own files. Edit the tables in them, not the generated files.
-- Run order: `gen_meters` → `gen_lendlease` → `gen_military` → `gen_postwar` → `gen_atomic` → `gen_nuremberg_loc` → `gen_tech` → `gen_tech_1950` → `gen_tech_years` → `gen_designs` → `gen_dlc_extras` → `gen_compat` → `gen_congress` → `gen_bookmarks` → `focus_layout` → `gen_readable` → `gen_ai_weights` (one generated `ai_will_do` line per focus: research slots, then industry and mobilization, then opinion and military) → `make_art` (it rewrites focus `icon =` and event `picture =` lines) → `gen_atomic_ui` (`python3 -I tools/gen_atomic_ui.py <art dir>`; reads the downloaded photos) → `make_portraits` → `gen_loc_copies` (copies all English loc to the other 9 game languages, so non-English players see English text instead of raw keys) → `validate`.
+- Run order: `gen_meters` → `gen_lendlease` → `gen_military` → `gen_postwar` → `gen_atomic` → `gen_nuremberg_loc` → `gen_designs` → `gen_dlc_extras` → `gen_compat` → `gen_congress` → `gen_bookmarks` → `focus_layout` → `gen_readable` → `gen_ai_weights` (one generated `ai_will_do` line per focus: research slots, then industry and mobilization, then opinion and military) → `make_art` (it rewrites focus `icon =` and event `picture =` lines) → `gen_atomic_ui` (`python3 -I tools/gen_atomic_ui.py <art dir>`; reads the downloaded photos) → `make_portraits` → `gen_loc_copies` (copies all English loc to the other 9 game languages, so non-English players see English text instead of raw keys) → `validate`.
 
 ## Steam Workshop
 - **First upload:** in the Paradox launcher, go to Mods → Upload Mod. The thumbnail is `usa_rework/thumbnail.png`; the description is `workshop_description.txt`. The launcher then writes `remote_file_id` into the installed `descriptor.mod`.
@@ -185,11 +174,7 @@ The 1936 and 1939 bookmarks show this mod's U.S. description, its starting spiri
   - Upload again from the same launcher screen, with change notes.
 
 ## Verify in game
-- **`USAR_infantry_equipment_4/5` warning:** error.log says they are not in `script_enum_equipment_bonus_type`. That enum is documentation only (vanilla `common/script_enums.txt`); overriding the whole file for it is not worth the patch risk.
 - **Designs** are only created in a running game. Check the designer after *The M4 Sherman* or *The Fletcher Class*.
-- **Cosmetic warning:** `basic_machine_tools` and `tech_special_forces` report extra XOR paths. Those are the added links to the U.S. twins. XOR still works, but only one pair is drawn with the XOR marker.
-- **`allow_branch` with `original_tag`:** vanilla only uses `has_dlc` there. If the USA sees both trees (or neither), this is the cause.
-- **Vanilla events that grant vanilla techs to the USA** would give the old tech on top of its twin. Tech sharing between allies uses different IDs for the USA.
 - **Event pictures:** `GFX_report_event_generic_read_write`, `_journalists_speech`, `_generic_factory`. Custom art is a TODO anyway.
 - **Spirit icons:** `GFX_idea_generic_bombing` and `GFX_idea_generic_democratic_drift_bonus`.
 - **Variable display:** percent formatting such as `[?USAR_eto_escort|%0]` in text.

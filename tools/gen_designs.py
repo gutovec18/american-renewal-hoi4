@@ -174,15 +174,9 @@ def tech_requirements():
     return req
 
 def twins():
-    """vanilla id -> twin id, from the generated tech files (merged techs map to the merge target)."""
-    tw = {}
-    for f in glob.glob(f'{MOD}/common/technologies/*.txt'):
-        for m in re.finditer(r'^\tUSAR_(\w+) = \{', open(f, encoding='utf-8').read(), re.M):
-            tw[m.group(1)] = 'USAR_' + m.group(1)
-    src = open(os.path.join(os.path.dirname(__file__), 'gen_tech.py')).read()
-    for a, b in re.findall(r"\('(\w+)', '(\w+)'\),", src[src.index('MERGE = ['):src.index('MERGE_COST')]):
-        tw[b] = 'USAR_' + a
-    return tw
+    """The U.S.-only research tree (USAR_<id> twins) was removed in 0.4.1 so the
+    mod works with tech mods: the USA researches vanilla techs, so no mapping."""
+    return {}
 
 def has_any(techs, tw):
     alts = sorted({x for t in techs for x in ([tw[t]] if t in tw else [t])})
