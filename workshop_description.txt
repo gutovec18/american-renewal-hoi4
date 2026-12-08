@@ -85,7 +85,7 @@ Discord: https://discord.gg/eNwaMgXyq7
 [h2]Compatibility[/h2]
 [list]
 [*]Built for Hearts of Iron IV [b]1.20[/b].
-[*][b]Works with tech mods[/b]: the mod has no technology files and leaves the tech screen alone, so the USA researches whatever tree you have.
+[*][b]Works with tech mods[/b]: the mod has no technology files and leaves the tech screen alone, so the USA researches whatever tree you have. Put the tech mod [b]below[/b] American Renewal in your playset so the USA gets its starting techs.
 [*][b]Not compatible[/b] with mods that replace the USA, its focus tree or the bookmarks (e.g. Millennium Dawn, Kaiserreich, total conversions).
 [*]English text, shown in every game language.
 [*]Achievements are disabled, as with any mod that changes the checksum.

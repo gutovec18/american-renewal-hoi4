@@ -2,6 +2,50 @@ on_actions = {
 	on_startup = {
 		effect = {
 			USA = {
+				# Setup that also lives in our USA history file. It is repeated here so it still
+				# happens when another mod's USA history file loads after ours (a tech mod that
+				# sets its own starting techs, for example). With our history file each step
+				# below is already done and is skipped.
+				if = {
+					limit = { date > 1938.12.31 NOT = { has_country_flag = USAR_1939_start } }
+					set_country_flag = USAR_1939_start
+					complete_national_focus = USAR_fireside_chats
+					complete_national_focus = USAR_pack_the_court
+					complete_national_focus = USAR_second_new_deal
+					complete_national_focus = USAR_social_security_board
+					complete_national_focus = USAR_works_progress_administration
+					complete_national_focus = USAR_civilian_conservation_corps
+					complete_national_focus = USAR_rural_electrification
+					complete_national_focus = USAR_tennessee_valley_authority
+					complete_national_focus = USAR_shelterbelt_project
+					complete_national_focus = USAR_fair_labor_standards_act
+					complete_national_focus = USAR_grand_coulee_dam
+					complete_national_focus = USAR_national_housing_act
+					complete_national_focus = USAR_pump_priming
+					complete_national_focus = USAR_industrial_mobilization_plan
+					complete_national_focus = USAR_protective_mobilization_plan
+					complete_national_focus = USAR_neutrality_question
+					complete_national_focus = USAR_good_neighbor_policy
+					complete_national_focus = USAR_quarantine_speech
+					complete_national_focus = USAR_moral_embargo
+					complete_national_focus = USAR_air_corps_expansion
+					complete_national_focus = USAR_norden_bombsight
+					complete_national_focus = USAR_naval_act_of_1938
+					complete_national_focus = USAR_fleet_problems
+					complete_national_focus = USAR_fleet_marine_force
+				}
+				if = { limit = { has_idea = USA_war_department } remove_ideas = USA_war_department }	# spirits of replaced vanilla focuses
+				if = { limit = { has_idea = USA_intervention_in_europe } remove_ideas = USA_intervention_in_europe }
+				if = { limit = { NOT = { has_character = USAR_harry_truman } } recruit_character = USAR_harry_truman }
+				if = { limit = { NOT = { has_character = USAR_henry_wallace } } recruit_character = USAR_henry_wallace }
+				if = { limit = { NOT = { has_character = USAR_harry_hopkins } } recruit_character = USAR_harry_hopkins }
+				if = { limit = { NOT = { has_character = USAR_frances_perkins } } recruit_character = USAR_frances_perkins }
+				if = { limit = { NOT = { has_character = USAR_bernard_baruch } } recruit_character = USAR_bernard_baruch }
+				if = { limit = { NOT = { has_character = USAR_william_knudsen } } recruit_character = USAR_william_knudsen }
+				if = { limit = { NOT = { has_character = USAR_james_byrnes } } recruit_character = USAR_james_byrnes }
+				if = { limit = { NOT = { has_character = USAR_henry_kaiser } } recruit_character = USAR_henry_kaiser }
+				if = { limit = { NOT = { has_character = USAR_william_leahy } } recruit_character = USAR_william_leahy }
+				if = { limit = { NOT = { has_character = USAR_leslie_groves } } recruit_character = USAR_leslie_groves }
 				# Our depression is a dynamic modifier driven by USAR_depression.
 				# Remove vanilla's fixed spirits (1936 start uses great_depression,
 				# 1939 start uses great_depression_3).
