@@ -137,6 +137,11 @@ Every DLC effect sits inside `if = { limit = { has_dlc = "..." } }`, so the base
   - agency upgrades, operations;
   - AI templates, faction goals, resource prospecting;
   - shared scripted triggers and effects.
+- **Vanilla events that duplicate ours (`tools/gen_compat.py`, `EVENT_PATCHES`):** patched copies of two vanilla event files switch off the vanilla version so only the mod's fires. The script stops with an error if a game update changes the patched text.
+  - `events/MTG_USA.txt`: the Panay incident no longer sends the USA `panay_incident.2` (the mod's is `usar.21`); the world news still fires for other countries.
+  - `events/USA.txt`: `usa.13` (Roosevelt dies, vanilla) is off; the mod's `usar.902` (Warm Springs) handles it. In 1939 starts the vanilla one could otherwise kill the president a second time.
+  - *Operation Vengeance:* the decision is hidden if vanilla's own Yamamoto event (`SEA_japan_air_accidents_events`) already ran, and taking it retires Yamamoto so the vanilla one cannot fire afterwards.
+  - Checked and left alone: Hiroshima/Nagasaki (`launch_nuke` does not fire vanilla's bombing news), Flying Tigers, Destroyers for Bases, MacArthur's recall to the Philippines and Yalta. Their vanilla versions start from vanilla focuses the mod's U.S. tree replaces, or from other countries' decisions that do something different.
 
 ### The 1939 start
 Vanilla's 1939 setup completes vanilla U.S. focuses. The history file (`history/countries/USA - USA.txt`, edited by hand since `gen_tech.py` was removed in 0.4.1) comments those out and instead completes the 24 focuses of this tree that had happened by January 1939:

@@ -63,7 +63,11 @@ USAR_intelligence_category = {
 	USAR_op_vengeance = {
 		ai_will_do = { factor = 5 }  # gen_ai_weights
 		icon = generic_air
-		visible = { has_country_flag = USAR_hypo has_war_with = JAP }
+		visible = {
+			has_country_flag = USAR_hypo has_war_with = JAP
+			# vanilla's own Operation Vengeance (SEA_japan_air_accidents_events) already happened
+			JAP = { NOT = { has_country_flag = JAP_yamamoto_shot_down_flag has_country_flag = JAP_yamamoto_survived_flag } }
+		}
 		available = {
 			custom_trigger_tooltip = { tooltip = USAR_req_pac_midway_done_tt has_country_flag = USAR_pac_midway_done }
 			date > 1943.3.1
@@ -71,7 +75,18 @@ USAR_intelligence_category = {
 		cost = 50
 		fire_only_once = yes
 		complete_effect = {
-			JAP = { add_timed_idea = { idea = USAR_yamamoto_lost days = 365 } }
+			JAP = {
+				add_timed_idea = { idea = USAR_yamamoto_lost days = 365 }
+				set_country_flag = JAP_yamamoto_shot_down_flag
+				# Yamamoto is dead: this also stops vanilla's Operation Vengeance from firing later
+				if = {
+					limit = {
+						has_character = JAP_isoroku_yamamoto
+						NOT = { has_country_leader = { ruling_only = yes character = JAP_isoroku_yamamoto } }
+					}
+					retire_character = JAP_isoroku_yamamoto
+				}
+			}
 			navy_experience = 10
 			add_war_support = 0.02
 			country_event = { id = usar.221 }

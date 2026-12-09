@@ -3,7 +3,8 @@
 Vanilla USA focus checks that our tree replaced are mapped to the
 American Renewal focus that stands for them (FOCUS_MAP):
     OR = { has_completed_focus = <vanilla> has_completed_focus = <ours> }
-Only files that contain such a check are written.
+Vanilla events that duplicate one of ours are switched off in the same
+patched copies (EVENT_PATCHES). Only files with a change are written.
 
 (The mod used to have a U.S.-only research tree; it was removed in 0.4.1 so
 the mod works with tech mods. The USA now researches the vanilla techs, so
@@ -41,6 +42,7 @@ FILES = [
     'common/scripted_localisation/00_scripted_localisation.txt',
     'events/NewsEvents.txt',
     'events/MTG_USA.txt',
+    'events/USA.txt',
 ]
 
 # vanilla USA focus -> the American Renewal focus that stands for it
@@ -49,6 +51,26 @@ FOCUS_MAP = {
     'USA_tank_destroyer_doctrine': 'USAR_seek_strike_destroy',
     'USA_department_of_defense': 'USAR_national_security_act',
 }
+
+# Vanilla events that duplicate one of ours: switched off for the USA in a patched copy.
+# (file, exact vanilla text that must occur once, replacement)
+EVENT_PATCHES = [
+    # The Panay incident: our usar.21 tells the story; vanilla's hidden CHI event would also send
+    # the USA panay_incident.2 (and its JAP follow-ups). The world news (news.334) still fires.
+    ('events/MTG_USA.txt',
+     '\t\t\tUSA = {\n\t\t\t\tcountry_event = { id = panay_incident.2 days = 1 }\n\t\t\t}\n',
+     '\t\t\t# American Renewal: the USA gets its own Panay event (usar.21)\n'
+     '\t\t\t# USA = { country_event = { id = panay_incident.2 days = 1 } }\n'),
+    # Roosevelt's death: our usar.902 (Warm Springs) kills him and swears in the chosen successor.
+    # Vanilla usa.13 fires for a 1939-start USA (it has the vanilla new_deal idea) and would kill
+    # the president a second time.
+    ('events/USA.txt',
+     '\tid = usa.13\n',
+     '\tid = usa.13\n\t# American Renewal: Roosevelt dies in usar.902 instead\n'),
+    ('events/USA.txt',
+     '\ttrigger = {\n\t\ttag = USA\n\t\tdate > 1945.3.29\n',
+     '\ttrigger = {\n\t\talways = no\t# American Renewal: see usar.902\n\t\ttag = USA\n\t\tdate > 1945.3.29\n'),
+]
 
 def main():
     tw = {}   # no U.S. tech twins any more
@@ -63,7 +85,7 @@ def main():
             bom = raw[:3] == b'\xef\xbb\xbf'
             text = raw.decode('utf-8-sig', errors='strict')
             # leave comments alone: patch code segments only
-            out, cnt = [], [0, 0]
+            out, cnt, n_patch = [], [0, 0], 0
             for line in text.split('\n'):
                 code, sep, comment = line.partition('#')
                 def t(m):
@@ -76,8 +98,13 @@ def main():
                     return f'OR = {{ has_completed_focus = {m.group(2)} has_completed_focus = {FOCUS_MAP[m.group(2)]} }}'
                 code = FOCUS.sub(f, TECH.sub(t, code))
                 out.append(code + sep + comment)
-            if not (cnt[0] or cnt[1]): continue
             rel = src[len(GAME) + 1:]
+            for f_, old, new in EVENT_PATCHES:
+                if f_ != rel: continue
+                joined = '\n'.join(out)
+                assert joined.count(old) == 1, f'{rel}: patch text found {joined.count(old)} times (game update?)'
+                out = joined.replace(old, new).split('\n'); n_patch += 1
+            if not (cnt[0] or cnt[1] or n_patch): continue
             dst = f'{MOD}/{rel}'
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8-sig' if bom else 'utf-8').write(HEADER + '\n'.join(out))

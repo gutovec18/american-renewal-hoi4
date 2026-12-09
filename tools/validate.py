@@ -134,7 +134,9 @@ STRUCT = {'if','else_if','else','limit','hidden_effect','random_list','OR','AND'
           'bonus','uses','category','technology','ideology','popularity','modifier','scope','ROOT','FROM','PREV','random_list',
           'remove_idea','add_idea','cost_reduction','track','days','prioritize','industrial_complex','arms_factory','dockyard','infrastructure','air_base','naval_base','character','slot','trait','popup','THIS','tag','state','province','x','y','size','producer','creator','enemy','hostility_reason','targeted_alliance','capital_scope',
           'icon','specialization','value',
-          'score_factor','winner_scope','loser_scope','use_nuke','nuke_type','focus','progress'}   # create_intelligence_agency, add_breakthrough_progress
+          'score_factor','winner_scope','loser_scope','use_nuke','nuke_type','focus','progress',
+          'ruling_only'}   # has_country_leader = { ruling_only = yes character = X }   # create_intelligence_agency, add_breakthrough_progress
+FOREIGN_CHARS = {'JAP_isoroku_yamamoto'}   # Operation Vengeance retires him
 TAGS = set('USA GER JAP ITA ENG FRA SOV CHI ROM CAN AST NZL SAF RAJ POL GRE YUG HOL NOR BEL BRA MEX PRC KOR TUR LUX DEN POR ICE'.split())
 used_events = set(); used_loc = set()
 def check(k, op, v, path):
@@ -155,7 +157,7 @@ def check(k, op, v, path):
     if path and path[-1] in ('add_mastery_bonus','add_daily_mastery') and k == 'track' and v not in TRACKS: err(f'unknown doctrine track {v}')
     if k in ('add_unit_leader_trait','remove_unit_leader_trait') and v.startswith('USAR_') and v not in ltraits: err(f'unknown leader trait {v}')
     if k == 'trait' and isinstance(v, str) and v.startswith('USAR_') and v not in ltraits: err(f'unknown leader trait {v}')
-    if k in ('recruit_character','retire_character','has_character') and isinstance(v, str) and not (v.startswith('USA_') or v.startswith('USAR_')): err(f'odd character {v}')
+    if k in ('recruit_character','retire_character','has_character') and isinstance(v, str) and not (v.startswith('USA_') or v.startswith('USAR_') or v in FOREIGN_CHARS): err(f'odd character {v}')
 for f, t in trees.items():
     if not any(x in f for x in VANILLA_COPY): walk(t, check)
 for e in used_events - events: err(f'event {e} referenced but not defined')

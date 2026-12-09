@@ -1,1 +1,3 @@
 common/military_industrial_organization/organizations/USA_organization.txt
+events/MTG_USA.txt
+events/USA.txt
