@@ -1,0 +1,17 @@
+[h1]Version 0.4.2: No more double events[/h1]
+A player saw the Panay incident twice: once from the base game and once from American Renewal. Where the mod tells a story of its own, the base-game version is now switched off.
+
+Saves from 0.4.1 carry over.
+
+[h2]Fixed[/h2]
+[list]
+[*][b]Panay incident:[/b] only the mod's event fires for the USA. Other countries still get the base-game world news.
+[*][b]Roosevelt's death:[/b] the base-game "Roosevelt Passes Away" event is off. In 1939 starts it could fire as well as the mod's Warm Springs event and kill the president a second time.
+[*][b]Operation Vengeance:[/b] the decision is hidden if the base-game event where Yamamoto is shot down already happened, and taking it removes Yamamoto so the base-game event cannot follow.
+[/list]
+
+[h2]Checked[/h2]
+[list]
+[*]Hiroshima and Nagasaki, Destroyers for Bases, MacArthur's recall and Yalta don't fire twice.
+[*]Flying Tigers: if China takes its own Flying Tigers focus, the USA gets a request it can accept or decline, as in the base game.
+[/list]
